@@ -8,15 +8,15 @@ This repository contains official plugin sources, language packs, build and veri
 
 | Plugin                    | Type          | Version | Language         |
 | ------------------------- | ------------- | ------- | ---------------- |
-| `tyravex.language.german` | Language pack | `1.1.1` | German (Deutsch) |
+| `tyravex.language.german` | Language pack | `1.2.0` | German (Deutsch) |
 
-[German Language Pack v1.1.1](https://github.com/Tyravex/tyravex-plugins/releases/tag/tyravex.language.german-v1.1.1)
+[German Language Pack v1.2.0](https://github.com/Tyravex/tyravex-plugins/releases/tag/tyravex.language.german-v1.2.0)
 
-## Local German update (not published)
+## German Language Pack 1.2.0
 
-The German language pack source is prepared as version **1.2.0**, with 30 translation modules and 4,425 keys matching the local panel catalog from 4 December 2026. It includes service membership, service databases, panel updates, Minecraft tools, network management and security settings.
+German Language Pack **1.2.0** contains 30 translation modules and 4,425 keys matching the panel catalog from 4 December 2026. It includes service membership, service databases, panel updates, Minecraft tools, network management and security settings.
 
-The public registry and immutable 1.1.1 release remain unchanged. To test the candidate locally, build the language plugin and install the generated ZIP through the panel. This source update does not replace an already installed language pack automatically. The 1.2.0 English reference is test data only and is excluded from the ZIP.
+The official registry provides the versioned ZIP and its SHA-256 checksum. Use **Plugins → Check for updates** to update an installed German pack, or upload the release ZIP in the plugin update dialog. The 1.1.1 release archive and English reference remain unchanged. Versioned English references are test data and are excluded from plugin ZIPs.
 
 ## Repository structure
 
@@ -30,7 +30,7 @@ tyravex-plugins/
 ├── languages/
 │   └── german/
 │       ├── manifest.json
-│       └── locales/                    # 30 JSON translation files (local 1.2.0 candidate)
+│       └── locales/                    # 30 JSON translation files
 ├── scripts/
 │   ├── build-language-plugin.ps1
 │   ├── publish-registry.ps1
@@ -97,7 +97,7 @@ locales/
   sidebar.json
 ```
 
-The local German Language Pack source contains 30 translation JSON files; the published 1.1.1 release contains 27. Its manifest declares the plugin ID, type, version, language metadata, and the list of included translation files.
+German Language Pack 1.2.0 contains 30 translation JSON files; the previous 1.1.1 release contains 27. Its manifest declares the plugin ID, type, version, language metadata, and the list of included translation files.
 
 ## Tyravex Marketplace
 

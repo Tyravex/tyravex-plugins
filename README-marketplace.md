@@ -28,7 +28,7 @@ Each plugin entry includes:
 
 | Plugin               | Version | Type     | Language         |
 | -------------------- | ------- | -------- | ---------------- |
-| German Language Pack | 1.1.1   | language | German (Deutsch) |
+| German Language Pack | 1.2.0   | language | German (Deutsch) |
 
 Plugin ID: `tyravex.language.german`
 
@@ -45,7 +45,7 @@ tyravex-plugins/
 │   ├── publish-registry.ps1
 │   └── verify-registry.ps1
 ├── dist/
-│   └── tyravex.language.german-1.1.1.zip
+│   └── tyravex.language.german-1.2.0.zip
 ├── registry.json
 └── README-marketplace.md
 ```
@@ -63,7 +63,7 @@ From the repository root, run:
 The generated archive is:
 
 ```text
-dist/tyravex.language.german-1.1.1.zip
+dist/tyravex.language.german-1.2.0.zip
 ```
 
 ## Generate the registry
@@ -116,24 +116,24 @@ Before publishing, ensure that the plugin package and registry pass local verifi
 .\scripts\verify-registry.ps1
 ```
 
-### 2. Publish the registry
+### 2. Publish and verify the release ZIP
 
-Review the changes, then commit and push the registry and documentation to the `main` branch.
-
-### 3. Publish the release ZIP
-
-For German Language Pack v1.1.1:
+For German Language Pack v1.2.0, create a new release targeting the reviewed source commit and attach the verified ZIP:
 
 ```powershell
-gh release create tyravex.language.german-v1.1.1 `
-    ".\dist\tyravex.language.german-1.1.1.zip" `
+gh release create tyravex.language.german-v1.2.0 `
+    ".\dist\tyravex.language.german-1.2.0.zip" `
     --repo Tyravex/tyravex-plugins `
-    --title "German Language Pack v1.1.1" `
+    --title "German Language Pack v1.2.0" `
     --notes "Official German (Deutsch) language pack for Tyravex." `
-    --target main
+    --target <reviewed-source-commit>
 ```
 
-Do not recreate an existing release without first reviewing its published assets and version.
+Do not recreate an existing release or replace its published archive. Download the public asset and compare its SHA-256 with the locally verified ZIP.
+
+### 3. Publish the registry
+
+Only after the release ZIP is publicly downloadable, commit and push the verified registry and documentation to `main`. This prevents offering an update whose download URL does not exist. Keep the existing published registry entry if release creation or asset verification fails.
 
 ### 4. Verify public URLs
 
@@ -172,6 +172,12 @@ When publishing a new plugin version:
 6. Test the Marketplace listing and plugin installation.
 
 Do not reuse an existing version for a modified package. Publish a new version instead.
+
+## German 1.2.0 update
+
+Version 1.2.0 contains all 30 modules and 4,425 keys in the expanded panel catalog, adding 1,912 German translations and refreshing 14 messages. It covers granular service permissions, membership, databases, SFTP, diagnostics, Minecraft tools, software changes, network administration and panel updates.
+
+All 48 translation, manifest, archive and registry regression tests passed, together with 26,550 i18next runtime checks without an English fallback. The attached archive matches the reviewed sources. In the panel, select **Plugins → Check for updates**, open the German pack update preview, then confirm the update. Older panel builds may require a panel application update to expose all translated features.
 
 ## German 1.1.1 update
 
