@@ -76,7 +76,25 @@
       "next": "Weiter",
       "page": "Seite",
       "repeated_one": "{{count}} Vorkommen",
-      "repeated_other": "{{count}} Vorkommen"
+      "repeated_other": "{{count}} Vorkommen",
+      "system_nodeOffline": "Der Knoten ist nicht erreichbar.",
+      "system_jobFailed": "Ein Dienstauftrag ist fehlgeschlagen.",
+      "system_backupFailed": "Eine Panel-Sicherung ist fehlgeschlagen.",
+      "openSystem": "Details öffnen",
+      "system_diskLow": "Der freie Speicherplatz des Panels wird knapp.",
+      "system_certificateExpiring": "Das Zertifikat für die Agent-Verbindung läuft bald ab oder ist ungültig.",
+      "system_backupStorageLow": "Der Speicher für Panel-Sicherungen erreicht bald sein Kontingent.",
+      "system_smtpFailed": "Der E-Mail-Versand ist fehlgeschlagen.",
+      "runtimeTitle": "Dienststatus",
+      "runtime_STARTED": "Der Dienstprozess wurde gestartet.",
+      "runtime_STOPPED": "Der Dienstprozess wurde beendet.",
+      "runtime_CRASHED": "Der Dienstprozess ist abgestürzt. Prüfe die Diagnose.",
+      "runtime_OOM_KILLED": "Der Prozess wurde beendet, weil der verfügbare Arbeitsspeicher aufgebraucht war.",
+      "runtime_START_FAILED": "Der Dienst konnte nicht gestartet werden.",
+      "runtime_RESTART_SCHEDULED": "Ein kontrollierter Neustartversuch wurde geplant.",
+      "runtime_RESTARTED": "Der Dienst wurde neu gestartet.",
+      "runtime_RESTART_EXHAUSTED": "Die Höchstzahl automatischer Neustartversuche wurde erreicht.",
+      "runtime_RESTART_BLOCKED": "Automatische Neustarts wurden ausgesetzt. Prüfe die Diagnose."
     },
     "ProfileDropdown": {
       "language": "Sprache",
@@ -89,6 +107,27 @@
         "administrator": "Administrator",
         "user": "Benutzer"
       }
+    },
+    "Privacy": {
+      "title": "Privatsphärenmodus",
+      "toggle": "Privatsphärenmodus umschalten",
+      "options": "Einstellungen des Privatsphärenmodus",
+      "enabled": "Privatsphärenmodus aktiviert",
+      "disabled": "Privatsphärenmodus deaktiviert",
+      "hideAddresses": "Dienstadressen verbergen",
+      "hideEmails": "In diesem Modus auch E-Mail-Adressen verbergen",
+      "hiddenEmail": "Verborgene E-Mail-Adresse",
+      "hiddenAddress": "Verborgene Dienstadresse",
+      "help": "Verbirgt Adressen, Ports, DNS-Werte, Tokens, Passwörter, Umgebungswerte, geheime 2FA-Schlüssel und erkannte Dateien mit Zugangsdaten. Das Verbergen von E-Mail-Adressen ist optional. Konsolenausgaben und andere Freitexte werden nicht gefiltert. Die Einstellungen werden in diesem Browser gespeichert. Tastenkürzel: Ctrl+Shift+H; unter macOS auch ⌘+Shift+H.",
+      "editHint": "Deaktiviere den Privatsphärenmodus in der Navigationsleiste, um dieses verborgene Feld zu bearbeiten.",
+      "enable": "Privatsphärenmodus aktivieren",
+      "description": "Macht IP-Adressen, E-Mail-Adressen, Schlüssel und Passwörter beim Teilen des Bildschirms unkenntlich.",
+      "emailOptional": "Das Verbergen von E-Mail-Adressen ist optional.",
+      "hiddenSecret": "Verborgener geheimer Wert",
+      "revealBlocked": "Deaktiviere den Privatsphärenmodus in der Navigationsleiste, um diesen Wert anzuzeigen.",
+      "fileHidden": "Der Privatsphärenmodus verbirgt den Dateiinhalt",
+      "fileHelp": "Deaktiviere den Privatsphärenmodus in der Navigationsleiste, um diese Datei mit Zugangsdaten anzuzeigen oder zu bearbeiten.",
+      "draftPreserved": "Deine ungespeicherten Änderungen bleiben erhalten."
     }
   }
 }

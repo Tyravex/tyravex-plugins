@@ -12,6 +12,12 @@ This repository contains official plugin sources, language packs, build and veri
 
 [German Language Pack v1.1.1](https://github.com/Tyravex/tyravex-plugins/releases/tag/tyravex.language.german-v1.1.1)
 
+## Local German update (not published)
+
+The German language pack source is prepared as version **1.2.0**, with 30 translation modules and 4,425 keys matching the local panel catalog from 4 December 2026. It includes service membership, service databases, panel updates, Minecraft tools, network management and security settings.
+
+The public registry and immutable 1.1.1 release remain unchanged. To test the candidate locally, build the language plugin and install the generated ZIP through the panel. This source update does not replace an already installed language pack automatically. The 1.2.0 English reference is test data only and is excluded from the ZIP.
+
 ## Repository structure
 
 ```text
@@ -24,7 +30,7 @@ tyravex-plugins/
 ├── languages/
 │   └── german/
 │       ├── manifest.json
-│       └── locales/                    # 27 JSON translation files
+│       └── locales/                    # 30 JSON translation files (local 1.2.0 candidate)
 ├── scripts/
 │   ├── build-language-plugin.ps1
 │   ├── publish-registry.ps1
@@ -71,7 +77,7 @@ The build script validates the manifest, checks translation file paths and JSON 
 Generated archive:
 
 ```text
-dist/tyravex.language.german-1.1.1.zip
+dist/tyravex.language.german-1.2.0.zip
 ```
 
 The `dist/` directory contains generated artifacts and is ignored by Git.
@@ -91,7 +97,7 @@ locales/
   sidebar.json
 ```
 
-The German Language Pack currently contains 27 translation JSON files. Its manifest declares the plugin ID, type, version, language metadata, and the list of included translation files.
+The local German Language Pack source contains 30 translation JSON files; the published 1.1.1 release contains 27. Its manifest declares the plugin ID, type, version, language metadata, and the list of included translation files.
 
 ## Tyravex Marketplace
 

@@ -1,0 +1,29 @@
+{
+  "panelUpdates": {
+    "title": "Panel-Aktualisierungen",
+    "available": "Eine neue Panel-Version ist verfügbar",
+    "description": "Panel-Version, Versionshinweise und kontrollierte Aktualisierungen.",
+    "details": "Details anzeigen",
+    "check": "Nach Aktualisierungen suchen",
+    "current": "Aktuelle Version",
+    "latest": "Neueste Version",
+    "checking": "Version wird geprüft…",
+    "changelog": "Versionshinweise",
+    "noNotes": "Keine Versionshinweise vorhanden.",
+    "github": "Veröffentlichung auf GitHub öffnen",
+    "developmentHelp": "Dies ist eine Entwicklungsumgebung. Das Panel prüft Veröffentlichungen, ohne lokalen Code oder nicht eingecheckte Änderungen zu überschreiben.",
+    "releaseHelp": "Eine Aktualisierung der Installation erfordert ein geprüftes Paket, eine Sicherheitssicherung und die Freigabe von Migrationen. Die Versionsprüfung installiert keine Aktualisierung.",
+    "errors": {
+      "RELEASE_UNAVAILABLE": "Die Versionsprüfung ist fehlgeschlagen. Das letzte bekannte Ergebnis bleibt erhalten.",
+      "RATE_LIMITED": "GitHub hat die Anfrage begrenzt. Die Prüfung wird später wiederholt."
+    },
+    "steps": {
+      "verify": "Prüfe die Kompatibilität mit Agenten, Plugins und den Anforderungen an die Umgebung.",
+      "backup": "Erstelle und prüfe eine Sicherung der Datenbank, der Konfiguration und der Verschlüsselungsschlüssel.",
+      "maintenance": "Aktiviere den Wartungsmodus und warte, bis aktive Vorgänge abgeschlossen sind.",
+      "stage": "Bereite eine signierte Version in einem neuen Verzeichnis oder Image vor und behalte die aktuelle Version bei.",
+      "migrate": "Gib erforderliche Migrationen frei und führe sie aus.",
+      "health": "Wechsle die Version und prüfe API-, Datenbank- und Agent-Verbindungen. Ein Zurücksetzen des Codes setzt ein kompatibles Datenbankschema voraus."
+    }
+  }
+}

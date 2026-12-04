@@ -1,5 +1,9 @@
 {
   "appearance": {
+    "isEnabledInfo": "Informationen zur Aktivierung des Designs",
+    "isEnabledHelp": "Ein aktiviertes Design kann vom Panel verwendet werden. Deaktivierte Designs stehen nicht zur Auswahl.",
+    "userSelectableInfo": "Informationen zur Designauswahl durch Benutzer",
+    "userSelectableHelp": "Erlaube Benutzern, dieses aktivierte Design in ihren Darstellungseinstellungen auszuwählen. Das Standarddesign des Panels wird separat verwaltet.",
     "themes": "Designs",
     "artwork": "Dienstgrafiken",
     "chooseDescription": "Wähle ein vom Administrator veröffentlichtes Design. Deine Auswahl wird in deinem Konto gespeichert.",

@@ -58,7 +58,9 @@
       "failed": "Die Einstellung konnte nicht gespeichert oder die Sitzung nicht verlängert werden. Bitte versuche es erneut.",
       "warningTitle": "Deine Sitzung läuft gleich ab",
       "warning": "Du wirst wegen Inaktivität in {{count}} s abgemeldet.",
-      "stay": "Angemeldet bleiben"
+      "stay": "Angemeldet bleiben",
+      "policyMinutes": "{{count}} min — Panel-Richtlinie",
+      "policyMaximum": "Der Administrator verlangt eine Abmeldung nach spätestens {{count}} Minuten Inaktivität."
     },
     "avatar": {
       "title": "Profilbild",
@@ -79,6 +81,39 @@
       "dropDescription": "Oder wähle eine Datei von deinem Computer aus. Dein Bild wird erst nach dem Speichern geändert.",
       "chooseAnother": "Anderes Bild auswählen",
       "maxSize": "Bis zu 5 MiB"
+    },
+    "security": {
+      "mfaTitle": "Zwei-Faktor-Authentifizierung (2FA)",
+      "mfaHelp": "Schütze dein Konto mit einem Code aus einer Authenticator-App. Speichere die Wiederherstellungscodes, bevor du die Einrichtung abschließt.",
+      "enabled": "2FA aktiviert",
+      "disabled": "2FA deaktiviert",
+      "enrollmentOff": "Der Administrator hat die Einrichtung von 2FA nicht freigegeben.",
+      "keyMissing": "Der Administrator muss den Verschlüsselungsschlüssel auf dem Server konfigurieren.",
+      "password": "Aktuelles Passwort",
+      "setupHelp": "Füge diesen Schlüssel einer TOTP-App hinzu (6 Ziffern, 30 Sekunden) oder verwende den folgenden Link. Gib anschließend den erzeugten Code ein.",
+      "openAuthenticator": "Authenticator-App öffnen",
+      "setup": "2FA einrichten",
+      "confirm": "Code bestätigen und aktivieren",
+      "regenerate": "Neue Wiederherstellungscodes erzeugen",
+      "disableMfa": "2FA deaktivieren und abmelden",
+      "recoveryHelp": "Diese Codes werden nur jetzt angezeigt. Jeder Code kann einmal verwendet werden. Bewahre sie sicher außerhalb des Panels auf. Ein neuer Satz macht die bisherigen Codes ungültig.",
+      "savedCodes": "Codes gespeichert — ausblenden",
+      "codesRemaining": "Verbleibende Wiederherstellungscodes: {{count}}",
+      "error": "Der Vorgang ist fehlgeschlagen. Prüfe Passwort und Code. Vom Administrator vorgeschriebene 2FA kann nicht deaktiviert werden.",
+      "sessions": "Aktive Sitzungen",
+      "sessionsHelp": "Entziehe Geräten den Zugriff, die du nicht mehr verwendest. Beende die aktuelle Sitzung über „Abmelden“.",
+      "unknownDevice": "Unbekanntes Gerät",
+      "currentSession": "Aktuelle Sitzung",
+      "revoke": "Sitzung widerrufen",
+      "revokeOthers": "Andere Geräte abmelden",
+      "moreSessions": "Es werden 50 Sitzungen angezeigt. Mit der folgenden Schaltfläche kannst du alle anderen Sitzungen widerrufen.",
+      "emailTitle": "E-Mail-Bestätigung",
+      "emailHelp": "Bestätige deine E-Mail-Adresse, um Kontonachrichten zu erhalten. Dafür muss der E-Mail-Versand des Panels eingerichtet sein.",
+      "emailVerified": "Deine E-Mail-Adresse ist bestätigt.",
+      "verifyEmail": "Bestätigungslink senden",
+      "emailQueued": "Die Nachricht wurde zum Versand vorgemerkt.",
+      "emailUnavailable": "Der E-Mail-Versand ist nicht verfügbar oder das Passwort ist falsch.",
+      "requiredNotice": "Der Administrator verlangt 2FA. Richte sie vor Ablauf der Übergangsfrist in deinem Profil ein:"
     }
   }
 }

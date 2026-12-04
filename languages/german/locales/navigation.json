@@ -9,6 +9,7 @@
     "jobs": "Aufträge",
     "maintenance": "Wartung",
     "locations": "Standorte",
+    "regionsandlocations": "Regionen und Standorte",
     "nodes": "Knoten",
     "regions": "Regionen",
     "overview": "Übersicht",
@@ -23,6 +24,18 @@
     "users": "Benutzer",
     "themes": "Designs",
     "artwork": "Dienstgrafiken",
-    "domains": "Domains"
+    "domains": "Domains",
+    "system": "System",
+    "mail": "E-Mail",
+    "panelbackups": "Panel-Sicherungen",
+    "diagnostics": "Diagnose",
+    "network": "Netzwerk",
+    "marketplace": "Marketplace",
+    "allservices": "Alle Dienste",
+    "projectsgroups": "Projekte und Gruppen",
+    "sharedwithme": "Mit mir geteilt",
+    "operations": "Vorgänge",
+    "activityhistory": "Aktivitätsverlauf",
+    "resources": "Ressourcen"
   }
 }

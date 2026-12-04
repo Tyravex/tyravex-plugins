@@ -154,10 +154,66 @@
         "backups": "Sicherungen",
         "schedules": "Zeitpläne",
         "settings": "Einstellungen",
-        "domains": "Adressen und Domains"
+        "domains": "Domains und Subdomains",
+        "software": "Software",
+        "worlds": "Welten",
+        "minecraft-config": "Minecraft-Konfiguration",
+        "minecraft-identity": "MOTD und Symbol",
+        "minecraft-diagnostics": "Diagnose",
+        "members": "Mitbenutzer",
+        "databases": "Datenbanken",
+        "operations": "Diagnose und Neustarts",
+        "sftp": "SFTP",
+        "minecraft-extensions": "Mods und Plugins",
+        "network": "Netzwerk",
+        "appearance": "Darstellung"
       }
     },
     "username": "Benutzername",
-    "welcome": "Willkommen, {{username}}!"
+    "welcome": "Willkommen, {{username}}!",
+    "cards": {
+      "checking": "Wird geprüft…",
+      "refreshing": "Status wird aktualisiert",
+      "players": "Spieler",
+      "minecraftJava": "Minecraft Java",
+      "actions": "Optionen für {{name}}",
+      "open": "{{name}} öffnen",
+      "addDescription": "Beschreibung hinzufügen",
+      "resources": "Ressourcennutzung des Dienstes",
+      "resourceLimit": "von {{value}}",
+      "noLimit": "Kein Limit",
+      "noDescription": "Füge in der Dienstkonfiguration eine eigene Beschreibung hinzu.",
+      "noAddress": "Keine Verbindungsadresse zugewiesen",
+      "copyAddress": "Verbindungsadresse kopieren",
+      "addressCopied": "Verbindungsadresse kopiert",
+      "copyFailed": "Die Adresse konnte nicht kopiert werden.",
+      "measuredAt": "Letzte Messung: {{time}}",
+      "notInstalled": "Messwerte sind nach der Installation verfügbar.",
+      "agentOffline": "Agent getrennt — keine aktuelle Messung.",
+      "noMetrics": "Keine aktuellen Daten zur Ressourcennutzung.",
+      "pagination": "Dienstseiten",
+      "page": "Seite {{page}} von {{pages}}",
+      "pin": "{{name}} zu den Favoriten hinzufügen",
+      "unpin": "{{name}} aus den Favoriten entfernen",
+      "uptime": "Laufzeit",
+      "uptimeLessMinute": "< 1 min",
+      "uptimeDays": "{{count}} d",
+      "uptimeHours": "{{count}} h",
+      "uptimeMinutes": "{{count}} min",
+      "serviceLinks": "Dienstlinks",
+      "editLinks": "Links verwalten",
+      "linksHelp": "Füge die tatsächlichen Adressen des Webpanels, der Website oder der Karte hinzu. Leere Felder bleiben auf der Karte verborgen. Verwende HTTP- oder HTTPS-URLs ohne Passwörter oder Token-Abfrageparameter. Diese Links ändern keine Portzuweisungen.",
+      "linksLoadFailed": "Dienstlinks konnten nicht geladen werden. Schließe diesen Dialog und versuche es erneut.",
+      "linkKinds": {
+        "panel": "Webpanel",
+        "website": "Website",
+        "map": "Karte / Minimap"
+      },
+      "linkErrors": {
+        "SERVICE_LINKS_INVALID": "Verwende jeden Linktyp höchstens einmal und gib HTTP- oder HTTPS-Adressen ohne Zugangsdaten oder Abfrageparameter ein.",
+        "SERVICE_LINKS_CONFLICT": "Die Dienstkonfiguration wurde geändert. Bewahre deine URLs auf, schließe diesen Dialog und lade die aktuellen Einstellungen.",
+        "SERVICE_LINKS_FAILED": "Dienstlinks konnten nicht gespeichert werden. Bitte versuche es erneut."
+      }
+    }
   }
 }

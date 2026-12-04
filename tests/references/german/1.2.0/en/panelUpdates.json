@@ -1,0 +1,29 @@
+{
+  "panelUpdates": {
+    "title": "Panel updates",
+    "available": "A new panel release is available",
+    "description": "Panel version, release notes and controlled updates.",
+    "details": "View details",
+    "check": "Check for updates",
+    "current": "Current version",
+    "latest": "Latest version",
+    "checking": "Checking the release…",
+    "changelog": "Release notes",
+    "noNotes": "No release notes.",
+    "github": "Open release on GitHub",
+    "developmentHelp": "This is a development environment. The panel checks releases without overwriting local code or uncommitted changes.",
+    "releaseHelp": "Updating the deployment requires a verified package, a safety backup and approval for migrations. Checking the version does not install an update.",
+    "errors": {
+      "RELEASE_UNAVAILABLE": "The release check failed. The last known result was preserved.",
+      "RATE_LIMITED": "GitHub rate limited the request. We will check again later."
+    },
+    "steps": {
+      "verify": "Check compatibility with agents, plugins and environment requirements.",
+      "backup": "Create and verify a backup of the database, configuration and encryption keys.",
+      "maintenance": "Enable maintenance and wait for active operations to finish.",
+      "stage": "Stage a signed release in a new directory or image, preserving the current version.",
+      "migrate": "Approve and apply required migrations.",
+      "health": "Switch releases and check API, database and agent connections. Code rollback requires a compatible database schema."
+    }
+  }
+}

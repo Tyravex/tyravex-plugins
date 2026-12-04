@@ -121,6 +121,33 @@
       "other": "Offline / andere",
       "nodes": "Knoten",
       "countryUnknown": "Unbekanntes Land"
+    },
+    "services": {
+      "noPermission": "Du hast keine Berechtigung, die diesem Knoten zugewiesenen Dienste anzusehen.",
+      "help": "Diesem Knoten zugewiesene Dienste. Der Installationsstatus sagt nicht aus, ob eine Anwendung läuft.",
+      "search": "Nach Name oder ID suchen",
+      "installStatus": "Installationsstatus",
+      "name": "Dienst",
+      "egg": "Egg",
+      "connection": "Adresse und Ports",
+      "empty": "Keine Dienste entsprechen diesen Filtern.",
+      "loadError": "Die Knotendienste konnten nicht geladen werden. Versuche es erneut.",
+      "status": {
+        "DRAFT": "Entwurf",
+        "PENDING_INSTALL": "Installation ausstehend",
+        "INSTALLING": "Wird installiert",
+        "INSTALLED": "Installiert",
+        "FAILED": "Installation fehlgeschlagen"
+      }
+    },
+    "agent": {
+      "connected": "Agent verbunden",
+      "disconnected": "Agent nicht verbunden",
+      "loadError": "Die Agent-Verbindung konnte nicht geprüft werden. Versuche es erneut.",
+      "connectionHelp": "Diese Verbindung beschreibt den Knotenagenten, nicht den Betriebszustand seiner Dienste.",
+      "capabilities": "Unterstützte Funktionen — technische Details",
+      "noCapabilities": "Keine Funktionen gemeldet. Verbinde den Agenten, um aktuelle Informationen abzurufen.",
+      "services": "Zugewiesene Dienste ansehen"
     }
   }
 }

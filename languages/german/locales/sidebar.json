@@ -15,6 +15,7 @@
       "system": "System"
     },
     "soon": "Bald",
+    "toggleGroup": "Ein- oder ausklappen: {{name}}",
     "userPanel": "Benutzerbereich",
     "userNavigation": {
       "overview": "Übersicht",
@@ -28,9 +29,10 @@
     "favorites": {
       "title": "Bevorzugte Dienste",
       "loading": "Wird geladen…",
-      "empty": "Noch keine bevorzugten Dienste. Das Anheften wird nach der Integration der Favoritenfunktion verfügbar.",
+      "empty": "Füge einen Dienst über den Stern auf seiner Karte zu den Favoriten hinzu.",
       "showLess": "Weniger anzeigen",
-      "showAll": "Alle anzeigen ({{count}})"
+      "showAll": "Alle anzeigen ({{count}})",
+      "error": "Bevorzugte Dienste konnten nicht geladen werden."
     },
     "userNavigationLabel": "Benutzernavigation"
   }

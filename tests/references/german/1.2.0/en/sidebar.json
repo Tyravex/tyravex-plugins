@@ -1,0 +1,39 @@
+{
+  "sidebar": {
+    "administration": "Administration",
+    "administrationNavigation": "Administration navigation",
+    "adminPanel": "Admin panel",
+    "comingLater": "Coming in a later development stage",
+    "mainNavigation": "Main navigation",
+    "sections": {
+      "eggs": "Eggs System",
+      "account": "Account",
+      "infrastructure": "Infrastructure",
+      "management": "Management",
+      "operations": "Operations",
+      "plugins": "Plugins",
+      "system": "System"
+    },
+    "soon": "Soon",
+    "toggleGroup": "Expand or collapse: {{name}}",
+    "userPanel": "User panel",
+    "userNavigation": {
+      "overview": "Overview",
+      "services": "All services",
+      "projects": "Projects & groups",
+      "shared": "Shared with me",
+      "operations": "Operations",
+      "activity": "Activity history",
+      "resources": "Resources"
+    },
+    "favorites": {
+      "title": "Favorite services",
+      "loading": "Loading…",
+      "empty": "Use the star on a service card to add it to favorites.",
+      "showLess": "Show less",
+      "showAll": "Show all ({{count}})",
+      "error": "Unable to load favorite services."
+    },
+    "userNavigationLabel": "User navigation"
+  }
+}
