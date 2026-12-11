@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.support-center",
+  "version": "0.4.0",
+  "compatibleInstalledVersions": [
+    "0.3.2",
+    "0.3.1"
+  ],
+  "name": "Support Center",
+  "description": "Support tickets, staff conversations and controlled temporary access to services.",
+  "type": "integration",
+  "runtime": "native",
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Support Center",
+        "description": "Support tickets, staff conversations and controlled temporary access to services."
+      },
+      "pl": {
+        "name": "Centrum pomocy",
+        "description": "Zgłoszenia pomocy, rozmowy z obsługą i kontrolowany czasowy dostęp do usług."
+      },
+      "de": {
+        "name": "Support-Center",
+        "description": "Supportanfragen, Gespräche mit dem Support und kontrollierter temporärer Zugriff auf Dienste."
+      }
+    }
+  },
+  "translations": {
+    "namespace": "plugin.tyravex.support-center",
+    "defaultLanguage": "en",
+    "languages": [
+      "en",
+      "pl",
+      "de"
+    ]
+  },
+  "database": {
+    "schema": "plugin_support_center",
+    "migrations": [
+      "001_initial",
+      "002_managed_roles",
+      "003_workflow",
+      "004_reliability"
+    ]
+  },
+  "permissions": [
+    "support:read",
+    "support:manage",
+    "support:access"
+  ],
+  "roleTemplates": [
+    {
+      "name": "Support",
+      "permissions": [
+        "support:read",
+        "support:manage"
+      ]
+    }
+  ],
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  }
+}

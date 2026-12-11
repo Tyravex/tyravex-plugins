@@ -1,2 +1,4 @@
 /** Only host-reviewed native plugins may execute migrations or register capabilities. */
-export { SUPPORT_CENTER_MANIFEST as supportCenterManifest } from '@shared/types';
+import { parseNativePluginManifest } from '@shared/types';
+import manifest from './plugin.manifest.json';
+export const supportCenterManifest = parseNativePluginManifest(manifest);

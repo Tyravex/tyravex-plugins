@@ -87,7 +87,8 @@ foreach ($plugin in $registry.plugins) {
         $manifest.schemaVersion -ne 1 -or
         $manifest.id -cne $plugin.id -or
         $manifest.type -cne $plugin.type -or
-        $manifest.version -cne $plugin.version) {
+        $manifest.version -cnotmatch '^\d+\.\d+\.\d+$' -or
+        [version]$manifest.version -lt [version]$plugin.version) {
         throw "Registry/manifest mismatch: $($plugin.id)"
     }
 
@@ -101,13 +102,45 @@ foreach ($plugin in $registry.plugins) {
         throw "SHA-256 mismatch for $($plugin.id)"
     }
 
+    # A newer local draft must never relabel an already published download URL.
+    # Validate that URL against its immutable versioned archive, not the draft.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::OpenRead($zipPath)
+    try {
+        $entry = @($archive.Entries | Where-Object { $_.FullName -ceq 'manifest.json' })
+        if ($entry.Count -ne 1 -or $entry[0].Length -gt 1MB) { throw 'Invalid release manifest entry.' }
+        $reader = [IO.StreamReader]::new($entry[0].Open(), [Text.Encoding]::UTF8, $true)
+        try { $released = $reader.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop } finally { $reader.Dispose() }
+        if ($released.schemaVersion -ne 1 -or $released.id -cne $plugin.id -or
+            $released.type -cne $plugin.type -or $released.version -cne $plugin.version) {
+            throw "Registry/release archive mismatch: $($plugin.id)"
+        }
+        if ($null -ne $released.PSObject.Properties['presentation']) {
+            if ($released.presentation.defaultLanguage -cne 'en' -or
+                $released.name -cne $released.presentation.locales.en.name -or
+                $released.description -cne $released.presentation.locales.en.description -or
+                $plugin.name -cne $released.name -or $plugin.description -cne $released.description -or
+                $null -eq $plugin.PSObject.Properties['presentation'] -or
+                ($plugin.presentation | ConvertTo-Json -Depth 10 -Compress) -cne ($released.presentation | ConvertTo-Json -Depth 10 -Compress)) {
+                throw "Registry/released plugin-owned presentation mismatch: $($plugin.id)"
+            }
+        }
+    } finally { $archive.Dispose() }
+    if ($manifest.version -ceq $plugin.version -and $null -ne $manifest.PSObject.Properties['presentation']) {
+        if ($plugin.name -cne $manifest.name -or $plugin.description -cne $manifest.description -or
+            $null -eq $plugin.PSObject.Properties['presentation'] -or
+            ($plugin.presentation | ConvertTo-Json -Depth 10 -Compress) -cne ($manifest.presentation | ConvertTo-Json -Depth 10 -Compress)) {
+            throw "Registry/plugin-owned presentation mismatch: $($plugin.id)"
+        }
+    }
+
     $tag = '{0}-v{1}' -f $plugin.id, $plugin.version
     $expectedUrl = 'https://github.com/Tyravex/tyravex-plugins/releases/download/{0}/{1}' -f $tag, $zipName
     if ($plugin.downloadUrl -cne $expectedUrl) {
         throw "Invalid official release URL for $($plugin.id). Expected: $expectedUrl"
     }
 
-    Write-Host "OK: $($plugin.id) v$($plugin.version), manifest and ZIP SHA-256 verified" `
+    Write-Host "OK: $($plugin.id) v$($plugin.version), released manifest and ZIP SHA-256 verified (local source $($manifest.version))" `
         -ForegroundColor Green
 }
 

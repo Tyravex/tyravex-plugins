@@ -1,3 +1,22 @@
+> Source boundary (0.4.0): all executable runtime, full business DTOs, frontend views and tests now live under the plugin-owned backend/frontend roots. This source package plugs into generic Plugin API 1; host entry imports are generated from the reviewed content lock. Installation, lifecycle, authorization and business behavior described below remain explicit.
+
+# Source release 0.4.0: metadata and host integration
+
+The current manifest owns English display fields and EN/PL/DE presentation. Its
+backend/frontend plugin.manifest.json copies are verified against the repository
+manifest. This release adds no database migration. Previous 0.3.1 installations
+remain compatible as explicitly declared by the reviewed manifest.
+
+The snapshot now contains plugin-owned files only. Generic host auth, lifecycle,
+role suspension, workspace access, presentation and routing prerequisites are
+listed in source-lock.json hostChecks. Synchronization does not replace these
+shared adapters. The historical 0.3.1 archive remains unchanged.
+
+The following implementation notes describe the existing Support workflows;
+historical validation results and version references retain their original meaning.
+
+---
+
 # Support Center: local native plugin
 
 Support Center 0.3.0 is a host-reviewed native functional plugin, not downloaded JavaScript. Its frontend manifest and PL/EN/DE translations live in `apps/frontend/src/plugins/support-center`; backend registration and reviewed migrations live in `apps/backend/src/plugins/support-center`. Shared contracts are in `packages/types/src/plugins` and `packages/types/src/support-center`. Business logic, API adapters, components, hooks, preview fixtures and tests remain in their own module folders.

@@ -1,7 +1,9 @@
 [CmdletBinding()]
 param(
     [Parameter()]
-    [string]$Language = 'german'
+    [ValidatePattern('^[a-z0-9]+(?:-[a-z0-9]+)*$')]
+    [string]$Language = 'german',
+    [switch]$VerifyOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,6 +41,36 @@ if ($manifest.id -cnotmatch '^tyravex\.language\.[a-z0-9.-]+$') {
 
 if ($manifest.version -notmatch '^\d+\.\d+\.\d+$') {
     throw "Invalid plugin version: $($manifest.version)"
+}
+
+# The plugin owns all display text. Top-level fields are the English fallback.
+$presentation = $manifest.PSObject.Properties['presentation']
+if ($null -eq $presentation -or $manifest.presentation.defaultLanguage -cne 'en' -or
+    (@($manifest.presentation.locales.PSObject.Properties.Name | Sort-Object) -join ',') -cne 'de,en,pl') {
+    throw 'Plugin presentation must declare English fallback and EN/PL/DE locales.'
+}
+foreach ($locale in $manifest.presentation.locales.PSObject.Properties) {
+    if ((@($locale.Value.PSObject.Properties.Name | Sort-Object) -join ',') -cne 'description,name') {
+        throw "Presentation fields differ: $($locale.Name)"
+    }
+    foreach ($field in @('name', 'description')) {
+        $text = $locale.Value.$field
+        $limit = if ($field -eq 'name') { 120 } else { 1000 }
+        if ($text -isnot [string] -or [string]::IsNullOrWhiteSpace($text) -or
+            $text -cne $text.Trim() -or $text.Length -gt $limit -or
+            $text -match '[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069\ufffd]') {
+            throw "Invalid presentation $field : $($locale.Name)"
+        }
+        $actualPlaceholders = @([regex]::Matches($text, '\{\{[^}]+\}\}') | ForEach-Object { $_.Value } | Sort-Object)
+        $expectedPlaceholders = @([regex]::Matches($manifest.presentation.locales.en.$field, '\{\{[^}]+\}\}') | ForEach-Object { $_.Value } | Sort-Object)
+        if (($actualPlaceholders -join '|') -cne ($expectedPlaceholders -join '|')) {
+            throw "Presentation placeholders differ: $($locale.Name)/$field"
+        }
+    }
+}
+if ($manifest.name -cne $manifest.presentation.locales.en.name -or
+    $manifest.description -cne $manifest.presentation.locales.en.description) {
+    throw 'Manifest name and description must use the plugin English fallback.'
 }
 
 if ([string]::IsNullOrWhiteSpace($manifest.language.code)) {
@@ -121,6 +153,12 @@ Out-Null
 
 $archiveName = "$($manifest.id)-$($manifest.version).zip"
 $archivePath = Join-Path $distPath $archiveName
+if (-not $VerifyOnly -and ((Test-Path -LiteralPath $archivePath) -or (Test-Path -LiteralPath ($archivePath + '.sha256')))) {
+    throw 'Refusing to overwrite an existing plugin archive or checksum.'
+}
+if ($VerifyOnly -and -not (Test-Path -LiteralPath $archivePath -PathType Leaf)) {
+    throw 'An existing plugin archive is required for VerifyOnly.'
+}
 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -130,6 +168,7 @@ $tempArchivePath = Join-Path $distPath (
 )
 
 try {
+    if (-not $VerifyOnly) {
     $fileStream = [IO.File]::Open(
         $tempArchivePath,
         [IO.FileMode]::CreateNew
@@ -168,9 +207,10 @@ try {
     finally {
         $fileStream.Dispose()
     }
+    }
 
     $verifyArchive = [IO.Compression.ZipFile]::OpenRead(
-        $tempArchivePath
+        $(if ($VerifyOnly) { $archivePath } else { $tempArchivePath })
     )
 
     try {
@@ -196,13 +236,35 @@ try {
         if ($actualEntries.Count -ne $expectedEntries.Count) {
             throw 'Archive entry count mismatch.'
         }
+        foreach ($entryName in $expectedEntries) {
+            $entry = $verifyArchive.GetEntry($entryName)
+            $sourcePath = Join-Path $pluginRoot $entryName
+            if ($entry.Length -ne (Get-Item -LiteralPath $sourcePath).Length -or $entry.Length -gt 16MB) {
+                throw "Archive entry length mismatch: $entryName"
+            }
+            $inputStream = $entry.Open()
+            $sha = [Security.Cryptography.SHA256]::Create()
+            try {
+                $entryHash = [BitConverter]::ToString($sha.ComputeHash($inputStream))
+                $sourceHash = [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($sourcePath)))
+            } finally { $inputStream.Dispose(); $sha.Dispose() }
+            if ($entryHash -cne $sourceHash) { throw "Archive content differs: $entryName" }
+        }
     }
     finally {
         $verifyArchive.Dispose()
     }
 
-    Move-Item -LiteralPath $tempArchivePath `
-        -Destination $archivePath -Force
+    if (-not $VerifyOnly) { [IO.File]::Move($tempArchivePath, $archivePath) }
+    $hash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($VerifyOnly) {
+        if (Test-Path -LiteralPath ($archivePath + '.sha256')) {
+            if ((Get-Content -LiteralPath ($archivePath + '.sha256') -Raw).Trim() -cne $hash) { throw 'Archive checksum differs.' }
+        }
+    } else {
+        $checksumStream = [IO.File]::Open($archivePath + '.sha256', [IO.FileMode]::CreateNew)
+        try { $bytes = [Text.Encoding]::UTF8.GetBytes($hash + [Environment]::NewLine); $checksumStream.Write($bytes, 0, $bytes.Length) } finally { $checksumStream.Dispose() }
+    }
 }
 finally {
     if (Test-Path -LiteralPath $tempArchivePath) {

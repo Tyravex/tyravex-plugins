@@ -440,6 +440,19 @@ try {
         -ShouldSucceed $true `
         -PluginRoot $casePlugin
 
+    $previousHash = (Get-FileHash -LiteralPath $validArchive -Algorithm SHA256).Hash
+    $refusedOverwrite = $false
+    try { & (Join-Path $caseScripts 'build-language-plugin.ps1') -Language german *> $null } catch { $refusedOverwrite = $_.Exception.Message -like '*Refusing to overwrite*' }
+    if (-not $refusedOverwrite -or (Get-FileHash -LiteralPath $validArchive -Algorithm SHA256).Hash -cne $previousHash) {
+        throw 'Rebuilding must refuse an existing archive and preserve its bytes.'
+    }
+    $passed++
+    Write-Host 'PASS: Existing versioned ZIP cannot be overwritten'
+    & (Join-Path $caseScripts 'build-language-plugin.ps1') -Language german -VerifyOnly *> $null
+    if ((Get-FileHash -LiteralPath $validArchive -Algorithm SHA256).Hash -cne $previousHash) { throw 'VerifyOnly changed the existing archive.' }
+    $passed++
+    Write-Host 'PASS: VerifyOnly preserves the existing archive'
+
     $missingUtf8 = Join-Path $tempRoot 'missing-utf8.zip'
     $bytes = [IO.File]::ReadAllBytes($validArchive)
     $central = [BitConverter]::ToUInt32($bytes, $bytes.Length - 6)

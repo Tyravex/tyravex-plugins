@@ -48,13 +48,32 @@ jobs:
             - name: Test native source synchronization
               working-directory: tyravex-plugins
               run: |
-                  node --test tests/native/native-plugin.test.cjs
+                  node --test tests/native/*.test.cjs
                   if ($LASTEXITCODE -ne 0) { throw "Native source tests failed" }
 
-            - name: Build reviewed native source archive
+            - name: Validate plugin-owned German presentation
               working-directory: tyravex-plugins
               run: |
-                  ./scripts/build-native-plugin.ps1
+                  node scripts/plugin-metadata.cjs languages/german/manifest.json
+                  if ($LASTEXITCODE -ne 0) { throw "Plugin metadata verification failed" }
+
+            - name: Verify immutable historical archives against their original inventories
+              working-directory: tyravex-plugins
+              run: |
+                  ./scripts/verify-historical-archives.ps1 -IfPresent
+
+            - name: Build or verify each reviewed native source archive
+              working-directory: tyravex-plugins
+              run: |
+                  foreach ($plugin in @('support-center', 'user-last-seen')) {
+                      $manifest = Get-Content -LiteralPath "integrations/$plugin/manifest.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+                      $archive = "dist/$($manifest.id)-$($manifest.version)-source.zip"
+                      if (Test-Path -LiteralPath $archive) {
+                          ./scripts/build-native-plugin.ps1 -Plugin $plugin -VerifyOnly
+                      } else {
+                          ./scripts/build-native-plugin.ps1 -Plugin $plugin
+                      }
+                  }
 
             - name: Validate German translations
               working-directory: tyravex-plugins

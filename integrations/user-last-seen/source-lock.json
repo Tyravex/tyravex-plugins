@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "tyravex.user-last-seen",
+  "version": "0.2.0",
+  "distribution": "native-source",
+  "roots": [
+    "apps/backend/src/plugins/user-last-seen",
+    "apps/frontend/src/plugins/user-last-seen"
+  ],
+  "snapshotSha256": "3ffe0aa8b39300989894efc3a4df1d552cdf09cb4bdba681a5b3457ec4c72166",
+  "files": [
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/contracts/index.ts",
+      "sha256": "c39134b2372534e91bfc3dfa674d90ce9b6f310e7253c08ce318084e11b75f00"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/contracts/user-last-seen.types.ts",
+      "sha256": "829b8b107bb9c1a0e66da092d95d1a3c0ead42e06285ab5a67af9795dcbe1c29"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/definition.ts",
+      "sha256": "8661759906fcea4e09188a1dd369cd42c97cf7aa86f154bbb2a555e814f66a45"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/entry.ts",
+      "sha256": "e588dfece81f004eb4ab30c9ccc38dbf5b60186a84d01734dd46306d38f0dc7f"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/manifest.ts",
+      "sha256": "10adde387e24a036e18eb05545e0cbb339db81861e5a3b628a51058d39ce7cd9"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/migrations/001-initial.ts",
+      "sha256": "e0e671e9858cb47910ac46f0feaeda08a3e8b1660e06ed44b882e04dafef805f"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/module.ts",
+      "sha256": "071bce8f9bf53846ba4159279423ac9859aa41c6dc8f27ec1e177bf5ef4d255f"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/plugin.manifest.json",
+      "sha256": "76857ded9cd4c52109bd17bcd16f5e3f2655a5cbbcaaf0a989334c97bf3ad72e"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/test/auth-user-last-seen.spec.ts",
+      "sha256": "46e9599a2c29dbb3c99899ebbc3cd1e3ab7e24ef415b588da305888cd71b85ba"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/test/user-last-seen.database.spec.ts",
+      "sha256": "dab7f577c61b67fa70ae77e8d7d1f5f05223cc6632bd86cb3802d77f12b88245"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/test/user-last-seen.http.spec.ts",
+      "sha256": "7e83e0607c8700a6efecaa56adf9e2c7bbff3bc1df0d35d951b62c9dc3468a94"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/test/user-last-seen.policy.spec.ts",
+      "sha256": "d74491dc6f324c7dc4775b84cac2ef95f499ba3ac991bbd6352f7f592cd1c046"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/test/user-last-seen.service.spec.ts",
+      "sha256": "d74fd5f5a728c2fc7079d5af59afd5bcdb1b341565afa7bed360a244f7f4a1b3"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/user-last-seen.module.ts",
+      "sha256": "2e32acd84e1b8294ddcfc7fa51b25dc0bf56c5446d0aca09343ef740fc25c2e6"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/user-last-seen.policy.ts",
+      "sha256": "a1abdd04839ecee65d74884a92711ecc3dc6d6fe1d77763120d2ece1fed3c980"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/user-last-seen.queries.ts",
+      "sha256": "f5b6d0b04e42b13ad8b1f41c7fc1553670a7c7fd0b6773b50185a4b21096bf2c"
+    },
+    {
+      "path": "apps/backend/src/plugins/user-last-seen/runtime/user-last-seen.service.ts",
+      "sha256": "540c64d9d04ec58a79608cc6ac2e8d8725053aa71326aed86048d81197a36ee3"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/contracts/index.ts",
+      "sha256": "c39134b2372534e91bfc3dfa674d90ce9b6f310e7253c08ce318084e11b75f00"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/contracts/user-last-seen.types.ts",
+      "sha256": "df9b96cf4191a96e27c5c75badffdd536071eabb33a1907ecaaa2e9323af8061"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/entry.ts",
+      "sha256": "07d2662ec4793d2c98cfb08ad13d17a80e8ef6590cbff2a9ef5fa6669674cda5"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/extensions.tsx",
+      "sha256": "554ebd92da2386514bc928916620c0b23274a92e7762800657c6cd243dd50f2d"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/locales/de.json",
+      "sha256": "1e21a2e163a944daa408106d26f2bf89538b5a5f45bf56f4486f066f8a44d1b5"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/locales/en.json",
+      "sha256": "25a1c5b88a89c921266c0ecafdd13796a2d4fb2ef5c9d1060ba7825716a32881"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/locales/pl.json",
+      "sha256": "e5bc082c7b137174920fbdf60f4b759660662a6f59c76ce4bbee749f781afccd"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/manifest.ts",
+      "sha256": "98f1d9349f830b24e6d2d3362c56552d4c6276310dadb9941fe310c1246aac08"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/marketplace.tsx",
+      "sha256": "b79c3c4a258850b871da069272c7c8c7819b94c9198ca8fbe6970e18015b9afc"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/plugin.manifest.json",
+      "sha256": "d4ffe16c4ac2b14eb18e1381434866274c3f92c25a88a8afdd0fdb6f70d97bfd"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/api/userLastSeenPluginApi.ts",
+      "sha256": "69bc40d88d147acf3b080d307857361682c79a7f3803ec8bddc9637294d98ec5"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/components/LastLoginAt.tsx",
+      "sha256": "40cff78d68bedbbce3a42e5f27cccd2aca6bd76dd30c770d15c3181b4645d31b"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/components/UserLastSeenFilters.tsx",
+      "sha256": "7f809fda8aa4d58308b285827e20094c6ed1ca38eaa8a75082b2a80282943411"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/components/UserLastSeenPluginCard.tsx",
+      "sha256": "396d137aee1f6c96f576db5c92d4455a450078b57591db4e5b4f599c330b83ca"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/components/UserLastSeenPreview.tsx",
+      "sha256": "18f7e0f471a97d10b9dbb39532979282ff09533e4d5d87bd28704c464cc30481"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/lib/lastLoginDate.ts",
+      "sha256": "bd891bc5c1f5935c6551a11031b645949481c0a4856d5a491631cb7a1e0b2bd6"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/lib/refreshUserLastSeenAccess.ts",
+      "sha256": "c1935203348ac8f80a514f983f6e671ad8593ddaead29a79a8aaf5d41c095bff"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/lib/useUserLastSeenTranslation.ts",
+      "sha256": "90027887f4424d38123d738cb3ec93966423f35ff97badb2b880ec70dc79e3b2"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/lib/userLastSeenEvents.ts",
+      "sha256": "4b31aba681b7c3a185695d601464a1928f0dfd79910f73c99212096f28623010"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/AdminUserDetailsLastSeen.test.tsx",
+      "sha256": "f40f452f798ebe33b4e66a5b82d9fa31fed60c3ac7dca000be3f6fe03a204fad"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/AdminUserLastSeenIntegration.test.tsx",
+      "sha256": "f09614867aaed596dd3a3017db0a0d9f8e044db03f373e30fbfd19c1de80e6d6"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/UserLastSeenPluginCard.test.tsx",
+      "sha256": "2896ad6a87fcdc784f67e8a42c97018fa289e0885fb1b458894849c0bc2ec15f"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/UserLastSeenPresentation.test.tsx",
+      "sha256": "5a7c0933252d38bda96ca026a8038807f5946a9f2f4231a784b5a9087b32645f"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/fixtures.ts",
+      "sha256": "982e6c8e21418514bc81b3f607635b64bf2cdeb2d606b07e5566308d807991aa"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/lastLoginDate.test.ts",
+      "sha256": "d9a5e85bbe549633740e9d85935ff44ece461a872df1881a0314fd47bbd419ca"
+    },
+    {
+      "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/useAdminUsersLastSeen.test.tsx",
+      "sha256": "8427202aa62e1a00d18f5a4c2a1a74f55763828d81765baf6be070c27d52528f"
+    }
+  ],
+  "hostChecks": [
+    {
+      "path": "apps/backend/src/modules/plugins/sdk/backend-plugin.ts",
+      "contains": "export interface BackendPluginEntry"
+    },
+    {
+      "path": "apps/backend/src/modules/plugins/sdk/plugin-runtime.service.ts",
+      "contains": "export class PluginRuntimeService"
+    },
+    {
+      "path": "apps/backend/src/app.module.ts",
+      "contains": "backendPluginModules"
+    },
+    {
+      "path": "apps/backend/src/modules/plugins/functional/native-plugin-registry.ts",
+      "contains": "backendPlugins.map"
+    },
+    {
+      "path": "apps/backend/src/modules/plugins/functional/native-plugin-migrations.ts",
+      "contains": "applyNativePluginMigrations"
+    },
+    {
+      "path": "apps/frontend/src/features/plugins/sdk/frontend-plugin.ts",
+      "contains": "export interface FrontendPluginDefinition"
+    },
+    {
+      "path": "apps/frontend/src/features/plugins/sdk/registry.ts",
+      "contains": "getFrontendPlugins"
+    },
+    {
+      "path": "scripts/plugins/composition.cjs",
+      "contains": "function review("
+    }
+  ]
+}

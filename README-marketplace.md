@@ -4,6 +4,15 @@ Official plugin registry for the Tyravex hosting panel.
 
 This repository provides the registry metadata and release packages used by the Tyravex Marketplace.
 
+## Source metadata versus publication
+
+Every new plugin manifest owns its English `name` and `description` plus
+`presentation.defaultLanguage: "en"` and EN/PL/DE localized display fields.
+Registry generation copies those fields; it does not invent display text in core.
+The current German1.2.1/native0.3.2+0.1.1 working sources are local drafts.
+Published registry URLs/checksums remain bound to their existing release archives.
+Verification supports a newer local source without falsely advertising its ZIP.
+
 ## Official registry
 
 The official registry is available at:

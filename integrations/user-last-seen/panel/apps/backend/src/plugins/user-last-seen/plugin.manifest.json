@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.user-last-seen",
+  "version": "0.2.0",
+  "compatibleInstalledVersions": ["0.1.1", "0.1.0"],
+  "name": "Last login",
+  "description": "Shows administrators the last successful user login and lets them filter accounts by login date.",
+  "type": "integration",
+  "runtime": "native",
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Last login",
+        "description": "Shows administrators the last successful user login and lets them filter accounts by login date."
+      },
+      "pl": {
+        "name": "Ostatnie logowanie",
+        "description": "Pokazuje administratorom ostatnie udane logowanie użytkownika i pozwala filtrować konta według daty logowania."
+      },
+      "de": {
+        "name": "Letzte Anmeldung",
+        "description": "Zeigt Administratoren die letzte erfolgreiche Benutzeranmeldung und ermöglicht das Filtern von Konten nach Anmeldedatum."
+      }
+    }
+  },
+  "translations": {
+    "namespace": "plugin.tyravex.user-last-seen",
+    "defaultLanguage": "en",
+    "languages": ["en", "pl", "de"]
+  },
+  "database": {
+    "schema": "plugin_user_last_seen",
+    "migrations": ["001_initial"]
+  },
+  "permissions": ["user-last-seen:read"],
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  }
+}

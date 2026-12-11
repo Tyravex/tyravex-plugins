@@ -4,6 +4,11 @@ const { digest, inside } = require("./files.cjs");
 
 function plan(plugin, panelRoot) {
   const root = fs.realpathSync(panelRoot);
+  const approvalPath = inside(root, 'plugins/native-source.lock.json');
+  if (!fs.existsSync(approvalPath)) throw new Error('Missing host reviewed source lock; review this repository snapshot in the panel first');
+  const approved = JSON.parse(fs.readFileSync(approvalPath, 'utf8'));
+  const entry = approved.plugins?.find(value => value.id === plugin.manifest.id);
+  if (approved.schemaVersion !== 1 || approved.pluginApiVersion !== 1 || !entry || entry.snapshotSha256 !== plugin.lock.snapshotSha256 || JSON.stringify(entry.files) !== JSON.stringify(plugin.lock.files)) throw new Error('Repository snapshot is not approved by the host reviewed source lock');
   for (const check of plugin.lock.hostChecks) {
     const file = inside(root, check.path);
     if (
@@ -45,13 +50,17 @@ function plan(plugin, panelRoot) {
               : "CONFLICT",
     };
   });
-  return { root, receiptPath, changes };
+  return { root, receiptPath, receiptHash: fs.existsSync(receiptPath) ? digest(fs.readFileSync(receiptPath)) : null, changes };
 }
 function apply(plugin, proposal) {
   if (proposal.changes.some((change) => change.state === "CONFLICT"))
     throw new Error(
       "Local changes conflict with this plugin. No files were written.",
     );
+  // Host integration and the ownership receipt can change independently of plugin-owned files.
+  const refreshed = plan(plugin, proposal.root);
+  if (refreshed.receiptHash !== proposal.receiptHash || JSON.stringify(refreshed.changes) !== JSON.stringify(proposal.changes))
+    throw new Error("Panel changed since the synchronization plan");
   // Recheck the entire proposal before writing any source file.
   const contents = new Map();
   for (const change of proposal.changes) {

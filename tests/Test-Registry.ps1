@@ -221,6 +221,34 @@ try {
         $m.id = 'tyravex.language.other'
         Write-JsonFile -Path $path -Value $m
     }
+    Invoke-RegistryTest -Name 'Newer source draft preserves the published release URL and archive' -ShouldSucceed $true -Modify {
+        param($root)
+        $path = Join-Path $root 'languages/german/manifest.json'
+        $m = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
+        $m.version = '1.2.2'
+        Write-JsonFile -Path $path -Value $m
+    }
+    Invoke-RegistryTest -Name 'Same-version registry cannot replace plugin-owned English fallback' -ShouldSucceed $false -Modify {
+        param($root)
+        Update-Registry $root { param($r) $r.plugins[0].name = 'Other display name' }
+    }
+    Invoke-RegistryTest -Name 'Same-version registry cannot replace plugin-owned localized description' -ShouldSucceed $false -Modify {
+        param($root)
+        Update-Registry $root { param($r) $r.plugins[0].presentation.locales.de.description = 'Andere Beschreibung.' }
+    }
+    Invoke-RegistryTest -Name 'Matching source and registry edits cannot rewrite metadata inside the released ZIP' -ShouldSucceed $false -Modify {
+        param($root)
+        $path = Join-Path $root 'languages/german/manifest.json'
+        $m = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
+        $m.name = 'Edited after building'
+        $m.presentation.locales.en.name = $m.name
+        Write-JsonFile -Path $path -Value $m
+        Update-Registry $root {
+            param($r)
+            $r.plugins[0].name = 'Edited after building'
+            $r.plugins[0].presentation.locales.en.name = 'Edited after building'
+        }
+    }
 
     Write-Host ''
     Write-Host '============================='

@@ -4,7 +4,19 @@ Official plugins and language packs for **Tyravex**.
 
 This repository contains official plugin sources, language packs, build and verification scripts, automated tests, and the public registry used by the Tyravex Marketplace.
 
-## Available plugins
+## Local source drafts
+
+The current working sources prepare German Language Pack **1.2.1**, Support Center
+**0.4.0** and Last login **0.2.0**. Each plugin owns its English fallback and localized
+EN/PL/DE names and descriptions in its manifest. These local source changes are
+not published releases and do not install or activate any plugin.
+
+The public registry below still points to the immutable published German **1.2.0**
+archive. Do not regenerate its download URL until the new release asset exists.
+Native source packages remain separate from language/theme ZIP installation.
+Existing historical archives and German English references are not rewritten.
+
+## Available published plugins
 
 | Plugin                    | Type          | Version | Language         |
 | ------------------------- | ------------- | ------- | ---------------- |

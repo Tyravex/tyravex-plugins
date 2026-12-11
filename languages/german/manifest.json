@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "tyravex.language.german",
   "type": "language",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "language": {
     "code": "de",
     "name": "German",
@@ -42,5 +42,24 @@
       "./locales/serviceMembers.json",
       "./locales/serviceDatabases.json"
     ]
+  },
+  "name": "German Language Pack",
+  "description": "German (Deutsch) translations for Tyravex.",
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "German Language Pack",
+        "description": "German (Deutsch) translations for Tyravex."
+      },
+      "pl": {
+        "name": "Niemiecki pakiet językowy",
+        "description": "Niemieckie tłumaczenia interfejsu Tyravex."
+      },
+      "de": {
+        "name": "Deutsches Sprachpaket",
+        "description": "Deutsche Übersetzungen für Tyravex."
+      }
+    }
   }
 }

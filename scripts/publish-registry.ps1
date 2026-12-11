@@ -22,6 +22,18 @@ $zipPath = Join-Path $RepositoryRoot ('dist/' + $zipName)
 if (-not (Test-Path -LiteralPath $zipPath -PathType Leaf)) {
     throw "ZIP not found: $zipPath. First run .\scripts\build-language-plugin.ps1 -Language german"
 }
+# Publication metadata must describe these exact built bytes, not a later edit.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::OpenRead($zipPath)
+try {
+    $entries = @($archive.Entries | Where-Object { $_.FullName -ceq 'manifest.json' })
+    if ($entries.Count -ne 1 -or $entries[0].Length -gt 1MB) { throw 'Invalid built manifest entry.' }
+    $reader = [IO.StreamReader]::new($entries[0].Open(), [Text.Encoding]::UTF8, $true)
+    try { $built = $reader.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop } finally { $reader.Dispose() }
+    if (($built | ConvertTo-Json -Depth 50 -Compress) -cne ($manifest | ConvertTo-Json -Depth 50 -Compress)) {
+        throw 'Source manifest changed after building; registry generation is refused.'
+    }
+} finally { $archive.Dispose() }
 $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
 $tag = '{0}-v{1}' -f $manifest.id, $manifest.version
 $url = '{0}/{1}/{2}' -f $ReleaseBaseUrl.TrimEnd('/'), $tag, $zipName
@@ -30,8 +42,9 @@ $registry = [ordered]@{
     plugins       = @(
         [ordered]@{
             id          = $manifest.id
-            name        = 'German Language Pack'
-            description = 'German (Deutsch) translations for Tyravex.'
+            name        = $manifest.name
+            description = $manifest.description
+            presentation = $manifest.presentation
             type        = $manifest.type
             version     = $manifest.version
             downloadUrl = $url

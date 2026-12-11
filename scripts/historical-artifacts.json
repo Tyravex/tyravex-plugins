@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "archives": [
+    {
+      "path": "dist/tyravex.language.german-1.0.0.zip",
+      "sha256": "490937acb97bdb2667179b1e897e635c33e468020d828d7b2bf4d8ecf93e5bd3"
+    },
+    {
+      "path": "dist/tyravex.language.german-1.1.0.zip",
+      "sha256": "1cacc67584a5f0663cb2a68f8466f67a3f01822487f37a4919482aab82ffacb0"
+    },
+    {
+      "path": "dist/tyravex.language.german-1.1.1.zip",
+      "sha256": "17f59da92e2c687d8f35be5bfdc1a9a8ab9ebf9fee6a087dc71b3d49d7e93422"
+    },
+    {
+      "path": "dist/tyravex.language.german-1.2.0.zip",
+      "sha256": "b99205199549eb31853fc74e38ffa82d794dc367a9bc6ae222273a972c4e8771"
+    },
+    {
+      "path": "dist/tyravex.support-center-0.3.0-source.zip",
+      "sha256": "c9f95b170219f236e843a921eb7675085d935ddf71ec82ae7e3064464c6ff871"
+    },
+    {
+      "path": "dist/tyravex.support-center-0.3.1-source.zip",
+      "sha256": "0e3f55ba3fd1039d7c03ee50ec4da840e3436bced45e587499aa33dcc0adcad8"
+    },
+    {
+      "path": "dist/tyravex.user-last-seen-0.1.0-source.zip",
+      "sha256": "3121b2ba5c175078ebebfbed6d5b79a825c8faf9bcfe05beef5c5f2df583f567"
+    },
+    {
+      "path": "dist/tyravex.language.german-1.2.1.zip",
+      "sha256": "0e18bec3ff21058683279bce4eed9220658894f442084bec2efb440cc33225cc"
+    },
+    {
+      "path": "dist/tyravex.support-center-0.3.2-source.zip",
+      "sha256": "16f02584450c60139016325b59373ab7a9bc0e4723c2f445b680f8013ce3a6e1"
+    },
+    {
+      "path": "dist/tyravex.user-last-seen-0.1.1-source.zip",
+      "sha256": "0f629b45dec772c054758d7a08781861d70d7d9433bbdad5b1bb6a5306c8e458"
+    }
+  ]
+}

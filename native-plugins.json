@@ -4,7 +4,7 @@
     {
       "id": "tyravex.support-center",
       "name": "Support Center",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "type": "integration",
       "runtime": "native",
       "distribution": "source",
@@ -15,7 +15,67 @@
         "pl",
         "de"
       ],
-      "requiresHostIntegration": true
+      "requiresHostIntegration": true,
+      "description": "Support tickets, staff conversations and controlled temporary access to services.",
+      "presentation": {
+        "defaultLanguage": "en",
+        "locales": {
+          "en": {
+            "name": "Support Center",
+            "description": "Support tickets, staff conversations and controlled temporary access to services."
+          },
+          "pl": {
+            "name": "Centrum pomocy",
+            "description": "Zgłoszenia pomocy, rozmowy z obsługą i kontrolowany czasowy dostęp do usług."
+          },
+          "de": {
+            "name": "Support-Center",
+            "description": "Supportanfragen, Gespräche mit dem Support und kontrollierter temporärer Zugriff auf Dienste."
+          }
+        }
+      },
+      "compatibility": {
+        "pluginApiVersion": 1,
+        "minimumPanelVersion": "0.0.0"
+      }
+    },
+    {
+      "id": "tyravex.user-last-seen",
+      "name": "Last login",
+      "version": "0.2.0",
+      "type": "integration",
+      "runtime": "native",
+      "distribution": "source",
+      "path": "integrations/user-last-seen",
+      "repositoryUrl": "https://github.com/Tyravex/tyravex-plugins",
+      "languages": [
+        "en",
+        "pl",
+        "de"
+      ],
+      "requiresHostIntegration": true,
+      "presentation": {
+        "defaultLanguage": "en",
+        "locales": {
+          "en": {
+            "name": "Last login",
+            "description": "Shows administrators the last successful user login and lets them filter accounts by login date."
+          },
+          "pl": {
+            "name": "Ostatnie logowanie",
+            "description": "Pokazuje administratorom ostatnie udane logowanie użytkownika i pozwala filtrować konta według daty logowania."
+          },
+          "de": {
+            "name": "Letzte Anmeldung",
+            "description": "Zeigt Administratoren die letzte erfolgreiche Benutzeranmeldung und ermöglicht das Filtern von Konten nach Anmeldedatum."
+          }
+        }
+      },
+      "description": "Shows administrators the last successful user login and lets them filter accounts by login date.",
+      "compatibility": {
+        "pluginApiVersion": 1,
+        "minimumPanelVersion": "0.0.0"
+      }
     }
   ]
 }

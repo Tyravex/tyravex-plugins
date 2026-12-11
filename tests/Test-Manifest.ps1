@@ -250,6 +250,27 @@ try {
         )
     }
 
+    Invoke-TestCase -Name 'Missing English fallback name' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.PSObject.Properties.Remove('name') }
+    }
+    Invoke-TestCase -Name 'Localized top-level name rejected' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.name = $m.presentation.locales.de.name }
+    }
+    Invoke-TestCase -Name 'Missing presentation locale' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.presentation.locales.PSObject.Properties.Remove('pl') }
+    }
+    Invoke-TestCase -Name 'Presentation placeholder mismatch' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.presentation.locales.de.description += ' {{unexpected}}' }
+    }
+    Invoke-TestCase -Name 'Non-English default presentation rejected' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.presentation.defaultLanguage = 'de' }
+    }
+
     Write-Host ''
     Write-Host '============================='
     Write-Host "Passed: $passed"
