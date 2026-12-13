@@ -9,7 +9,7 @@ This repository provides the registry metadata and release packages used by the 
 Every new plugin manifest owns its English `name` and `description` plus
 `presentation.defaultLanguage: "en"` and EN/PL/DE localized display fields.
 Registry generation copies those fields; it does not invent display text in core.
-The current German1.2.1/native0.3.2+0.1.1 working sources are local drafts.
+The current German 1.2.10 / native 0.4.0 + 0.2.0 working sources are local drafts.
 Published registry URLs/checksums remain bound to their existing release archives.
 Verification supports a newer local source without falsely advertising its ZIP.
 
@@ -209,3 +209,7 @@ Version 1.1.1 also translates repository update checks, verified package preview
 ## Marketplace integration in 0.3.1
 
 The compatible panel reads native-plugins.json together with the official package registry. Support Center appears once in Tyravex Official with Preview and confirmed lifecycle actions. Published, compiled and installed versions remain separate; a newer source release can require a panel update. Unknown/expired publication metadata is not presented as an unpublished plugin, and newer installed versions are never offered a downgrade. No migration definitions or live data are changed by this source release.
+
+## Local theme drafts
+
+[Aurora](themes/aurora/README.md) is prepared locally as a declarative theme ZIP. Its source owns EN/PL/DE names and descriptions. Preparing its archive does not add a registry entry, publish a release or install it in a panel. Publish the release asset and verify the checksum before advertising a downloadable version.

@@ -6,7 +6,7 @@ This repository contains official plugin sources, language packs, build and veri
 
 ## Local source drafts
 
-The current working sources prepare German Language Pack **1.2.1**, Support Center
+The current working sources prepare German Language Pack **1.2.10**, Support Center
 **0.4.0** and Last login **0.2.0**. Each plugin owns its English fallback and localized
 EN/PL/DE names and descriptions in its manifest. These local source changes are
 not published releases and do not install or activate any plugin.
@@ -293,3 +293,16 @@ Native integration sources are listed separately in `native-plugins.json`. They 
 ## Marketplace integration in 0.3.1
 
 The compatible panel reads native-plugins.json together with the official package registry. Support Center appears once in Tyravex Official with Preview and confirmed lifecycle actions. Published, compiled and installed versions remain separate; a newer source release can require a panel update. Unknown/expired publication metadata is not presented as an unpublished plugin, and newer installed versions are never offered a downgrade. No migration definitions or live data are changed by this source release.
+
+## Aurora theme source draft
+
+The declarative theme lives in [themes/aurora](themes/aurora/README.md), separately from the panel. Its manifest owns the English fallback and EN/PL/DE plugin presentation. Version **1.0.0** is a local draft, with an installable ZIP built into the ignored `dist/` directory. It is not registered in the public Marketplace until its release is published.
+
+```sh
+node --test tests/themes/theme-plugin.test.cjs
+node scripts/theme-plugin.cjs verify --theme aurora
+node scripts/theme-plugin.cjs build --theme aurora
+node scripts/theme-plugin.cjs verify-archive --theme aurora
+```
+
+See the theme README for manual ZIP installation and administrator-controlled availability. Rebuilding an existing version is refused; verify it or bump the source version instead.

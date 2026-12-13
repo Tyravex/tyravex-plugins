@@ -57,6 +57,18 @@ jobs:
                   node scripts/plugin-metadata.cjs languages/german/manifest.json
                   if ($LASTEXITCODE -ne 0) { throw "Plugin metadata verification failed" }
 
+            - name: Test and package declarative themes
+              working-directory: tyravex-plugins
+              run: |
+                  node --test tests/themes/theme-plugin.test.cjs
+                  if ($LASTEXITCODE -ne 0) { throw "Theme source tests failed" }
+                  node scripts/theme-plugin.cjs verify --theme aurora
+                  if ($LASTEXITCODE -ne 0) { throw "Theme source validation failed" }
+                  node scripts/theme-plugin.cjs build --theme aurora
+                  if ($LASTEXITCODE -ne 0) { throw "Theme packaging failed" }
+                  node scripts/theme-plugin.cjs verify-archive --theme aurora
+                  if ($LASTEXITCODE -ne 0) { throw "Theme archive verification failed" }
+
             - name: Verify immutable historical archives against their original inventories
               working-directory: tyravex-plugins
               run: |

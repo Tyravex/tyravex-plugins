@@ -1,0 +1,105 @@
+{
+  "panelReset": {
+    "title": "Panel zurücksetzen",
+    "entryHelp": "Stelle die Anfangseinstellungen wieder her und behalte ausgewählte Daten, oder bereite eine vollständige Rücksetzung zum Einrichtungsassistenten vor.",
+    "open": "Rücksetzoptionen öffnen",
+    "ownerOnly": "Nur ein aktiver Panel-Owner darf das Panel zurücksetzen.",
+    "description": "Wähle zuerst den Umfang und prüfe den Plan. Die Vorbereitung löscht keine Daten. Erforderliche Abhängigkeiten werden vor der Bestätigung angezeigt.",
+    "selective": "Zurücksetzen mit Datenerhalt",
+    "selectiveHelp": "Systemeinstellungen, SMTP, Richtlinien und Sitzungen werden zurückgesetzt. Wähle die zu behaltenden Daten. Das ausführende Owner-Konto, seine Rollen und die 2FA-Einrichtung bleiben erhalten.",
+    "full": "Panel vollständig zurücksetzen",
+    "fullHelp": "Löscht Panel-Daten einschließlich Konten und Einstellungen und öffnet die Ersteinrichtung mit einem neuen Installationscode. Das Programm wird nicht deinstalliert und der Datenträger nicht sicher gelöscht.",
+    "remoteHelp": "Zugewiesene oder installierte Dienste, externe Datenbanken, ungeklärte Vorgänge und Plugin-Daten verhindern die Löschung. Prüfe zuerst die Ressourcen und deinstalliere Plugins samt Daten. Das Löschen von Datensätzen entfernt keine Agent-Container oder Dateien.",
+    "chooseKeep": "Daten behalten",
+    "prepareSelective": "Rücksetzplan vorbereiten",
+    "prepareFull": "Vollständige Rücksetzung vorbereiten",
+    "review": "Umfang der Rücksetzung prüfen",
+    "expires": "Plan gültig bis: {{at}}",
+    "effectiveKeep": "Behaltene Daten mit Abhängigkeiten",
+    "none": "Keine Anwendungsdaten",
+    "dataDetails": "Daten und Abhängigkeiten",
+    "table": "Tabelle",
+    "records": "Anzahl der Datensätze",
+    "action": "Aktion",
+    "retain": "Behalten",
+    "ownerRetained": "Nur ausführenden Owner behalten",
+    "remove": "Löschen",
+    "backupHelp": "Vor Änderungen wird eine verschlüsselte Sicherung der Datenbank und Panel-Dateien mit SHA-256 und Archivauthentifizierung geprüft. Ohne gültige Sicherung erfolgt keine Rücksetzung. Spielwelten und externe Dienstdatenbanken sind nicht enthalten.",
+    "confirmPhrase": "Genau eingeben: {{phrase}}",
+    "password": "Aktuelles Passwort",
+    "mfa": "2FA-Code oder einmaliger Wiederherstellungscode",
+    "back": "Umfang ändern",
+    "execute": "Bestätigen und zurücksetzen",
+    "preparing": "Wird geprüft…",
+    "alwaysKeep": "Programmdateien, Verbindungseinstellungen, Verschlüsselungsschlüssel, Migrationen, vorhandene Sicherungsarchive und technische Rücksetzbelege bleiben erhalten. Unbenutzte Grafikdateien in geschützten Host-Verzeichnissen werden nicht gelöscht. Notsicherungen liegen im Unterverzeichnis reset-safety außerhalb der normalen Sicherungsrotation.",
+    "sessionHelp": "Agent-Verbindungen und Panel-Hintergrundaufgaben werden während der Rücksetzung geschlossen. Dienst-Container behalten ihren Zustand. Sitzungen werden abgemeldet. Schließe vorher weitere Backend-Instanzen und Datenbankverbindungen.",
+    "inProgress": "Rücksetzung läuft",
+    "completed": "Rücksetzung abgeschlossen",
+    "failed": "Rücksetzung nicht abgeschlossen",
+    "waiting": "Das Panel wechselt den Modus oder die Verbindung wurde unterbrochen. Das Ergebnis wird geprüft. Starte diesen Vorgang nicht erneut.",
+    "backupReceipt": "Kennung der Notsicherung: {{id}}",
+    "goSetup": "Installationsassistent öffnen",
+    "goLogin": "Zur Anmeldung",
+    "newCode": "Den neuen Installationscode findest du in den aktuellen Backend-Startprotokollen oder in der geschützten Codedatei. Die bei der Bereitstellung gespeicherte Codekopie ist nicht mehr aktuell.",
+    "genericError": "Der Vorgang konnte nicht bestätigt werden. Prüfe den aktuellen Panel-Zustand vor einem erneuten Versuch.",
+    "groups": {
+      "accounts": {
+        "title": "Konten und Berechtigungen",
+        "help": "Benutzerkonten, Rollen und 2FA-Einrichtung. Der ausführende Owner und RBAC bleiben auch ohne diese Auswahl erhalten."
+      },
+      "infrastructure": {
+        "title": "Infrastruktur",
+        "help": "Knoten, Regionen, Standorte, Adressen, Ports, Domains und Datenbank-Hosts."
+      },
+      "services": {
+        "title": "Dienste",
+        "help": "Dienstkonfigurationen, Mitbenutzer und Zeitpläne. Der Erhalt von Diensten erfordert ihre Abhängigkeiten."
+      },
+      "eggs": {
+        "title": "Eggs und Repositories",
+        "help": "Egg-Definitionen, Versionen, Tags und Repository-Einstellungen."
+      },
+      "plugins": {
+        "title": "Plugins",
+        "help": "Installierte Erweiterungen und ihre Daten. Behält außerdem Konten, Dienste und Infrastruktur, auf die sie verweisen können."
+      },
+      "appearance": {
+        "title": "Marke und Darstellung",
+        "help": "Panel-Name, Designs, Grafiken und Zuweisungen. Dienste können den Erhalt ihrer Grafiken erfordern."
+      },
+      "history": {
+        "title": "Verlauf und Benachrichtigungen",
+        "help": "Audit-Protokoll, Benachrichtigungen, Konfigurationsversionen und Altarchive. Erforderliche Konten bleiben erhalten."
+      }
+    },
+    "phases": {
+      "STOPPING": "Panel-Module werden geschlossen…",
+      "BACKUP": "Notsicherung wird erstellt und geprüft…",
+      "RESETTING": "Bestätigter Plan wird ausgeführt…",
+      "SETUP": "Einrichtung und neuer Code werden vorbereitet…",
+      "SETUP_READY": "Die Einrichtung ist bereit. Lies den neuen Code in den Backend-Protokollen.",
+      "DONE": "Die Einstellungen wurden zurückgesetzt. Melde dich erneut an.",
+      "FAILED": "Änderungen wurden nicht bestätigt oder das Ergebnis muss geprüft werden. Die Rücksetzung wird niemals automatisch wiederholt."
+    },
+    "errors": {
+      "RESET_MIGRATION_REQUIRED": "Diese Funktion erfordert die Migration 20261213010000_panel_reset. Wende sie nach Prüfung der Sicherung und Freigabe der Datenbankänderung an.",
+      "RESET_OWNER_REQUIRED": "Nur ein aktiver Owner darf das Panel zurücksetzen.",
+      "RESET_BACKUP_REQUIRED": "Konfiguriere PANEL_BACKUP_KEY und den Zugriff auf pg_dump. Die Rücksetzung benötigt eine funktionierende Notsicherung.",
+      "RESET_REMOTE_RESOURCES": "Dienste mit Ressourcen oder Vorgangsverlauf sind vorhanden. Behalte die Dienste oder kläre zuerst ihre Ressourcen. Agent-Daten werden nicht ohne Zuordnung zurückgelassen.",
+      "RESET_UNINSTALL_PLUGINS": "Deinstalliere zuerst die Plugins oder wähle ihren Erhalt.",
+      "RESET_PLUGIN_DATA_REMAIN": "Plugin-Datenschemas sind noch vorhanden. Entferne sie durch die Plugin-Deinstallation mit Datenlöschung.",
+      "RESET_UNKNOWN_SCHEMA": "Die Datenbank enthält unbekannte Tabellen. Vor der Rücksetzung ist eine Schemaprüfung erforderlich.",
+      "RESET_ACTIVE_OPERATIONS": "Wartende, laufende oder unbestätigte Vorgänge sind vorhanden. Prüfe und kläre zuerst ihre Ergebnisse.",
+      "RESET_OTHER_DATABASE_CLIENTS": "Ein anderer Prozess hält eine Verbindung zu dieser Datenbank offen. Schließe weitere Backend-Instanzen und Datenbankwerkzeuge und erstelle einen neuen Plan.",
+      "RESET_PLAN_CHANGED": "Die Daten wurden seit der Planerstellung geändert. Prüfe den Umfang erneut.",
+      "RESET_PLAN_EXPIRED_OR_CONFIRMATION": "Der Plan ist abgelaufen oder die Bestätigungsphrase ist falsch.",
+      "RESET_PLAN_UNAVAILABLE": "Dieser Plan ist nicht mehr verfügbar oder wurde bereits verwendet.",
+      "RESET_ALREADY_ACTIVE": "Eine andere Rücksetzung läuft bereits. Prüfe ihr Ergebnis.",
+      "RESET_INTERRUPTED": "Der Rücksetzprozess wurde unterbrochen und nicht automatisch wiederholt. Prüfe die Sicherung und den aktuellen Panel-Zustand.",
+      "RESET_FAILED_SAFELY": "Die Rücksetzung wurde angehalten. Datenbankänderungen sind transaktional; behalte die Notsicherung und prüfe das Ergebnis vor einem weiteren Versuch.",
+      "RESET_CYCLIC_SCHEMA": "Datenabhängigkeiten erfordern vor der Rücksetzung eine gesonderte Prüfung.",
+      "MFA_CODE_INVALID": "Der 2FA-Code ist ungültig oder wurde bereits verwendet.",
+      "MFA_RATE_LIMITED": "Zu viele 2FA-Versuche. Versuche es später erneut."
+    }
+  }
+}

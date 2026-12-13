@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "tyravex.language.german",
   "type": "language",
-  "version": "1.2.1",
+  "version": "1.2.10",
   "language": {
     "code": "de",
     "name": "German",
@@ -40,7 +40,10 @@
       "./locales/network.json",
       "./locales/panelUpdates.json",
       "./locales/serviceMembers.json",
-      "./locales/serviceDatabases.json"
+      "./locales/serviceDatabases.json",
+      "./locales/setup.json",
+      "./locales/hostSetup.json",
+      "./locales/panelReset.json"
     ]
   },
   "name": "German Language Pack",

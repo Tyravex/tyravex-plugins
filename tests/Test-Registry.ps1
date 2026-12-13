@@ -225,7 +225,9 @@ try {
         param($root)
         $path = Join-Path $root 'languages/german/manifest.json'
         $m = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
-        $m.version = '1.2.2'
+        # Keep this scenario newer than the fixture after future source releases.
+        $currentVersion = [version]$m.version
+        $m.version = '{0}.{1}.{2}' -f $currentVersion.Major, $currentVersion.Minor, ($currentVersion.Build + 1)
         Write-JsonFile -Path $path -Value $m
     }
     Invoke-RegistryTest -Name 'Same-version registry cannot replace plugin-owned English fallback' -ShouldSucceed $false -Modify {

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.theme.aurora",
+  "type": "theme",
+  "version": "1.0.0",
+  "themes": [
+    {
+      "key": "aurora",
+      "name": "Aurora",
+      "description": "Deep blue surfaces with teal accents.",
+      "tokens": {
+        "background": "#08151c",
+        "surface": "#10232d",
+        "surfaceElevated": "#19333d",
+        "border": "#2d4f5c",
+        "primary": "#5cdbbb",
+        "accent": "#89afff",
+        "textPrimary": "#edf9f5",
+        "textSecondary": "#a1bcb8",
+        "success": "#22c55e",
+        "warning": "#f59e0b",
+        "danger": "#ef4444",
+        "radius": 16
+      }
+    }
+  ],
+  "name": "Aurora Theme",
+  "description": "Deep blue surfaces, teal accents and rounded corners for Tyravex.",
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  },
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Aurora Theme",
+        "description": "Deep blue surfaces, teal accents and rounded corners for Tyravex."
+      },
+      "pl": {
+        "name": "Motyw Aurora",
+        "description": "Ciemnoniebieskie powierzchnie, turkusowe akcenty i zaokrąglone narożniki dla Tyravex."
+      },
+      "de": {
+        "name": "Aurora Design",
+        "description": "Dunkelblaue Oberflächen, türkisfarbene Akzente und abgerundete Ecken für Tyravex."
+      }
+    }
+  }
+}

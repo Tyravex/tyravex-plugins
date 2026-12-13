@@ -54,7 +54,7 @@
       "iconPreview": "Symbolvorschau",
       "preview": "Live-Vorschau",
       "loginPreview": "Anmeldeseite",
-      "attributionHelp": "Bei einem eigenen Panelnamen erscheint „Powered by Tyravex“ in der Fußzeile und auf der Anmeldeseite. Dieser Hinweis bleibt sichtbar, solange du einen eigenen Namen verwendest.",
+      "attributionHelp": "Die Standardfußzeile enthält den Tyravex-Copyright-Hinweis. Ein eigener Panel-Name, Kurzname, ein eigenes Logo, Symbol oder Anmeldehintergrund ergänzt „Powered by Tyravex“, auch bei der Anmeldung und Einrichtung.",
       "copyright": "© {{year}} {{name}}.",
       "readOnly": "Du kannst diese Einstellungen ansehen. Zum Bearbeiten benötigst du die Berechtigung zum Verwalten der Paneleinstellungen.",
       "discard": "Änderungen verwerfen",
