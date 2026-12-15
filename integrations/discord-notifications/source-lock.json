@@ -7,7 +7,7 @@
     "apps/backend/src/plugins/discord-notifications",
     "apps/frontend/src/plugins/discord-notifications"
   ],
-  "snapshotSha256": "5bfe21593f05bbfe457490badaff1f2bd77b2a30002495fb9278dc46389fa29f",
+  "snapshotSha256": "6aaab591821ba6aee74890f1ac4bda69bbbad8423387aed6632d13d1ba6116e9",
   "files": [
     {
       "path": "apps/backend/src/plugins/discord-notifications/contracts/template.ts",
@@ -123,7 +123,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/discord-notifications/pages/DiscordNotificationsPage.tsx",
-      "sha256": "7c61bfa251b03fa67d16f10f76add64367b0ec344009adfa7ea9b49339972e45"
+      "sha256": "a38099a31f8eb2be61b20a3d5b4f5499b765590364c5f624e51ace5acacd1b35"
     },
     {
       "path": "apps/frontend/src/plugins/discord-notifications/plugin.manifest.json",
@@ -159,7 +159,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/discord-notifications/runtime/components/TemplateEditor.tsx",
-      "sha256": "5879eea10ed3ae88f6571944b5643042f15cfb6dc3298b60119d9674f15814ec"
+      "sha256": "ecfce73c3735ee85ea75f7be19b9f81be13b5ebaede4ace23505c7344e0decfe"
     },
     {
       "path": "apps/frontend/src/plugins/discord-notifications/runtime/hooks/useDiscordWorkspace.ts",

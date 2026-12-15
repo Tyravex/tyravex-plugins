@@ -85,15 +85,15 @@ function Workspace({
     (admin || row.serviceIds.length > 0) &&
     (preview || row.hasWebhook || !!w.url);
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-6 sm:px-6 lg:py-7">
+    <div className="mx-auto w-full max-w-[1440px] space-y-4 py-1">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3">
-          <span className="rounded-2xl border border-primary/25 bg-primary/10 p-3 text-primary">
-            <Bell size={25} aria-hidden="true" />
+          <span className="rounded-xl border border-primary/25 bg-primary/10 p-2 text-primary">
+            <Bell size={21} aria-hidden="true" />
           </span>
           <div>
             <h1 className="text-xl font-bold sm:text-2xl">{t("title")}</h1>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-text-secondary">
+            <p className="mt-1 max-w-2xl text-sm leading-5 text-text-secondary">
               {t("description")}
             </p>
             <span className="mt-2 inline-flex rounded-md bg-primary/10 px-2 py-1 text-[11px] text-primary">
@@ -156,7 +156,7 @@ function Workspace({
         <>
           <nav
             aria-label={t("title")}
-            className="flex gap-1 overflow-x-auto rounded-xl border border-border-subtle bg-surface p-1.5"
+            className="flex gap-1 overflow-x-auto rounded-xl border border-border-subtle bg-surface p-1"
           >
             {tabs.map(([key, Icon]) => (
               <button
@@ -164,7 +164,7 @@ function Workspace({
                 key={key}
                 aria-current={tab === key ? "page" : undefined}
                 onClick={() => setTab(key)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm transition ${tab === key ? "bg-primary/15 font-medium text-primary" : "text-text-secondary hover:bg-white/5"}`}
+                className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition lg:min-h-9 ${tab === key ? "bg-primary/15 font-medium text-primary" : "text-text-secondary hover:bg-white/5"}`}
               >
                 <Icon size={16} aria-hidden="true" />
                 {t(key)}

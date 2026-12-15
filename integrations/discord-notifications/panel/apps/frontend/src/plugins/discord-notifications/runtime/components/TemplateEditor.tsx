@@ -81,36 +81,41 @@ export function TemplateEditor({
           ))}
         </div>
       </div>
-      {textFields.map(([key, label, max]) => (
-        <label key={key} className="block space-y-2 text-sm">
-          <span className="flex items-center justify-between gap-3">
-            <span>{t(label)}</span>
-            <span className="text-[10px] text-text-secondary">
-              {row.template[key].length}/{max}
+      <div className="grid gap-3 sm:grid-cols-2">
+        {textFields.map(([key, label, max]) => (
+          <label
+            key={key}
+            className={`block min-w-0 space-y-1.5 text-sm ${["content", "description", "title", "footer"].includes(key) ? "sm:col-span-2" : ""}`}
+          >
+            <span className="flex items-center justify-between gap-3">
+              <span>{t(label)}</span>
+              <span className="text-[10px] text-text-secondary">
+                {row.template[key].length}/{max}
+              </span>
             </span>
-          </span>
-          {key === "content" || key === "description" ? (
-            <textarea
-              rows={key === "description" ? 4 : 2}
-              value={row.template[key]}
-              maxLength={max}
-              onFocus={() => setActive(key)}
-              onChange={(e) => set({ [key]: e.target.value })}
-              className={formStyles.input}
-            />
-          ) : (
-            <input
-              value={row.template[key]}
-              maxLength={max}
-              onFocus={() => {
-                if (!key.endsWith("Url")) setActive(key);
-              }}
-              onChange={(e) => set({ [key]: e.target.value })}
-              className={formStyles.input}
-            />
-          )}
-        </label>
-      ))}
+            {key === "content" || key === "description" ? (
+              <textarea
+                rows={key === "description" ? 3 : 2}
+                value={row.template[key]}
+                maxLength={max}
+                onFocus={() => setActive(key)}
+                onChange={(e) => set({ [key]: e.target.value })}
+                className={formStyles.input}
+              />
+            ) : (
+              <input
+                value={row.template[key]}
+                maxLength={max}
+                onFocus={() => {
+                  if (!key.endsWith("Url")) setActive(key);
+                }}
+                onChange={(e) => set({ [key]: e.target.value })}
+                className={formStyles.input}
+              />
+            )}
+          </label>
+        ))}
+      </div>
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"

@@ -34,6 +34,10 @@
       "showAll": "Alle anzeigen ({{count}})",
       "error": "Bevorzugte Dienste konnten nicht geladen werden."
     },
-    "userNavigationLabel": "Benutzernavigation"
+    "userNavigationLabel": "Benutzernavigation",
+    "collapse": "Seitenleiste auf Symbole reduzieren",
+    "expand": "Seitenleiste erweitern",
+    "extensionLinks": "Erweiterungsverknüpfungen",
+    "extensionLinksHelp": "Hier erscheinen die Navigationslinks aktivierter Erweiterungen."
   }
 }
