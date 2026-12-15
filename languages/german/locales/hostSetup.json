@@ -212,6 +212,17 @@
     "code_EXTERNAL_PROXY_TLS_AND_FORWARDING_REQUIRE_OPERATOR_CONFIGURATION": "Richte DNS und einen eigenen TLS-Reverse-Proxy ein, der Anfragen an diesen HTTP-Loopback-Port weiterleitet. Der Installer ändert deinen externen Proxy nicht.",
     "code_DNS_FIREWALL_AND_CERTIFICATE_ISSUANCE_REQUIRE_TARGET_HOST_VALIDATION": "Öffentliches DNS, Firewall-Zugriff und Zertifikatsausstellung müssen noch auf dem Zielhost geprüft werden.",
     "code_LOCAL_URL_PORT_MISMATCH": "Bei einer lokalen HTTP-Adresse muss der URL-Port mit dem HTTP-Loopback-Port des Panels übereinstimmen. Prüfe die Adresse oder ändere den Port im erweiterten Modus.",
-    "code_PNPM_DOWNLOAD_PENDING": "Der festgelegte Paketmanager ist noch nicht zwischengespeichert. Der Installer bereitet ihn über Corepack vor, bevor die festgeschriebenen Abhängigkeiten installiert werden."
+    "code_PNPM_DOWNLOAD_PENDING": "Der festgelegte Paketmanager ist noch nicht zwischengespeichert. Der Installer bereitet ihn über Corepack vor, bevor die festgeschriebenen Abhängigkeiten installiert werden.",
+    "updaterAutostart": "Autostart des Aktualisierungsdienstes auf dem Host aktivieren",
+    "updaterAutostartHelp": "Erfordert eine mit Tag versehene Veröffentlichung, installierte Node.js-Abhängigkeiten auf dem Host und eine unabhängig geprüfte öffentliche Ed25519-Schlüsseldatei. Windows startet den Dienst nach der Anmeldung unter deinem Konto unsichtbar; unter Linux sind Root-Rechte zur Registrierung erforderlich. Die Registrierung genehmigt keine Aktualisierung.",
+    "updaterPublicKeyFile": "Vertrauenswürdige öffentliche Schlüsseldatei der Veröffentlichung (absoluter Host-Pfad)",
+    "check_updater": "Voraussetzungen des Aktualisierungsdienstes auf dem Host",
+    "action_REGISTER_UPDATER_AUTOSTART": "Autostart des Ausführungsdienstes mit eigener geschützter Laufzeitumgebung registrieren.",
+    "phase_CONFIGURING_UPDATER": "Autostart des Ausführungsdienstes registrieren",
+    "code_CONFIGURATION_INVALID_UPDATER": "Autostart-Option und absoluten Pfad der vorhandenen öffentlichen Schlüsseldatei prüfen.",
+    "code_AUTOSTART_PREREQUISITES_REQUIRED": "Autostart erfordert einen geprüften öffentlichen Ed25519-Schlüssel, Host-Abhängigkeiten, eine unterstützte Plattform und unter Linux Administratorrechte.",
+    "code_AUTOSTART_TAGGED_DEPLOYMENT_REQUIRED": "Die Registrierung erfordert eine funktionsfähige versionierte Panel-Distribution, keine Entwicklungsversion.",
+    "code_AUTOSTART_TASK_COMMAND_FAILED": "Die Windows-Aufgabe konnte nicht registriert werden. Das Panel ist möglicherweise bereits installiert. Dateien behalten, die Berechtigungen der Aufgabenplanung unter demselben Konto prüfen und die Host-Anleitung befolgen. Die Installation nicht mit der vorhandenen Datenbank wiederholen.",
+    "code_AUTOSTART_SYSTEMD_COMMAND_FAILED": "Der systemd-Vorgang ist fehlgeschlagen. Installationsdateien behalten und den Dienst auf dem Host prüfen. Die Installation nicht mit der vorhandenen Datenbank wiederholen."
   }
 }

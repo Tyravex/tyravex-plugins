@@ -120,7 +120,8 @@
         "backups": "Panelsicherungen",
         "alerts": "Administratorwarnungen",
         "operations": "Verlauf der Systemvorgänge",
-        "resources": "Ressourcenvorlagen für Dienste"
+        "resources": "Ressourcenvorlagen für Dienste",
+        "updates": "Panel-Aktualisierungen"
       },
       "descriptions": {
         "maintenance": "Plane Wartungsarbeiten und schränke den Zugriff ein. Laufende Dienste arbeiten weiter.",
@@ -129,7 +130,8 @@
         "backups": "Getrennte Limits für manuelle und automatische Sicherungen sowie ein gemeinsames Speicherkontingent.",
         "alerts": "Benachrichtigungen über nicht verfügbare Knoten, fehlgeschlagene Aufgaben und Panelsicherungen.",
         "operations": "Aufbewahrung der Ergebnisse von E-Mail-Versand, Sicherungen und Warnungen. Für Auditprotokolle gelten separate Einstellungen.",
-        "resources": "Speichere Vorlagen für RAM, CPU und Speicherplatz zur Erstellung und Bearbeitung von Diensten."
+        "resources": "Speichere Vorlagen für RAM, CPU und Speicherplatz zur Erstellung und Bearbeitung von Diensten.",
+        "updates": "Erkennung neuer Versionen konfigurieren. Download und Installation benötigen einen separaten Ausführungsdienst."
       },
       "version": "Konfigurationsversion: {{version}}",
       "readOnly": "Du hast nur Lesezugriff auf diese Konfiguration.",
@@ -200,7 +202,19 @@
         "certificateWarningDays": "Warnung: Ablauf des Agent-Zertifikats (Tage)",
         "backupStorageWarningPercent": "Warnung: belegter Sicherungsspeicher (%)",
         "historyRetentionDays": "Verlauf der Vorgangsergebnisse (Tage)",
-        "presets": "Gespeicherte Ressourcenvorlagen"
+        "presets": "Gespeicherte Ressourcenvorlagen",
+        "automaticChecks": "Automatisch prüfen",
+        "channel": "Veröffentlichungskanal",
+        "checkIntervalHours": "Prüfintervall (Stunden)",
+        "automaticDownload": "Automatisch herunterladen",
+        "automaticInstall": "Automatisch installieren",
+        "automaticScope": "Umfang der automatischen Installation",
+        "windowStart": "Beginn des Zeitfensters",
+        "windowEnd": "Ende des Zeitfensters",
+        "timeZone": "Zeitzone",
+        "updateDays": "Zulässige Installationstage",
+        "pinnedVersion": "Version festlegen",
+        "ignoredVersions": "Übersprungene Versionen"
       },
       "help": {
         "mode": "Ein Banner blockiert den Zugriff nicht. Der schreibgeschützte Modus verhindert Änderungen; der eingeschränkte Modus erlaubt nur der Rolle Owner und Konten mit einer Berechtigung zur Umgehung den Zugriff.",
@@ -240,11 +254,25 @@
         "certificateWarningDays": "1–90 Tage vor Ablauf des in AGENT_TLS_CERT_FILE konfigurierten Zertifikats warnen. Ungültige Zertifikate lösen ebenfalls eine Warnung aus.",
         "backupStorageWarningPercent": "Schwellenwert von 50–99 %. Erfordert ein Speicherkontingent für Panelsicherungen. Die Anzahl zulässiger Sicherungen wird dadurch nicht geändert.",
         "historyRetentionDays": "0 deaktiviert die Bereinigung. Zulässiger Bereich: 7–3650 Tage. Entfernt abgeschlossene E-Mail-, Warnungs- und Verifizierungsergebnisse sowie Datensätze gelöschter oder fehlgeschlagener Sicherungen, höchstens 500 pro Stunde. Aktive Aufgaben, vorhandene Archive und Auditprotokolle bleiben erhalten.",
-        "presets": "Vorlagen erleichtern die Erstellung und Bearbeitung von Diensten. Bestehende Zuweisungen und Knotenlimits werden dadurch nicht geändert."
+        "presets": "Vorlagen erleichtern die Erstellung und Bearbeitung von Diensten. Bestehende Zuweisungen und Knotenlimits werden dadurch nicht geändert.",
+        "automaticChecks": "Das offizielle Tyravex-Repository im Hintergrund prüfen. Das Deaktivieren entfernt weder das letzte Ergebnis noch die manuelle Prüfmöglichkeit.",
+        "channel": "Der stabile Kanal schließt Vorabversionen aus. Der Testkanal umfasst reguläre beta.N- und rc.N-Versionen sowie stabile Versionen, jedoch keine Alpha- oder Entwicklungsversionen. Beim Wechsel zum stabilen Kanal werden Festlegungen und Ausnahmen für Vorabversionen entfernt.",
+        "checkIntervalHours": "Zwischen 1 und 168 Stunden. GitHub-Ergebnisse werden zwischengespeichert; manuelle Prüfungen sind einmal pro Minute möglich. Fehlgeschlagene Prüfungen werden nach 15 Minuten wiederholt.",
+        "automaticDownload": "Erfordert einen separaten Ausführungsdienst und authentifizierte Veröffentlichungspakete. Die Versionsprüfung lädt weder Code noch Dateien herunter.",
+        "automaticInstall": "Erfordert einen Ausführungsdienst, eine geprüfte Sicherung, Kompatibilitätsprüfungen und Zustandsprüfungen nach der Installation. Datenbankmigrationen müssen separat genehmigt werden.",
+        "automaticScope": "Die automatische Installation umfasst stabile Fehlerkorrektur- oder Nebenversionen innerhalb derselben Hauptversion. Vorabversionen und Migrationen benötigen immer eine Genehmigung.",
+        "windowStart": "Lokale Startzeit in der gewählten Zeitzone. Ein Zeitfenster darf Mitternacht überschreiten.",
+        "windowEnd": "Lokale Endzeit. Sie muss sich von der Startzeit unterscheiden.",
+        "timeZone": "IANA-Zeitzone für das künftige Installationsfenster einschließlich Sommerzeit.",
+        "updateDays": "Tage, an denen ein künftiges Installationsfenster beginnen darf. Mindestens einen Tag auswählen.",
+        "pinnedVersion": "Optionale reguläre Version ohne v, z. B. 1.0.0 oder 1.0.0-rc.1 im Testkanal. Die Prüfung wird auf diese Version unter den letzten 100 Veröffentlichungen begrenzt; ein Downgrade wird dadurch niemals genehmigt.",
+        "ignoredVersions": "Durch Kommas getrennte reguläre Versionen ohne v, höchstens 50. Übersprungene Versionen lösen keinen Aktualisierungshinweis aus. Eine Version hier entfernen, um den Hinweis wieder zu aktivieren."
       },
       "MAIL_ENABLE_REQUIRED": "Konfiguriere und aktiviere den E-Mail-Versand, den Sicherheitsschlüssel und die öffentliche Panel-URL, bevor du bestätigte E-Mail-Adressen voraussetzt.",
       "EMAIL_POLICY_ENABLED": "Deaktiviere zunächst unter Sicherheit → Kontoverifizierung die Pflicht zur E-Mail-Bestätigung vor der Installation.",
-      "CONFIGURATION_CONFLICT": "Ein anderer Administrator hat diese Einstellungen geändert. Aktualisiere die Ansicht und prüfe die aktuelle Konfiguration."
+      "CONFIGURATION_CONFLICT": "Ein anderer Administrator hat diese Einstellungen geändert. Aktualisiere die Ansicht und prüfe die aktuelle Konfiguration.",
+      "PANEL_UPDATE_EXECUTOR_UNAVAILABLE": "Den Ausführungsdienst auf dem Host verbinden, bevor die Installation aktiviert oder angefordert wird.",
+      "PANEL_UPDATE_DOWNLOAD_REQUIRED": "Vor der automatischen Installation den automatischen Download aktivieren."
     },
     "operations": {
       "diagnostics": "Diagnose",
@@ -355,14 +383,16 @@
         "security": "2FA-Einrichtung",
         "mail": "SMTP-E-Mail-Versand",
         "backups": "Zeitplan für Panelsicherungen",
-        "alerts": "Administratorwarnungen"
+        "alerts": "Administratorwarnungen",
+        "updates": "Automatische Aktualisierungsprüfung"
       },
       "activationHelp": {
         "maintenance": "Durch das Deaktivieren werden Wartungsbeschränkungen aufgehoben. Laufende Dienste arbeiten weiter.",
         "security": "Hiermit wird festgelegt, ob Konten 2FA einrichten dürfen. Bereits eingerichtete 2FA wird weder entfernt noch umgangen. Auf dem Server muss PANEL_SECURITY_KEY konfiguriert sein.",
         "mail": "Steuert den E-Mail-Versand des Panels, einschließlich Links zum Zurücksetzen des Passworts und zur E-Mail-Bestätigung. Gültige SMTP- und Servereinstellungen sind erforderlich.",
         "backups": "Steuert nur geplante Sicherungen. Manuelle Sicherungen und gespeicherte Archive bleiben verfügbar. Zum Erstellen von Sicherungen sind PANEL_BACKUP_KEY und verfügbare PostgreSQL-Werkzeuge erforderlich.",
-        "alerts": "Steuert Administratorwarnungen zu nicht verfügbaren Knoten und fehlgeschlagenen Vorgängen. Die Benachrichtigungseinstellungen der Benutzer werden nicht geändert."
+        "alerts": "Steuert Administratorwarnungen zu nicht verfügbaren Knoten und fehlgeschlagenen Vorgängen. Die Benachrichtigungseinstellungen der Benutzer werden nicht geändert.",
+        "updates": "Ändert nur die Versionsprüfung. Download und Installation von Aktualisierungen werden dadurch nicht aktiviert."
       },
       "maintenance": {
         "off": "Aus",

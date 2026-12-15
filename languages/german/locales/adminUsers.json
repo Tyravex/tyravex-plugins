@@ -78,6 +78,10 @@
     "serviceId": "Dienst-ID",
     "serviceAccess": "Zugriff",
     "serviceOwner": "Besitzer",
-    "serviceMember": "Mitglied"
+    "serviceMember": "Mitglied",
+    "twoFactor": "2FA",
+    "twoFactorEnabled": "Zwei-Faktor-Authentifizierung aktiviert",
+    "twoFactorDisabled": "Zwei-Faktor-Authentifizierung deaktiviert",
+    "twoFactorUnknown": "Status der Zwei-Faktor-Authentifizierung nicht verfügbar"
   }
 }

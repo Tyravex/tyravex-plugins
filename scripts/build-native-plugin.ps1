@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([ValidateSet('support-center', 'user-last-seen')][string]$Plugin = 'support-center', [string]$RepositoryRoot = '', [switch]$VerifyOnly)
+param([ValidateSet('support-center', 'user-last-seen', 'discord-notifications')][string]$Plugin = 'support-center', [string]$RepositoryRoot = '', [switch]$VerifyOnly)
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest

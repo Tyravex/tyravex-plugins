@@ -107,7 +107,10 @@
       "NODE_PORT_ENABLED": "Port aktiviert",
       "NODE_PORT_DISABLED": "Port deaktiviert",
       "NODE_PORT_REMOVED": "Port aus Pool entfernt",
-      "SERVICE_INVITATION_DECLINED": "Diensteinladung abgelehnt"
+      "SERVICE_INVITATION_DECLINED": "Diensteinladung abgelehnt",
+      "PANEL_UPDATE_CHECKED": "Panel-Aktualisierungen geprüft",
+      "PANEL_UPDATE_REQUESTED": "Panel-Aktualisierung angefordert",
+      "PANEL_UPDATE_FINISHED": "Panel-Aktualisierungsvorgang abgeschlossen"
     },
     "activityHistory": "Aktivitätsverlauf",
     "actorId": "Administrator-ID",

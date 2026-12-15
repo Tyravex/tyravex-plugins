@@ -7,6 +7,11 @@ const definitions = Object.freeze({
     migrations: ["001_initial", "002_managed_roles", "003_workflow", "004_reliability"],
     compatibleInstalledVersions: ["0.3.2", "0.3.1"],
   }),
+  "discord-notifications": Object.freeze({
+    id: "tyravex.discord-notifications", schema: "plugin_discord_notifications",
+    permissions: ["discord:manage"], roleTemplates: [], migrations: ["001_initial"],
+    compatibleInstalledVersions: [],
+  }),
   "user-last-seen": Object.freeze({
     id: "tyravex.user-last-seen", schema: "plugin_user_last_seen",
     permissions: ["user-last-seen:read"], roleTemplates: [], migrations: ["001_initial"],

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.discord-notifications",
+  "version": "0.1.0",
+  "compatibleInstalledVersions": [],
+  "name": "Discord Notifications",
+  "description": "Configurable Discord webhook notifications with templates and delivery history.",
+  "type": "integration",
+  "runtime": "native",
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Discord Notifications",
+        "description": "Configurable Discord webhook notifications with templates and delivery history."
+      },
+      "pl": {
+        "name": "Powiadomienia Discord",
+        "description": "Powiadomienia webhook Discord z własnymi szablonami i historią wysyłek."
+      },
+      "de": {
+        "name": "Discord-Benachrichtigungen",
+        "description": "Konfigurierbare Discord-Webhook-Benachrichtigungen mit Vorlagen und Versandverlauf."
+      }
+    }
+  },
+  "translations": {
+    "namespace": "plugin.tyravex.discord-notifications",
+    "defaultLanguage": "en",
+    "languages": ["en", "pl", "de"]
+  },
+  "database": {
+    "schema": "plugin_discord_notifications",
+    "migrations": ["001_initial"]
+  },
+  "permissions": ["discord:manage"],
+  "roleTemplates": [],
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  }
+}
