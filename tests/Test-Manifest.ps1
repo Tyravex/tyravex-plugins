@@ -273,6 +273,23 @@ try {
 
     Write-Host ''
     Write-Host '============================='
+    Invoke-TestCase -Name 'Invalid compatibility API version' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.compatibility.pluginApiVersion = 0 }
+    }
+    Invoke-TestCase -Name 'Compatibility API cannot be a string' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.compatibility.pluginApiVersion = '1' }
+    }
+    Invoke-TestCase -Name 'Invalid minimum panel version' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.compatibility.minimumPanelVersion = 'latest' }
+    }
+    Invoke-TestCase -Name 'Undeclared compatibility fields' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        Update-Manifest $manifestPath { param($m) $m.compatibility | Add-Member -NotePropertyName extra -NotePropertyValue $true }
+    }
+
     Write-Host "Passed: $passed"
     Write-Host "Failed: $failed"
 

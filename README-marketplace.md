@@ -4,14 +4,16 @@ Official plugin registry for the Tyravex hosting panel.
 
 This repository provides the registry metadata and release packages used by the Tyravex Marketplace.
 
-## Source metadata versus publication
+## German Language Pack 1.2.13 publication
 
-Every new plugin manifest owns its English `name` and `description` plus
-`presentation.defaultLanguage: "en"` and EN/PL/DE localized display fields.
-Registry generation copies those fields; it does not invent display text in core.
-The current German 1.2.10 / native 0.4.0 + 0.2.0 working sources are local drafts.
-Published registry URLs/checksums remain bound to their existing release archives.
-Verification supports a newer local source without falsely advertising its ZIP.
+The official registry points to the immutable **1.2.13** language archive, including
+plugin API v1 compatibility and plugin-owned EN/PL/DE display metadata. The pack
+declares no minimum panel release; translation coverage is checked separately
+against its versioned English reference. Registry generation preserves these
+requirements and verification compares them with the packaged manifest.
+
+Native source packages remain separate from language/theme ZIP installation.
+Earlier release archives and reference inventories remain unchanged.
 
 ## Official registry
 
@@ -37,7 +39,7 @@ Each plugin entry includes:
 
 | Plugin               | Version | Type     | Language         |
 | -------------------- | ------- | -------- | ---------------- |
-| German Language Pack | 1.2.0   | language | German (Deutsch) |
+| German Language Pack | 1.2.13   | language | German (Deutsch) |
 
 Plugin ID: `tyravex.language.german`
 
@@ -54,7 +56,7 @@ tyravex-plugins/
 │   ├── publish-registry.ps1
 │   └── verify-registry.ps1
 ├── dist/
-│   └── tyravex.language.german-1.2.0.zip
+│   └── tyravex.language.german-1.2.13.zip
 ├── registry.json
 └── README-marketplace.md
 ```
@@ -72,7 +74,7 @@ From the repository root, run:
 The generated archive is:
 
 ```text
-dist/tyravex.language.german-1.2.0.zip
+dist/tyravex.language.german-1.2.13.zip
 ```
 
 ## Generate the registry
@@ -127,13 +129,13 @@ Before publishing, ensure that the plugin package and registry pass local verifi
 
 ### 2. Publish and verify the release ZIP
 
-For German Language Pack v1.2.0, create a new release targeting the reviewed source commit and attach the verified ZIP:
+For German Language Pack v1.2.13, create a new release targeting the reviewed source commit and attach the verified ZIP:
 
 ```powershell
-gh release create tyravex.language.german-v1.2.0 `
-    ".\dist\tyravex.language.german-1.2.0.zip" `
+gh release create tyravex.language.german-v1.2.13 `
+    ".\dist\tyravex.language.german-1.2.13.zip" `
     --repo Tyravex/tyravex-plugins `
-    --title "German Language Pack v1.2.0" `
+    --title "German Language Pack v1.2.13" `
     --notes "Official German (Deutsch) language pack for Tyravex." `
     --target <reviewed-source-commit>
 ```
@@ -182,9 +184,9 @@ When publishing a new plugin version:
 
 Do not reuse an existing version for a modified package. Publish a new version instead.
 
-## German 1.2.0 update
+## German 1.2.13 update
 
-Version 1.2.0 contains all 30 modules and 4,425 keys in the expanded panel catalog, adding 1,912 German translations and refreshing 14 messages. It covers granular service permissions, membership, databases, SFTP, diagnostics, Minecraft tools, software changes, network administration and panel updates.
+Version 1.2.13 contains all 30 modules and 4,425 keys in the expanded panel catalog, adding 1,912 German translations and refreshing 14 messages. It covers granular service permissions, membership, databases, SFTP, diagnostics, Minecraft tools, software changes, network administration and panel updates.
 
 All 48 translation, manifest, archive and registry regression tests passed, together with 26,550 i18next runtime checks without an English fallback. The attached archive matches the reviewed sources. In the panel, select **Plugins → Check for updates**, open the German pack update preview, then confirm the update. Older panel builds may require a panel application update to expose all translated features.
 

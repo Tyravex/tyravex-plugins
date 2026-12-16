@@ -17,6 +17,20 @@ foreach ($relative in $manifest.translations.files) {
     $path = Join-Path $RepositoryRoot ('languages/german/' + $relative.Substring(2))
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing translation file: $path" }
 }
+# Compatibility describes the host API; language coverage is checked against the versioned English reference.
+$compatibilityProperty = $manifest.PSObject.Properties['compatibility']
+if ($null -ne $compatibilityProperty) {
+    $compatibility = $compatibilityProperty.Value
+    if ($null -eq $compatibility -or $compatibility -isnot [pscustomobject] -or
+        (@($compatibility.PSObject.Properties.Name | Sort-Object) -join ',') -cne 'minimumPanelVersion,pluginApiVersion' -or
+        ($compatibility.pluginApiVersion -isnot [int] -and $compatibility.pluginApiVersion -isnot [long]) -or
+        $compatibility.pluginApiVersion -lt 1 -or $compatibility.pluginApiVersion -gt 1000 -or
+        $compatibility.minimumPanelVersion -isnot [string] -or
+        $compatibility.minimumPanelVersion -cnotmatch '^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$') {
+        throw 'Invalid plugin compatibility declaration.'
+    }
+}
+
 $zipName = '{0}-{1}.zip' -f $manifest.id, $manifest.version
 $zipPath = Join-Path $RepositoryRoot ('dist/' + $zipName)
 if (-not (Test-Path -LiteralPath $zipPath -PathType Leaf)) {
@@ -53,6 +67,10 @@ $registry = [ordered]@{
             source      = 'official'
         }
     )
+}
+# Preserve the declaration from the exact packaged manifest; never infer compatibility from the plugin name.
+if ($null -ne $manifest.PSObject.Properties['compatibility']) {
+    $registry.plugins[0]['compatibility'] = $manifest.compatibility
 }
 $json = $registry | ConvertTo-Json -Depth 8
 $target = Join-Path $RepositoryRoot 'registry.json'

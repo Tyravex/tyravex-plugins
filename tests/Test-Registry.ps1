@@ -134,6 +134,19 @@ try {
 
     Invoke-RegistryTest -Name 'Valid registry' -ShouldSucceed $true
 
+    Invoke-RegistryTest -Name 'Dropped compatibility metadata is rejected' -ShouldSucceed $false -Modify {
+        param($root)
+        Update-Registry $root { param($r) $r.plugins[0].PSObject.Properties.Remove('compatibility') }
+    }
+    Invoke-RegistryTest -Name 'Registry cannot change the packaged API requirement' -ShouldSucceed $false -Modify {
+        param($root)
+        Update-Registry $root { param($r) $r.plugins[0].compatibility.pluginApiVersion = 2 }
+    }
+    Invoke-RegistryTest -Name 'Registry cannot change the packaged minimum version' -ShouldSucceed $false -Modify {
+        param($root)
+        Update-Registry $root { param($r) $r.plugins[0].compatibility.minimumPanelVersion = '99.0.0' }
+    }
+
     Invoke-RegistryTest -Name 'Unsupported schemaVersion' -ShouldSucceed $false -Modify {
         param($root)
         Update-Registry $root { param($r) $r.schemaVersion = 999 }

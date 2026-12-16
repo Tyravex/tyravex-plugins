@@ -4,29 +4,28 @@ Official plugins and language packs for **Tyravex**.
 
 This repository contains official plugin sources, language packs, build and verification scripts, automated tests, and the public registry used by the Tyravex Marketplace.
 
-## Local source drafts
+## German Language Pack 1.2.13 publication
 
-The current working sources prepare German Language Pack **1.2.10**, Support Center
-**0.4.0** and Last login **0.2.0**. Each plugin owns its English fallback and localized
-EN/PL/DE names and descriptions in its manifest. These local source changes are
-not published releases and do not install or activate any plugin.
+The official registry points to the immutable **1.2.13** language archive, including
+plugin API v1 compatibility and plugin-owned EN/PL/DE display metadata. The pack
+declares no minimum panel release; translation coverage is checked separately
+against its versioned English reference. Registry generation preserves these
+requirements and verification compares them with the packaged manifest.
 
-The public registry below still points to the immutable published German **1.2.0**
-archive. Do not regenerate its download URL until the new release asset exists.
 Native source packages remain separate from language/theme ZIP installation.
-Existing historical archives and German English references are not rewritten.
+Earlier release archives and reference inventories remain unchanged.
 
 ## Available published plugins
 
 | Plugin                    | Type          | Version | Language         |
 | ------------------------- | ------------- | ------- | ---------------- |
-| `tyravex.language.german` | Language pack | `1.2.0` | German (Deutsch) |
+| `tyravex.language.german` | Language pack | `1.2.13` | German (Deutsch) |
 
-[German Language Pack v1.2.0](https://github.com/Tyravex/tyravex-plugins/releases/tag/tyravex.language.german-v1.2.0)
+[German Language Pack v1.2.13](https://github.com/Tyravex/tyravex-plugins/releases/tag/tyravex.language.german-v1.2.13)
 
-## German Language Pack 1.2.0
+## German Language Pack 1.2.13
 
-German Language Pack **1.2.0** contains 30 translation modules and 4,425 keys matching the panel catalog from 4 December 2026. It includes service membership, service databases, panel updates, Minecraft tools, network management and security settings.
+German Language Pack **1.2.13** contains 33 translation modules with a versioned English reference. It includes service membership, service databases, panel updates, Minecraft tools, network management and security settings.
 
 The official registry provides the versioned ZIP and its SHA-256 checksum. Use **Plugins → Check for updates** to update an installed German pack, or upload the release ZIP in the plugin update dialog. The 1.1.1 release archive and English reference remain unchanged. Versioned English references are test data and are excluded from plugin ZIPs.
 
@@ -42,7 +41,7 @@ tyravex-plugins/
 ├── languages/
 │   └── german/
 │       ├── manifest.json
-│       └── locales/                    # 30 JSON translation files
+│       └── locales/                    # 33 JSON translation files
 ├── scripts/
 │   ├── build-language-plugin.ps1
 │   ├── publish-registry.ps1
@@ -89,7 +88,7 @@ The build script validates the manifest, checks translation file paths and JSON 
 Generated archive:
 
 ```text
-dist/tyravex.language.german-1.2.0.zip
+dist/tyravex.language.german-1.2.13.zip
 ```
 
 The `dist/` directory contains generated artifacts and is ignored by Git.
@@ -109,7 +108,7 @@ locales/
   sidebar.json
 ```
 
-German Language Pack 1.2.0 contains 30 translation JSON files; the previous 1.1.1 release contains 27. Its manifest declares the plugin ID, type, version, language metadata, and the list of included translation files.
+German Language Pack 1.2.13 contains 30 translation JSON files; the previous 1.1.1 release contains 27. Its manifest declares the plugin ID, type, version, language metadata, and the list of included translation files.
 
 ## Tyravex Marketplace
 

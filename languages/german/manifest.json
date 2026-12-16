@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "tyravex.language.german",
   "type": "language",
-  "version": "1.2.12",
+  "version": "1.2.13",
   "language": {
     "code": "de",
     "name": "German",
@@ -64,5 +64,9 @@
         "description": "Deutsche Übersetzungen für Tyravex."
       }
     }
+  },
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
   }
 }

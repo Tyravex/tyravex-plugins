@@ -115,6 +115,15 @@ foreach ($plugin in $registry.plugins) {
             $released.type -cne $plugin.type -or $released.version -cne $plugin.version) {
             throw "Registry/release archive mismatch: $($plugin.id)"
         }
+        # Publication requirements must match the immutable release bytes, even when local sources are newer.
+        $releasedCompatibility = $released.PSObject.Properties['compatibility']
+        $registryCompatibility = $plugin.PSObject.Properties['compatibility']
+        if (($null -eq $releasedCompatibility) -ne ($null -eq $registryCompatibility) -or
+            ($null -ne $releasedCompatibility -and
+             ($releasedCompatibility.Value | ConvertTo-Json -Depth 10 -Compress) -cne
+             ($registryCompatibility.Value | ConvertTo-Json -Depth 10 -Compress))) {
+            throw "Registry/released plugin compatibility mismatch: $($plugin.id)"
+        }
         if ($null -ne $released.PSObject.Properties['presentation']) {
             if ($released.presentation.defaultLanguage -cne 'en' -or
                 $released.name -cne $released.presentation.locales.en.name -or

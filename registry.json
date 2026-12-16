@@ -5,12 +5,33 @@
       "id": "tyravex.language.german",
       "name": "German Language Pack",
       "description": "German (Deutsch) translations for Tyravex.",
+      "presentation": {
+        "defaultLanguage": "en",
+        "locales": {
+          "en": {
+            "name": "German Language Pack",
+            "description": "German (Deutsch) translations for Tyravex."
+          },
+          "pl": {
+            "name": "Niemiecki pakiet językowy",
+            "description": "Niemieckie tłumaczenia interfejsu Tyravex."
+          },
+          "de": {
+            "name": "Deutsches Sprachpaket",
+            "description": "Deutsche Übersetzungen für Tyravex."
+          }
+        }
+      },
       "type": "language",
-      "version": "1.2.0",
-      "downloadUrl": "https://github.com/Tyravex/tyravex-plugins/releases/download/tyravex.language.german-v1.2.0/tyravex.language.german-1.2.0.zip",
-      "sha256": "b99205199549eb31853fc74e38ffa82d794dc367a9bc6ae222273a972c4e8771",
+      "version": "1.2.13",
+      "downloadUrl": "https://github.com/Tyravex/tyravex-plugins/releases/download/tyravex.language.german-v1.2.13/tyravex.language.german-1.2.13.zip",
+      "sha256": "703b4bf5fceb7a5cb393c56b581ade7c3e871c432b21c176d603627b17b68326",
       "category": "languages",
-      "source": "official"
+      "source": "official",
+      "compatibility": {
+        "pluginApiVersion": 1,
+        "minimumPanelVersion": "0.0.0"
+      }
     }
   ]
 }

@@ -43,6 +43,20 @@ if ($manifest.version -notmatch '^\d+\.\d+\.\d+$') {
     throw "Invalid plugin version: $($manifest.version)"
 }
 
+# Compatibility describes the host API; language coverage is checked against the versioned English reference.
+$compatibilityProperty = $manifest.PSObject.Properties['compatibility']
+if ($null -ne $compatibilityProperty) {
+    $compatibility = $compatibilityProperty.Value
+    if ($null -eq $compatibility -or $compatibility -isnot [pscustomobject] -or
+        (@($compatibility.PSObject.Properties.Name | Sort-Object) -join ',') -cne 'minimumPanelVersion,pluginApiVersion' -or
+        ($compatibility.pluginApiVersion -isnot [int] -and $compatibility.pluginApiVersion -isnot [long]) -or
+        $compatibility.pluginApiVersion -lt 1 -or $compatibility.pluginApiVersion -gt 1000 -or
+        $compatibility.minimumPanelVersion -isnot [string] -or
+        $compatibility.minimumPanelVersion -cnotmatch '^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$') {
+        throw 'Invalid plugin compatibility declaration.'
+    }
+}
+
 # The plugin owns all display text. Top-level fields are the English fallback.
 $presentation = $manifest.PSObject.Properties['presentation']
 if ($null -eq $presentation -or $manifest.presentation.defaultLanguage -cne 'en' -or
