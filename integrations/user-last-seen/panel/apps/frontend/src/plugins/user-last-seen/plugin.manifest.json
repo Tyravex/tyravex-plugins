@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "tyravex.user-last-seen",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "compatibleInstalledVersions": [
+    "0.2.0",
     "0.1.1",
     "0.1.0"
   ],

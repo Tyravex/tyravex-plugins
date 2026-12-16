@@ -290,6 +290,20 @@ try {
         Update-Manifest $manifestPath { param($m) $m.compatibility | Add-Member -NotePropertyName extra -NotePropertyValue $true }
     }
 
+    Invoke-TestCase -Name 'Array-valued translations are rejected by the host schema' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        $resourcePath = Join-Path (Split-Path $manifestPath) 'locales/setup.json'
+        $value = Get-Content -LiteralPath $resourcePath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $value.setup.steps = @('One', 'Two')
+        [IO.File]::WriteAllText($resourcePath, ($value | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding($false)))
+    }
+    Invoke-TestCase -Name 'Non-string translation leaves are rejected' -ShouldSucceed $false -Modify {
+        param($manifestPath)
+        $resourcePath = Join-Path (Split-Path $manifestPath) 'locales/setup.json'
+        $value = Get-Content -LiteralPath $resourcePath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $value.setup.title = 123
+        [IO.File]::WriteAllText($resourcePath, ($value | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding($false)))
+    }
     Write-Host "Passed: $passed"
     Write-Host "Failed: $failed"
 

@@ -47,7 +47,7 @@ describe('Optional User Last Seen recorder and reads', () => {
         type: 'INTEGRATION',
         status: 'INSTALLED',
         storagePath: 'native/tyravex.user-last-seen',
-        version: { in: ['0.2.0', '0.1.1', '0.1.0'] },
+        version: { in: ['0.2.1', '0.2.0', '0.1.1', '0.1.0'] },
       },
       select: { id: true },
     });

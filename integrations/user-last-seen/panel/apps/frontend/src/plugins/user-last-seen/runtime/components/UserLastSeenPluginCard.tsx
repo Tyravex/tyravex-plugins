@@ -95,7 +95,7 @@ export function UserLastSeenPluginCard({
   return (
     <section className="space-y-4 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 to-surface p-5">
       <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
-        {t("local")}
+        {t(publication?.publishedVersion ? "published" : publication ? "publicationUnknown" : "local")}
       </p>
       <div className="flex flex-wrap items-start gap-4">
         <span className="rounded-2xl bg-primary/15 p-4 text-primary">

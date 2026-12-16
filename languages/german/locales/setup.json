@@ -5,13 +5,13 @@
     "loading": "Installation wird geprüft…",
     "setupUnavailable": "Die Installation konnte nicht geprüft werden. Prüfe die Verbindung zum Backend und versuche es erneut.",
     "retry": "Erneut versuchen",
-    "steps": [
-      "Umgebung",
-      "Owner-Konto",
-      "Panel",
-      "Zugriff",
-      "Prüfen"
-    ],
+    "steps": {
+      "0": "Umgebung",
+      "1": "Owner-Konto",
+      "2": "Panel",
+      "3": "Zugriff",
+      "4": "Prüfen"
+    },
     "token": "Installationscode des Panels",
     "tokenHelp": "Verwende „Installation code“ aus den Backend-Startprotokollen oder der geschützten setup-token-Datei dieser Bereitstellung. „Host installer code“ gilt nur für den separaten Host-Konfigurator. Behalte beide Codes für dich.",
     "check": "Umgebung prüfen",

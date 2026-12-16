@@ -4,7 +4,7 @@ Official plugins and language packs for **Tyravex**.
 
 This repository contains official plugin sources, language packs, build and verification scripts, automated tests, and the public registry used by the Tyravex Marketplace.
 
-## German Language Pack 1.2.13 publication
+## German Language Pack 1.2.14 publication
 
 The official registry points to the immutable **1.2.13** language archive, including
 plugin API v1 compatibility and plugin-owned EN/PL/DE display metadata. The pack

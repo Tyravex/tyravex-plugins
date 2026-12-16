@@ -42,7 +42,7 @@
     {
       "id": "tyravex.user-last-seen",
       "name": "Last login",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "type": "integration",
       "runtime": "native",
       "distribution": "source",

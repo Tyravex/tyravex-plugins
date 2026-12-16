@@ -19,8 +19,8 @@
   "filterHelp": "Filter berücksichtigen nur bekannte erfolgreiche Anmeldungen und bedeuten nicht, dass das Konto im Panel inaktiv war. Filter und Sortierung gelten für alle Benutzer vor der Seiteneinteilung; Konten ohne erfassten Zeitpunkt stehen am Ende.",
   "permission_read": "Letzte erfolgreiche Benutzeranmeldungen anzeigen",
   "permissionHelp": "Anmeldezeitpunkte lesen sowie Datumsfilter und Sortierung verwenden. Erfordert user:read und das aktivierte Plugin Letzte erfolgreiche Anmeldung. Gewährt keinen Zugriff auf Sitzungen, IP-Adressen oder Aktivitätsverfolgung.",
-  "local": "Lokales Plugin · unveröffentlicht",
-  "version": "Lokale Version: {{version}}",
+  "local": "Im Panel enthaltener Zusatz",
+  "version": "In diesem Panel verfügbar: {{version}}",
   "installedVersion": "Installierte Version: {{version}}",
   "notInstalled": "Nicht installiert",
   "active": "Aktiviert",
@@ -32,7 +32,7 @@
   "previewNotice": "Demo: Die folgenden Konten und Zeitpunkte sind Beispiele. Diese Vorschau liest oder verändert keine Benutzerkonten und installiert das Plugin nicht.",
   "previewUser": "Beispielkonto",
   "previewHelp": "Erteile nach der Installation die Plugin-Berechtigung den Administratoren, die Anmeldezeitpunkte sehen sollen. Die Spalte bleibt bei deaktiviertem Plugin oder fehlender Berechtigung verborgen.",
-  "install": "Lokal installieren",
+  "install": "Installieren",
   "installTitle": "Letzte erfolgreiche Anmeldung installieren",
   "installHelp": "Die Installation erstellt ein eigenes Datenbankschema und eine Berechtigung für das Plugin. Zeitpunkte werden nach der Aktivierung erfasst; vergangene Anmeldungen werden nicht künstlich ergänzt.",
   "enable": "Aktivieren",
@@ -46,5 +46,7 @@
   "confirm": "Vorgang bestätigen",
   "cancel": "Abbrechen",
   "error": "Der Vorgang ist fehlgeschlagen. Aktualisiere den Plugin-Status und prüfe deine Berechtigungen.",
-  "changed": "Der Plugin-Status wurde geändert. Die Benutzeransichten aktualisieren Berechtigungen und Daten."
+  "changed": "Der Plugin-Status wurde geändert. Die Benutzeransichten aktualisieren Berechtigungen und Daten.",
+  "published": "Offizieller Zusatz · veröffentlicht",
+  "publicationUnknown": "Veröffentlichung nicht geprüft"
 }

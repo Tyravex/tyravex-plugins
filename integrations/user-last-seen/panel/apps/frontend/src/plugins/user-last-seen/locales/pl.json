@@ -19,8 +19,8 @@
   "filterHelp": "Filtry obejmują tylko znane daty udanego logowania i nie oznaczają braku aktywności w panelu. Filtrowanie i sortowanie dotyczą wszystkich użytkowników przed podziałem na strony; konta bez zapisanej daty są na końcu.",
   "permission_read": "Podgląd ostatnich udanych logowań użytkowników",
   "permissionHelp": "Odczyt dat logowania kont oraz filtrowanie według daty i sortowanie. Wymaga user:read i włączonego dodatku Ostatnie udane logowanie. Nie udostępnia sesji, adresów IP ani śledzenia aktywności.",
-  "local": "Dodatek lokalny · nieopublikowany",
-  "version": "Wersja lokalna: {{version}}",
+  "local": "Dodatek dołączony do panelu",
+  "version": "Dostępna w tym panelu: {{version}}",
   "installedVersion": "Wersja zainstalowana: {{version}}",
   "notInstalled": "Niezainstalowany",
   "active": "Włączony",
@@ -32,7 +32,7 @@
   "previewNotice": "Wersja demonstracyjna: konta i daty poniżej są przykładowe. Podgląd nie odczytuje ani nie zmienia kont użytkowników i nie instaluje dodatku.",
   "previewUser": "Przykładowe konto",
   "previewHelp": "Po instalacji nadaj uprawnienie dodatku administratorom, którzy mają widzieć daty logowania. Kolumna jest ukryta po wyłączeniu dodatku lub przy braku dostępu.",
-  "install": "Zainstaluj lokalnie",
+  "install": "Zainstaluj",
   "installTitle": "Zainstaluj Ostatnie udane logowanie",
   "installHelp": "Instalacja tworzy osobny schemat bazy dodatku i uprawnienie. Daty są zbierane po włączeniu; historyczne daty logowania nie są dopisywane sztucznie.",
   "enable": "Włącz",
@@ -46,5 +46,7 @@
   "confirm": "Potwierdź operację",
   "cancel": "Anuluj",
   "error": "Nie udało się wykonać operacji. Odśwież stan dodatku i sprawdź swoje uprawnienia.",
-  "changed": "Stan dodatku został zmieniony. Widoki użytkowników odświeżą uprawnienia i dane."
+  "changed": "Stan dodatku został zmieniony. Widoki użytkowników odświeżą uprawnienia i dane.",
+  "published": "Oficjalny dodatek · opublikowany",
+  "publicationUnknown": "Publikacja niezweryfikowana"
 }

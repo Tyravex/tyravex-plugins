@@ -19,8 +19,8 @@
   "filterHelp": "Filters include known successful login dates only and do not imply inactivity in the panel. Filtering and sorting apply to all users before pagination; accounts with no recorded date are sorted last.",
   "permission_read": "View last successful user logins",
   "permissionHelp": "Read account login dates and use login-date filters and sorting. Requires user:read and an enabled Last successful login plugin. Does not grant access to sessions, IP addresses or activity tracking.",
-  "local": "Local plugin · unpublished",
-  "version": "Local version: {{version}}",
+  "local": "Plugin bundled with this panel",
+  "version": "Available in this panel: {{version}}",
   "installedVersion": "Installed version: {{version}}",
   "notInstalled": "Not installed",
   "active": "Enabled",
@@ -32,7 +32,7 @@
   "previewNotice": "Demo: all accounts and dates below are examples. This preview does not read or change user accounts and does not install the plugin.",
   "previewUser": "Example account",
   "previewHelp": "After installation, grant the plugin permission to the administrators who should see login dates. The column remains hidden when the plugin is disabled or access is missing.",
-  "install": "Install locally",
+  "install": "Install",
   "installTitle": "Install Last successful login",
   "installHelp": "Installation creates the plugin's own database schema and permission. Dates begin to accumulate after activation; historical login dates are not fabricated.",
   "enable": "Enable",
@@ -46,5 +46,7 @@
   "confirm": "Confirm operation",
   "cancel": "Cancel",
   "error": "The operation failed. Refresh the plugin status and check your permissions.",
-  "changed": "Plugin state updated. User views will refresh their permissions and data."
+  "changed": "Plugin state updated. User views will refresh their permissions and data.",
+  "published": "Official plugin · published",
+  "publicationUnknown": "Publication not verified"
 }

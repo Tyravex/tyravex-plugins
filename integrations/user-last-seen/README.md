@@ -1,6 +1,6 @@
 # Last login 0.2.0
 
-Local reviewed native source draft for `tyravex.user-last-seen`. This preparation does not publish, install, enable, or run database migrations. Plugin API 1 is required; the reviewed minimum panel version is 0.0.0, including compatible development builds. Previous installed versions: 0.1.1, 0.1.0.
+Local reviewed native source draft for `tyravex.user-last-seen`. This preparation does not publish, install, enable, or run database migrations. Plugin API 1 is required; the reviewed minimum panel version is 0.0.0, including compatible development builds. Previous installed versions: 0.2.0, 0.1.1, 0.1.0.
 
 ## Source ownership
 
@@ -34,3 +34,5 @@ node --test tests/native/*.test.cjs
 ```
 
 The source ZIP has a new version and cannot overwrite any existing archive or checksum. Historical archives, German references, and the published registry remain immutable. Native source archives are separate from language/theme Marketplace ZIP installation. See [implementation details](docs/implementation.md) for plugin business behavior.
+
+Version 0.2.1 corrects publication labels using the official catalog, preserves the existing card layout, and distinguishes missing publication data from an unpublished plugin. The version belongs to the plugin manifest; applying native code still requires a host build containing it.

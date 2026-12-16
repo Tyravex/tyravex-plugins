@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "pluginId": "tyravex.user-last-seen",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "distribution": "native-source",
   "roots": [
     "apps/backend/src/plugins/user-last-seen",
     "apps/frontend/src/plugins/user-last-seen"
   ],
-  "snapshotSha256": "3ffe0aa8b39300989894efc3a4df1d552cdf09cb4bdba681a5b3457ec4c72166",
+  "snapshotSha256": "4d3b69708228ca7465922271989d763ae00b0df0c92f939e811869d95fcef5a7",
   "files": [
     {
       "path": "apps/backend/src/plugins/user-last-seen/contracts/index.ts",
@@ -39,7 +39,7 @@
     },
     {
       "path": "apps/backend/src/plugins/user-last-seen/plugin.manifest.json",
-      "sha256": "76857ded9cd4c52109bd17bcd16f5e3f2655a5cbbcaaf0a989334c97bf3ad72e"
+      "sha256": "71df788295ff1d438636234288c3599e7c59cd5c86334cf25b3bcbfe6fcbad0c"
     },
     {
       "path": "apps/backend/src/plugins/user-last-seen/runtime/test/auth-user-last-seen.spec.ts",
@@ -59,7 +59,7 @@
     },
     {
       "path": "apps/backend/src/plugins/user-last-seen/runtime/test/user-last-seen.service.spec.ts",
-      "sha256": "d74fd5f5a728c2fc7079d5af59afd5bcdb1b341565afa7bed360a244f7f4a1b3"
+      "sha256": "ede8209325d0530121667cb9dc6e4e55e02d07620e451dbf1547f2d0b660184e"
     },
     {
       "path": "apps/backend/src/plugins/user-last-seen/runtime/user-last-seen.module.ts",
@@ -95,15 +95,15 @@
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/locales/de.json",
-      "sha256": "1e21a2e163a944daa408106d26f2bf89538b5a5f45bf56f4486f066f8a44d1b5"
+      "sha256": "c5092154459204101c4e5d5734b428ecc3ffb60e74f4bec292588549419b7ea6"
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/locales/en.json",
-      "sha256": "25a1c5b88a89c921266c0ecafdd13796a2d4fb2ef5c9d1060ba7825716a32881"
+      "sha256": "9de80126a1a46f639ca60be217b25f740f1e7e2120a291aad2a032f03033a1f4"
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/locales/pl.json",
-      "sha256": "e5bc082c7b137174920fbdf60f4b759660662a6f59c76ce4bbee749f781afccd"
+      "sha256": "103bea8bbd2e8e2c3fad24997999c7b48619f987c87d1ee39226723f2ff41823"
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/manifest.ts",
@@ -115,7 +115,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/plugin.manifest.json",
-      "sha256": "d4ffe16c4ac2b14eb18e1381434866274c3f92c25a88a8afdd0fdb6f70d97bfd"
+      "sha256": "71df788295ff1d438636234288c3599e7c59cd5c86334cf25b3bcbfe6fcbad0c"
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/runtime/api/userLastSeenPluginApi.ts",
@@ -131,7 +131,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/runtime/components/UserLastSeenPluginCard.tsx",
-      "sha256": "396d137aee1f6c96f576db5c92d4455a450078b57591db4e5b4f599c330b83ca"
+      "sha256": "8ce22d2f5cdf76ef48b8b67a85e9ec7cd59f74cf9cf42c0b8b051e51dcd5f4ff"
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/runtime/components/UserLastSeenPreview.tsx",
@@ -163,7 +163,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/UserLastSeenPluginCard.test.tsx",
-      "sha256": "2896ad6a87fcdc784f67e8a42c97018fa289e0885fb1b458894849c0bc2ec15f"
+      "sha256": "23ce6355a0a8349b247428caefeb13e23c7c2ca03dc0538a3228f09a3bfc76ec"
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/runtime/test/UserLastSeenPresentation.test.tsx",

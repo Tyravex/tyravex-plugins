@@ -1,8 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "tyravex.user-last-seen",
-  "version": "0.2.0",
-  "compatibleInstalledVersions": ["0.1.1", "0.1.0"],
+  "version": "0.2.1",
+  "compatibleInstalledVersions": [
+    "0.2.0",
+    "0.1.1",
+    "0.1.0"
+  ],
   "name": "Last login",
   "description": "Shows administrators the last successful user login and lets them filter accounts by login date.",
   "type": "integration",
@@ -27,13 +31,21 @@
   "translations": {
     "namespace": "plugin.tyravex.user-last-seen",
     "defaultLanguage": "en",
-    "languages": ["en", "pl", "de"]
+    "languages": [
+      "en",
+      "pl",
+      "de"
+    ]
   },
   "database": {
     "schema": "plugin_user_last_seen",
-    "migrations": ["001_initial"]
+    "migrations": [
+      "001_initial"
+    ]
   },
-  "permissions": ["user-last-seen:read"],
+  "permissions": [
+    "user-last-seen:read"
+  ],
   "compatibility": {
     "pluginApiVersion": 1,
     "minimumPanelVersion": "0.0.0"

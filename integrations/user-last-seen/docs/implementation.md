@@ -2,7 +2,7 @@
 
 # User Last Seen
 
-`tyravex.user-last-seen` is a bundled native plugin, version 0.2.0. Its source is
+`tyravex.user-last-seen` is a bundled native plugin, version 0.2.1. Its source is
 compiled into the panel; installing it explicitly registers the plugin and its
 own PostgreSQL schema. It is not a downloadable language/theme ZIP.
 

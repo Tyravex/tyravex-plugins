@@ -119,6 +119,27 @@ if ($duplicateFiles.Count -gt 0) {
     throw 'Manifest contains duplicate translation files.'
 }
 
+# Match the host translation schema and aggregate budgets before creating any archive.
+$translationBudget = @{ Entries = 0; Bytes = 0 }
+function Assert-LanguageResource {
+    param([object]$Value, [int]$Depth = 0)
+    if ($Depth -gt 20 -or $null -eq $Value -or $Value -isnot [pscustomobject]) {
+        throw 'Language resources require nested objects and string leaves; arrays are not supported.'
+    }
+    foreach ($property in $Value.PSObject.Properties) {
+        if ([string]::IsNullOrEmpty($property.Name) -or $property.Name -cin @('__proto__', 'constructor', 'prototype')) { throw 'Invalid translation key.' }
+        $translationBudget.Entries++
+        $translationBudget.Bytes += [Text.Encoding]::UTF8.GetByteCount($property.Name)
+        if ($property.Value -is [string]) {
+            if ($property.Value.Length -gt 10000) { throw 'Translation value exceeds the host limit.' }
+            $translationBudget.Bytes += [Text.Encoding]::UTF8.GetByteCount($property.Value)
+        } else {
+            Assert-LanguageResource -Value $property.Value -Depth ($Depth + 1)
+        }
+        if ($translationBudget.Entries -gt 10000 -or $translationBudget.Bytes -gt 1MB) { throw 'Combined translations exceed host limits.' }
+    }
+}
+
 $expectedEntries = @('manifest.json')
 
 foreach ($relativeFile in $translationFiles) {
@@ -136,8 +157,9 @@ foreach ($relativeFile in $translationFiles) {
     }
 
     try {
-        $null = Get-Content -LiteralPath $fullPath -Raw -Encoding UTF8 |
+        $resource = Get-Content -LiteralPath $fullPath -Raw -Encoding UTF8 |
         ConvertFrom-Json -ErrorAction Stop
+        Assert-LanguageResource -Value $resource
     }
     catch {
         throw "Invalid JSON in $relativeFile : $_"

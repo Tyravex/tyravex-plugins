@@ -15,7 +15,7 @@ const definitions = Object.freeze({
   "user-last-seen": Object.freeze({
     id: "tyravex.user-last-seen", schema: "plugin_user_last_seen",
     permissions: ["user-last-seen:read"], roleTemplates: [], migrations: ["001_initial"],
-    compatibleInstalledVersions: ["0.1.1", "0.1.0"],
+    compatibleInstalledVersions: ["0.2.0", "0.1.1", "0.1.0"],
   }),
 });
 function definition(value) {

@@ -72,6 +72,15 @@ function Get-TranslationEntries {
         return , $result
     }
 
+    # Built-in references may use arrays; plugin resources use equivalent numeric object keys.
+    if ($Value -is [array]) {
+        for ($index = 0; $index -lt $Value.Count; $index++) {
+            $nested = Get-TranslationEntries -Value $Value[$index] -Prefix "$Prefix.$index"
+            foreach ($nestedKey in $nested.Keys) { $result[$nestedKey] = $nested[$nestedKey] }
+        }
+        return , $result
+    }
+
     $result[$Prefix] = $Value
     return , $result
 }

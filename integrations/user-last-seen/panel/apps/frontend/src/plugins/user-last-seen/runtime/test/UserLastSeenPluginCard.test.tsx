@@ -81,12 +81,12 @@ afterEach(() => {
   client.clear();
   useAuthStore.setState({ user: null });
 });
-async function show() {
+async function show(publication?: import("@shared/types").NativeMarketplacePlugin) {
   const instance = await pluginI18n();
   return render(
     <I18nextProvider i18n={instance}>
       <QueryClientProvider client={client}>
-        <UserLastSeenPluginCard />
+        <UserLastSeenPluginCard publication={publication} />
       </QueryClientProvider>
     </I18nextProvider>,
   );
@@ -195,4 +195,16 @@ it("does not replace another session when an earlier install completes late", as
   await act(async () => finish());
   expect(mock.get).not.toHaveBeenCalledWith("/auth/me");
   expect(useAuthStore.getState().user?.id).toBe(9);
+});
+
+it("uses the catalog publication instead of claiming an official release is local and unpublished", async () => {
+  await show({ id: userLastSeenPlugin.id, runtime: "native", type: "integration", name: userLastSeenPlugin.name!, repositoryUrl: "https://github.com/Tyravex/tyravex-plugins", path: "integrations/user-last-seen", languages: ["en","pl","de"], publishedVersion: userLastSeenPlugin.version, compiledVersion: userLastSeenPlugin.version });
+  expect(await screen.findByText(labels.published)).toBeTruthy();
+  expect(screen.queryByText(labels.local)).toBeNull();
+  expect(mock.post).not.toHaveBeenCalled();
+});
+it("does not infer an unpublished release from a missing publication version", async () => {
+  await show({ id: userLastSeenPlugin.id, runtime: "native", type: "integration", name: userLastSeenPlugin.name!, repositoryUrl: "https://github.com/Tyravex/tyravex-plugins", path: "integrations/user-last-seen", languages: ["en","pl","de"], publishedVersion: null, compiledVersion: userLastSeenPlugin.version });
+  expect(await screen.findByText(labels.publicationUnknown)).toBeTruthy();
+  expect(screen.queryByText(/unpublished/i)).toBeNull();
 });

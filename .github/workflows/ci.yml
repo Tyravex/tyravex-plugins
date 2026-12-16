@@ -167,3 +167,48 @@ jobs:
                   if ($comparisonExit -ne 0) {
                       throw 'Panel compatibility check could not validate resources. See the log for malformed files or execution errors.'
                   }
+
+    language-host:
+        name: Language ZIP against actual panel host
+        runs-on: windows-latest
+        timeout-minutes: 15
+        defaults:
+            run:
+                shell: pwsh
+        env:
+            DATABASE_URL: postgresql://build:unused@127.0.0.1:1/build
+        steps:
+            - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+              with:
+                  path: tyravex-plugins
+                  persist-credentials: false
+            - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+              with:
+                  repository: Tyravex/panel
+                  ref: main
+                  path: panel
+                  persist-credentials: false
+            - uses: pnpm/action-setup@v4
+              with:
+                  package_json_file: panel/package.json
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - name: Compile the real host without a database connection
+              working-directory: panel
+              run: |
+                  pnpm install --frozen-lockfile
+                  if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
+                  pnpm --filter @shared/types build
+                  if ($LASTEXITCODE -ne 0) { throw 'Shared build failed' }
+                  pnpm --filter backend prisma:generate
+                  if ($LASTEXITCODE -ne 0) { throw 'Client generation failed' }
+                  pnpm --filter backend build
+                  if ($LASTEXITCODE -ne 0) { throw 'Backend build failed' }
+            - name: Build and verify the exact German ZIP in both host loaders
+              working-directory: tyravex-plugins
+              run: |
+                  ./scripts/build-language-plugin.ps1
+                  $manifest = Get-Content languages/german/manifest.json -Raw -Encoding UTF8 | ConvertFrom-Json
+                  node scripts/check-language-host.cjs --panel-root ../panel --package "dist/$($manifest.id)-$($manifest.version).zip"
+                  if ($LASTEXITCODE -ne 0) { throw 'Actual language host verification failed' }
