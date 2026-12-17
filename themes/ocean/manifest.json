@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.theme.ocean",
+  "type": "theme",
+  "version": "1.0.0",
+  "name": "Ocean Theme",
+  "description": "Deep navy surfaces, clear blue accents and cool, readable contrast.",
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  },
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Ocean Theme",
+        "description": "Deep navy surfaces, clear blue accents and cool, readable contrast."
+      },
+      "pl": {
+        "name": "Motyw Ocean",
+        "description": "Granatowe powierzchnie, niebieskie akcenty i chłodny, czytelny kontrast."
+      },
+      "de": {
+        "name": "Ocean Design",
+        "description": "Dunkelblaue Oberflächen, klare blaue Akzente und kühle, gut lesbare Kontraste."
+      }
+    }
+  },
+  "themes": [
+    {
+      "key": "ocean",
+      "name": "Ocean",
+      "description": "Deep navy surfaces, clear blue accents and cool, readable contrast.",
+      "tokens": {
+        "background": "#08121f",
+        "surface": "#102237",
+        "surfaceElevated": "#19334f",
+        "border": "#365776",
+        "primary": "#3470c4",
+        "accent": "#74c7ff",
+        "textPrimary": "#f0f7ff",
+        "textSecondary": "#adc6df",
+        "success": "#34d399",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "radius": 12
+      }
+    }
+  ]
+}

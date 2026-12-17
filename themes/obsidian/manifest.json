@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.theme.obsidian",
+  "type": "theme",
+  "version": "1.0.0",
+  "name": "Obsidian Theme",
+  "description": "Neutral charcoal surfaces, violet accents and compact rounded corners.",
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  },
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Obsidian Theme",
+        "description": "Neutral charcoal surfaces, violet accents and compact rounded corners."
+      },
+      "pl": {
+        "name": "Motyw Obsidian",
+        "description": "Neutralne grafitowe powierzchnie, fioletowe akcenty i delikatnie zaokrąglone narożniki."
+      },
+      "de": {
+        "name": "Obsidian Design",
+        "description": "Neutrale anthrazitfarbene Oberflächen, violette Akzente und dezent abgerundete Ecken."
+      }
+    }
+  },
+  "themes": [
+    {
+      "key": "obsidian",
+      "name": "Obsidian",
+      "description": "Neutral charcoal surfaces, violet accents and compact rounded corners.",
+      "tokens": {
+        "background": "#101114",
+        "surface": "#191b20",
+        "surfaceElevated": "#22252b",
+        "border": "#3c414b",
+        "primary": "#7062e8",
+        "accent": "#b9acff",
+        "textPrimary": "#f5f6fa",
+        "textSecondary": "#b5bbc7",
+        "success": "#34d399",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "radius": 10
+      }
+    }
+  ]
+}

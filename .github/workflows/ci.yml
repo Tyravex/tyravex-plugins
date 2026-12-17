@@ -60,14 +60,16 @@ jobs:
             - name: Test and package declarative themes
               working-directory: tyravex-plugins
               run: |
-                  node --test tests/themes/theme-plugin.test.cjs
+                  node --test tests/themes/*.test.cjs
                   if ($LASTEXITCODE -ne 0) { throw "Theme source tests failed" }
-                  node scripts/theme-plugin.cjs verify --theme aurora
-                  if ($LASTEXITCODE -ne 0) { throw "Theme source validation failed" }
-                  node scripts/theme-plugin.cjs build --theme aurora
-                  if ($LASTEXITCODE -ne 0) { throw "Theme packaging failed" }
-                  node scripts/theme-plugin.cjs verify-archive --theme aurora
-                  if ($LASTEXITCODE -ne 0) { throw "Theme archive verification failed" }
+                  foreach ($theme in Get-ChildItem -LiteralPath themes -Directory) {
+                      node scripts/theme-plugin.cjs verify --theme $theme.Name
+                      if ($LASTEXITCODE -ne 0) { throw "Theme source validation failed: $($theme.Name)" }
+                      node scripts/theme-plugin.cjs build --theme $theme.Name
+                      if ($LASTEXITCODE -ne 0) { throw "Theme packaging failed: $($theme.Name)" }
+                      node scripts/theme-plugin.cjs verify-archive --theme $theme.Name
+                      if ($LASTEXITCODE -ne 0) { throw "Theme archive verification failed: $($theme.Name)" }
+                  }
 
             - name: Verify immutable historical archives against their original inventories
               working-directory: tyravex-plugins

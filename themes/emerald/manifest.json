@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.theme.emerald",
+  "type": "theme",
+  "version": "1.0.0",
+  "name": "Emerald Theme",
+  "description": "Deep forest surfaces, emerald accents and calm, readable contrast.",
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  },
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Emerald Theme",
+        "description": "Deep forest surfaces, emerald accents and calm, readable contrast."
+      },
+      "pl": {
+        "name": "Motyw Emerald",
+        "description": "Ciemnozielone powierzchnie, szmaragdowe akcenty i spokojny, czytelny kontrast."
+      },
+      "de": {
+        "name": "Emerald Design",
+        "description": "Dunkle waldgrüne Oberflächen, smaragdgrüne Akzente und ruhige, gut lesbare Kontraste."
+      }
+    }
+  },
+  "themes": [
+    {
+      "key": "emerald",
+      "name": "Emerald",
+      "description": "Deep forest surfaces, emerald accents and calm, readable contrast.",
+      "tokens": {
+        "background": "#081511",
+        "surface": "#10231d",
+        "surfaceElevated": "#19372c",
+        "border": "#345d4c",
+        "primary": "#11805b",
+        "accent": "#5ee6b2",
+        "textPrimary": "#edfdf5",
+        "textSecondary": "#acccbe",
+        "success": "#34d399",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "radius": 12
+      }
+    }
+  ]
+}

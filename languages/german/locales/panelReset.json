@@ -9,7 +9,7 @@
     "selectiveHelp": "Systemeinstellungen, SMTP, Richtlinien und Sitzungen werden zurückgesetzt. Wähle die zu behaltenden Daten. Das ausführende Owner-Konto, seine Rollen und die 2FA-Einrichtung bleiben erhalten.",
     "full": "Panel vollständig zurücksetzen",
     "fullHelp": "Löscht Panel-Daten einschließlich Konten und Einstellungen und öffnet die Ersteinrichtung mit einem neuen Installationscode. Das Programm wird nicht deinstalliert und der Datenträger nicht sicher gelöscht.",
-    "remoteHelp": "Zugewiesene oder installierte Dienste, externe Datenbanken, ungeklärte Vorgänge und Plugin-Daten verhindern die Löschung. Prüfe zuerst die Ressourcen und deinstalliere Plugins samt Daten. Das Löschen von Datensätzen entfernt keine Agent-Container oder Dateien.",
+    "remoteHelp": "Zugewiesene oder installierte Dienste, externe Datenbanken und ungeklärte Vorgänge verhindern das Löschen von Ressourcen. Zum Entfernen vorgesehene Plugins werden nach Prüfung der Sicherung automatisch zurückgesetzt. Das Löschen von Datensätzen entfernt keine Agent-Container oder Dateien.",
     "chooseKeep": "Daten behalten",
     "prepareSelective": "Rücksetzplan vorbereiten",
     "prepareFull": "Vollständige Rücksetzung vorbereiten",
@@ -42,6 +42,13 @@
     "goLogin": "Zur Anmeldung",
     "newCode": "Den neuen Installationscode findest du in den aktuellen Backend-Startprotokollen oder in der geschützten Codedatei. Die bei der Bereitstellung gespeicherte Codekopie ist nicht mehr aktuell.",
     "genericError": "Der Vorgang konnte nicht bestätigt werden. Prüfe den aktuellen Panel-Zustand vor einem erneuten Versuch.",
+    "plugins": {
+      "title": "Plugins und ihre Daten",
+      "help": "Zum Entfernen vorgesehene Plugins werden nach Prüfung der Sicherheitssicherung automatisch deaktiviert und entfernt. Native Plugins verwenden ihre eigene Datenbereinigung; heruntergeladene Pakete werden nach Bestätigung der Datenbankänderungen entfernt.",
+      "packageFiles": "Heruntergeladene Paketdateien",
+      "orphaned": "Nach einer früheren Deinstallation verbliebene Daten. Sie werden gemäß diesem Plan beibehalten oder entfernt.",
+      "unknownSchemas": "Unbekannte Schemas zur Überprüfung"
+    },
     "groups": {
       "accounts": {
         "title": "Konten und Berechtigungen",
@@ -73,6 +80,7 @@
       }
     },
     "phases": {
+      "PLUGIN_CLEANUP": "Heruntergeladene Plugin-Dateien werden entfernt…",
       "STOPPING": "Panel-Module werden geschlossen…",
       "BACKUP": "Notsicherung wird erstellt und geprüft…",
       "RESETTING": "Bestätigter Plan wird ausgeführt…",
@@ -86,6 +94,10 @@
       "RESET_OWNER_REQUIRED": "Nur ein aktiver Owner darf das Panel zurücksetzen.",
       "RESET_BACKUP_REQUIRED": "Konfiguriere PANEL_BACKUP_KEY und den Zugriff auf pg_dump. Die Rücksetzung benötigt eine funktionierende Notsicherung.",
       "RESET_REMOTE_RESOURCES": "Dienste mit Ressourcen oder Vorgangsverlauf sind vorhanden. Behalte die Dienste oder kläre zuerst ihre Ressourcen. Agent-Daten werden nicht ohne Zuordnung zurückgelassen.",
+      "RESET_PLUGIN_UNSUPPORTED": "Dieser Build enthält keine kompatible Bereinigung für ein Plugin. Plugins beibehalten oder einen Panel-Build installieren, der das Plugin unterstützt.",
+      "RESET_PLUGIN_SCHEMA_INVALID": "Eine Plugin-Registrierung stimmt nicht mit ihrem Datenbankschema überein. Plugins beibehalten oder die Installation vor dem Zurücksetzen reparieren.",
+      "RESET_PLUGIN_STORAGE_INVALID": "Ein Plugin-Pfad ist ungültig oder enthält eine symbolische Verknüpfung. Dateien außerhalb des geprüften Paketverzeichnisses werden nicht entfernt.",
+      "RESET_PLUGIN_CLEANUP_PENDING": "Das Zurücksetzen der Datenbank wurde bestätigt, die Plugin-Dateibereinigung ist jedoch unvollständig. Sicherung aufbewahren, Verzeichniszugriff prüfen und das Backend neu starten. Es setzt nur die Dateibereinigung fort; kein weiteres Zurücksetzen anfordern.",
       "RESET_UNINSTALL_PLUGINS": "Deinstalliere zuerst die Plugins oder wähle ihren Erhalt.",
       "RESET_PLUGIN_DATA_REMAIN": "Plugin-Datenschemas sind noch vorhanden. Entferne sie durch die Plugin-Deinstallation mit Datenlöschung.",
       "RESET_UNKNOWN_SCHEMA": "Die Datenbank enthält unbekannte Tabellen. Vor der Rücksetzung ist eine Schemaprüfung erforderlich.",

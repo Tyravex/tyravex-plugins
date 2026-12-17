@@ -4,6 +4,12 @@ Official plugins and language packs for **Tyravex**.
 
 This repository contains official plugin sources, language packs, build and verification scripts, automated tests, and the public registry used by the Tyravex Marketplace.
 
+## Unpublished local work
+
+German Language Pack **1.2.15** is prepared locally with service-group organization, node-location flags and plugin-aware reset translations. Its versioned English reference, release notes and generated ZIP belong to this draft. The public registry continues to serve **1.2.14** until a separate reviewed publication updates it. See [1.2.15 draft notes](languages/german/RELEASE-1.2.15.md).
+
+Obsidian, Emerald and Ocean are also local theme-plugin drafts; see [theme sources and previews](themes/README.md). Their ZIPs are not published Marketplace entries.
+
 ## German Language Pack 1.2.14 publication
 
 The official registry points to the immutable **1.2.13** language archive, including

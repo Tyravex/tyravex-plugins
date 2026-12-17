@@ -213,6 +213,75 @@
         "SERVICE_LINKS_INVALID": "Verwende jeden Linktyp höchstens einmal und gib HTTP- oder HTTPS-Adressen ohne Zugangsdaten oder Abfrageparameter ein.",
         "SERVICE_LINKS_CONFLICT": "Die Dienstkonfiguration wurde geändert. Bewahre deine URLs auf, schließe diesen Dialog und lade die aktuellen Einstellungen.",
         "SERVICE_LINKS_FAILED": "Dienstlinks konnten nicht gespeichert werden. Bitte versuche es erneut."
+      },
+      "location": "Standort des Knotens: {{country}}"
+    },
+    "organization": {
+      "title": "Dienstgruppen",
+      "subtitle": "Organisiere deine Dienste. Gruppen und Reihenfolge sind nur für dein Konto sichtbar.",
+      "search": "Nach Name, ID oder Adresse suchen",
+      "sortLabel": "Dienste sortieren",
+      "statusLabel": "Installation",
+      "ownershipLabel": "Dienstbesitz",
+      "favorites": "Nur Favoriten",
+      "sort": {
+        "newest": "Neueste zuerst",
+        "oldest": "Älteste zuerst",
+        "name-asc": "Name A–Z",
+        "name-desc": "Name Z–A",
+        "manual": "Eigene Reihenfolge"
+      },
+      "status": {
+        "all": "Alle Installationszustände",
+        "installed": "Installiert",
+        "installing": "Installation läuft",
+        "draft": "Entwürfe",
+        "failed": "Fehlgeschlagene Installationen"
+      },
+      "ownership": {
+        "all": "Eigene und geteilte",
+        "owned": "Meine Dienste",
+        "shared": "Mit mir geteilt"
+      },
+      "organize": "Dienste organisieren",
+      "done": "Organisieren beenden",
+      "newGroup": "Neue Gruppe",
+      "editGroup": "Gruppe bearbeiten",
+      "deleteGroup": "Gruppe löschen",
+      "groupName": "Gruppenname",
+      "color": "Gruppenfarbe",
+      "ungrouped": "Ohne Gruppe",
+      "privateHelp": "Gruppen organisieren nur deine Ansicht. Sie ändern weder Zugriff noch Berechtigungen. Gruppennamen müssen eindeutig sein.",
+      "organizeHelp": "Ziehe an den Griffen oder nutze die Gruppenauswahl und Pfeiltasten. Änderungen werden automatisch gespeichert. Karten öffnen weiterhin den Dienst.",
+      "deleteHelp": "Die Gruppe wird gelöscht. Ihre Dienste bleiben erhalten und erscheinen unter „Ohne Gruppe“. Dienstdaten und Berechtigungen bleiben unverändert.",
+      "emptyGroup": "Lege hier einen Dienst ab oder wähle diese Gruppe neben einem Dienst.",
+      "noMatches": "Keine Dienste entsprechen diesen Filtern. Leere die Suche oder ändere die Filter.",
+      "undo": "Letzte Änderung rückgängig machen",
+      "results": "Dienste: {{count}}",
+      "saving": "Wird gespeichert…",
+      "loading": "Anordnung wird geladen…",
+      "saved": "Kontoanordnung synchronisiert",
+      "unavailable": "Organisieren nicht verfügbar",
+      "refreshReadings": "Sichtbare Messwerte aktualisieren",
+      "loadFailed": "Die gespeicherte Anordnung konnte nicht geladen werden. Dienste bleiben verfügbar; versuche es vor Gruppenänderungen erneut.",
+      "saveFailed": "Die Anordnung konnte nicht gespeichert werden. Die vorherige gespeicherte Anordnung wurde wiederhergestellt. Versuche es erneut.",
+      "conflict": "Anordnung oder Dienstzugriff wurden in einer anderen Sitzung geändert. Die aktuelle Anordnung wurde geladen; wiederhole deine Änderung.",
+      "dragService": "Dienst {{name}} ziehen",
+      "moveService": "{{name}} in eine Gruppe verschieben",
+      "upService": "{{name}} nach oben verschieben",
+      "downService": "{{name}} nach unten verschieben",
+      "dragGroup": "Gruppe {{name}} ziehen",
+      "upGroup": "Gruppe {{name}} nach oben verschieben",
+      "downGroup": "Gruppe {{name}} nach unten verschieben",
+      "colors": {
+        "violet": "Violett",
+        "blue": "Blau",
+        "cyan": "Türkis",
+        "green": "Grün",
+        "amber": "Bernstein",
+        "red": "Rot",
+        "pink": "Rosa",
+        "gray": "Grau"
       }
     }
   }
