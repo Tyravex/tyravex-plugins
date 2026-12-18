@@ -4,36 +4,15 @@ Official plugins and language packs for **Tyravex**.
 
 This repository contains official plugin sources, language packs, build and verification scripts, automated tests, and the public registry used by the Tyravex Marketplace.
 
-## Unpublished local work
+## Current source and published packages
 
-German Language Pack **1.2.15** is prepared locally with service-group organization, node-location flags and plugin-aware reset translations. Its versioned English reference, release notes and generated ZIP belong to this draft. The public registry continues to serve **1.2.14** until a separate reviewed publication updates it. See [1.2.15 draft notes](languages/german/RELEASE-1.2.15.md).
+German Language Pack **1.2.24** is the current local source draft. It includes the expanded notification preferences, alert comparison and nine sound presets. Its versioned English reference lives in tests/references/german/1.2.24/en. Preparing sources or a ZIP does not publish an update.
 
-Obsidian, Emerald and Ocean are also local theme-plugin drafts; see [theme sources and previews](themes/README.md). Their ZIPs are not published Marketplace entries.
+The public package registry still serves German **1.2.14**. The immutable earlier archives and reference inventories are retained. Marketplace publication requires a separate reviewed release asset and matching checksum/registry update.
 
-## German Language Pack 1.2.14 publication
+Reviewed native source packages are listed in native-plugins.json: [Support Center](integrations/support-center/README.md) **0.4.0**, [User Last Seen](integrations/user-last-seen/README.md) **0.2.1**, and [Discord Notifications](integrations/discord-notifications/README.md) **0.1.0**. Published source metadata, a panel's compiled capabilities and installed database state are distinct. Native packages require a compatible reviewed panel build; the language/theme ZIP installer cannot load arbitrary backend code.
 
-The official registry points to the immutable **1.2.13** language archive, including
-plugin API v1 compatibility and plugin-owned EN/PL/DE display metadata. The pack
-declares no minimum panel release; translation coverage is checked separately
-against its versioned English reference. Registry generation preserves these
-requirements and verification compares them with the packaged manifest.
-
-Native source packages remain separate from language/theme ZIP installation.
-Earlier release archives and reference inventories remain unchanged.
-
-## Available published plugins
-
-| Plugin                    | Type          | Version | Language         |
-| ------------------------- | ------------- | ------- | ---------------- |
-| `tyravex.language.german` | Language pack | `1.2.13` | German (Deutsch) |
-
-[German Language Pack v1.2.13](https://github.com/Tyravex/tyravex-plugins/releases/tag/tyravex.language.german-v1.2.13)
-
-## German Language Pack 1.2.13
-
-German Language Pack **1.2.13** contains 33 translation modules with a versioned English reference. It includes service membership, service databases, panel updates, Minecraft tools, network management and security settings.
-
-The official registry provides the versioned ZIP and its SHA-256 checksum. Use **Plugins → Check for updates** to update an installed German pack, or upload the release ZIP in the plugin update dialog. The 1.1.1 release archive and English reference remain unchanged. Versioned English references are test data and are excluded from plugin ZIPs.
+Aurora, Obsidian, Emerald and Ocean are local theme-plugin drafts; see [theme sources and previews](themes/README.md). Their ZIPs are not published Marketplace entries.
 
 ## Repository structure
 
@@ -68,7 +47,7 @@ tyravex-plugins/
 └── LICENSE
 ```
 
-**Development status:** The five test suites and the GitHub Actions CI workflow have been implemented and passed local checks. The CI workflow has not yet been verified by a run on GitHub Actions. Automated version preparation and release publication remain planned.
+**Development status:** The five test suites and the GitHub Actions CI workflow have been implemented and passed local checks. Current source changes still require exact-commit CI; historical runs do not validate later local edits. Automated version preparation and release publication remain planned.
 
 ## Requirements
 
@@ -289,9 +268,9 @@ Version 1.1.1 also translates repository update checks, verified package preview
 
 Release CI validates German against its versioned English catalog in `tests/references/german/<version>/en`. It does not require the unpublished panel changes to be pushed. A separate advisory job compares the package with published `Tyravex/panel` main and reports drift. See [translation references](tests/references/README.md) for update and local validation instructions.
 
-## Support Center 0.3.1 native sources
+## Support Center native sources
 
-The official [Support Center](integrations/support-center/README.md) source package is available in `integrations/support-center`. It includes 137 reviewed source files, PL/EN/DE translations, four plugin-owned database migrations, and tests for the service ticket and temporary-access workflow.
+The official [Support Center](integrations/support-center/README.md) source package is available in `integrations/support-center`. Its source lock records the reviewed files; the package owns PL/EN/DE translations, database migrations and tests for service tickets and temporary access.
 
 Native integration sources are listed separately in `native-plugins.json`. They require a compatible reviewed panel build; they are not installed by the language/theme ZIP uploader. See the plugin README for source verification, guarded synchronization, builds and administrator installation steps.
 

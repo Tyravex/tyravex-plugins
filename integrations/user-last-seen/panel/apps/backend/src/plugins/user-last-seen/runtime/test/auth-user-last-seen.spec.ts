@@ -109,10 +109,13 @@ describe('successful login recording for User Last Seen', () => {
     await expect(auth.login(actor)).resolves.toMatchObject({
       access_token: 'test-token',
     });
-    expect(warn).toHaveBeenCalledWith(
-      'An optional plugin hook is unavailable; enrichment was skipped.',
-    );
-    expect(warn.mock.calls.flat().join(' ')).not.toContain(
+    expect(warn).toHaveBeenCalledWith({
+      event: 'optional_plugin_hook_unavailable',
+      pluginId: USER_LAST_SEEN_PLUGIN_ID,
+      hook: 'login',
+      code: 'PLUGIN_HOOK_FAILED',
+    });
+    expect(JSON.stringify(warn.mock.calls)).not.toContain(
       'private database details',
     );
   });

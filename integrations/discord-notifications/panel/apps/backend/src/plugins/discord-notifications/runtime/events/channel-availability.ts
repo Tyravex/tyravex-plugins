@@ -1,3 +1,4 @@
+import { ServiceUnavailableException } from '@nestjs/common';
 import type { PrismaService } from '@/prisma/prisma.service';
 import { Prisma } from '@prisma/client';
 import { securityKey } from '@/infrastructure/security/secret-vault';
@@ -7,7 +8,18 @@ export async function discordChannelAvailability(
   userIds: readonly number[],
   audience: 'PERSONAL' | 'ADMIN',
 ) {
-  securityKey();
+  // An installed but unconfigured optional channel is unavailable, not a failed delivery.
+  // Keep the encryption requirement for every write/send and recheck readiness on each probe.
+  try {
+    securityKey();
+  } catch (error) {
+    if (
+      error instanceof ServiceUnavailableException &&
+      error.message === 'SECURITY_KEY_REQUIRED'
+    )
+      return [];
+    throw error;
+  }
   const ids = [...new Set(userIds)].slice(0, 200);
   if (!ids.length) return [];
   const rows = await prisma.$queryRaw<{ user_id: number }[]>(Prisma.sql`

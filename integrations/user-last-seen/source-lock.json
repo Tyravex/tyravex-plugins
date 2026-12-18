@@ -7,7 +7,7 @@
     "apps/backend/src/plugins/user-last-seen",
     "apps/frontend/src/plugins/user-last-seen"
   ],
-  "snapshotSha256": "4d3b69708228ca7465922271989d763ae00b0df0c92f939e811869d95fcef5a7",
+  "snapshotSha256": "82b18c08ef31a731bba592c5c81edb4406a833aa2d247d7de660bc6ef2517b92",
   "files": [
     {
       "path": "apps/backend/src/plugins/user-last-seen/contracts/index.ts",
@@ -43,7 +43,7 @@
     },
     {
       "path": "apps/backend/src/plugins/user-last-seen/runtime/test/auth-user-last-seen.spec.ts",
-      "sha256": "46e9599a2c29dbb3c99899ebbc3cd1e3ab7e24ef415b588da305888cd71b85ba"
+      "sha256": "8595af1e7841da0dd106031ef7834cb5613fd071581b81b229ce8deb8cf1a9b4"
     },
     {
       "path": "apps/backend/src/plugins/user-last-seen/runtime/test/user-last-seen.database.spec.ts",
