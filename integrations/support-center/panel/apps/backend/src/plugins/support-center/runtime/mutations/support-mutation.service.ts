@@ -3,6 +3,8 @@ import {
   ConflictException,
   Injectable,
   Logger,
+  Inject,
+  Optional,
 } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { PrismaService } from '@/prisma/prisma.service';
@@ -12,6 +14,10 @@ import { lockSupportPlugin } from '../access/support-access.policy';
 import { requireSupportWorkflow } from '../workflow/support-workflow.policy';
 import { beginSupportNotifications } from '../notifications/support-notification-buffer';
 import { SupportRateLimitException } from './support-rate-limit.exception';
+import {
+  NOTIFICATION_EMAIL_DELIVERY,
+  type NotificationEmailDeliveryPort,
+} from '@/modules/notifications/delivery/notification-email.port';
 
 const limits: Record<string, [number, number]> = {
   create: [5, 600],
@@ -40,6 +46,9 @@ export class SupportMutationService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly gateway: NotificationsGateway,
+    @Optional()
+    @Inject(NOTIFICATION_EMAIL_DELIVERY)
+    private readonly email?: NotificationEmailDeliveryPort,
   ) {}
 
   async run<T>(
@@ -91,6 +100,10 @@ export class SupportMutationService {
         return { retryAfter: counter[0].retryAfter };
       notifications = beginSupportNotifications(tx);
       const value = await callback(tx);
+      // Queue mail inside the same transaction; an unsuccessful ticket mutation must never send an email.
+      if (this.email)
+        for (const notification of notifications)
+          await this.email.enqueue(notification, tx);
       if (key) {
         await tx.$executeRaw`DELETE FROM plugin_support_center.mutation_receipts WHERE (actor_id,key) IN (
           SELECT actor_id,key FROM plugin_support_center.mutation_receipts WHERE expires_at<=clock_timestamp()

@@ -118,3 +118,17 @@ Assign the prepared role from **Users → selected account → Roles** using rol
 New installations apply `002_managed_roles` in the plugin schema and bind only a newly created Support role by its ID. Existing roles with the same name are not adopted automatically. Role reads return ownership and current plugin status; protected roles show plugin/protection badges, and disabled-plugin annotations. The RBAC API blocks deletion and renaming while the plugin remains installed, including DISABLED status. Permission edits and memberships remain independent.
 
 For a local installation prepared before this metadata existed, open the Support Center card, choose **Link and protect role**, and confirm the exact role ID. This explicit operation applies the reviewed metadata migration if missing, preserves all permissions and memberships, and records an audit event. It requires both plugin management and role management, plus their read permissions. Merely viewing roles or the card never upgrades the database or assumes ownership from a name. The metadata table is retained with plugin data when requested on uninstall; protection ends once the plugin is unregistered.
+
+## Notification privacy and delivery
+
+Support owns its notification metadata: personal audience, plugin category and
+`SUPPORT_TICKET` resource identifiers. Notification history records facts already
+sent to its recipient, including access revocation. Removing ticket/service access
+does not erase those prior facts. Ticket subjects, message bodies, internal notes
+and credentials are never copied into notification payloads. Opening the ticket
+still checks the current Support permissions.
+
+When the host exposes the optional notification email delivery port, mutation
+notifications enqueue mail inside the same transaction. A rollback removes both
+the Support mutation and its email task. Socket delivery occurs after commit;
+mail preferences and current delivery eligibility remain host-owned.

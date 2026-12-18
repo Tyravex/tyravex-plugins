@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { NavLink } from "react-router-dom";
+import { NavigationItem } from "@/shared/ui/navigation/NavigationItem";
 import { Bell } from "lucide-react";
 import { useAuthStore } from "@/app/store/auth.store";
 import { discordApi } from "../api/discordApi";
@@ -25,19 +25,15 @@ export function DiscordSidebar({
   });
   if (!query.data?.available) return null;
   return (
-    <NavLink
+    <NavigationItem
       to={
         staff && query.data.canManageAdmin
           ? "/admin/plugins/discord-notifications"
           : "/settings/discord-notifications"
       }
-      onClick={onNavigate}
-      className={({ isActive }) =>
-        `flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] ${isActive ? "bg-primary/15 text-primary" : "text-text-secondary hover:bg-primary/5"}`
-      }
-    >
-      <Bell size={16} />
-      <span>{t("title")}</span>
-    </NavLink>
+      onNavigate={onNavigate}
+      label={t("title")}
+      icon={Bell}
+    />
   );
 }

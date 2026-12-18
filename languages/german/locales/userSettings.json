@@ -8,6 +8,144 @@
       "appearance": "Darstellung",
       "session": "Sitzung",
       "egg-tags": "Egg-Tags"
+    },
+    "notificationPreferences": {
+      "title": "Benachrichtigungseinstellungen",
+      "help": "Wähle die Ereignisse und die gewünschten Zustellungswege.",
+      "serviceTitle": "Deine Benachrichtigungen für diesen Dienst",
+      "serviceHelp": "Diese Einstellungen gelten nur für dein Konto. Andere Dienstmitglieder behalten ihre eigenen Einstellungen.",
+      "historyHelp": "Zustellungseinstellungen ändern weder die globale Ereigniserzeugung noch den Verlauf. Sicherheitsereignisse bleiben immer im Verlauf erhalten.",
+      "inherit": "Kontoeinstellungen verwenden",
+      "inheritHelp": "Deaktiviere die Vererbung, um eigene Zustellungseinstellungen für diesen Dienst festzulegen.",
+      "showSuccess": "Erfolgreiche Vorgänge einbeziehen",
+      "showSuccessHelp": "Deaktiviere diese Option, um Warnungen, Fehler und Informationen ohne Erfolgsmeldungen zu behalten.",
+      "category": "Kategorie",
+      "delivery": "Zustellen",
+      "securityHelp": "Der Sicherheitsverlauf bleibt auch bei deaktivierter Zustellung erhalten.",
+      "channelsTitle": "Zustellungswege",
+      "soundHelp": "Erfordert die Audiofreigabe des Browsers und eine Interaktion mit der Seite.",
+      "saved": "Benachrichtigungseinstellungen gespeichert.",
+      "unsaved": "Du hast ungespeicherte Einstellungen.",
+      "unchanged": "Keine ungespeicherten Änderungen.",
+      "discard": "Änderungen verwerfen",
+      "openHistory": "Benachrichtigungsverlauf öffnen",
+      "loadFailed": "Benachrichtigungseinstellungen konnten nicht geladen werden.",
+      "saveFailed": "Die Einstellungen konnten nicht gespeichert werden. Dein Entwurf bleibt erhalten.",
+      "conflict": "Diese Einstellungen wurden in einer anderen Sitzung geändert. Dein Entwurf bleibt erhalten; lade vor einem erneuten Versuch die aktuellen Einstellungen.",
+      "reloadDiscard": "Aktuelle Einstellungen laden und Entwurf verwerfen",
+      "retry": "Erneut versuchen",
+      "categories": {
+        "ACCOUNT": "Konto",
+        "SERVICE": "Dienste",
+        "INFRASTRUCTURE": "Infrastruktur",
+        "BACKUP": "Sicherungen",
+        "UPDATE": "Aktualisierungen",
+        "SECURITY": "Sicherheit",
+        "PLUGIN": "Plugins",
+        "GENERAL": "Allgemein"
+      },
+      "channels": {
+        "panel": "Panel",
+        "toast": "Toast-Meldungen",
+        "email": "E-Mail",
+        "discord": "Discord",
+        "sound": "Ton"
+      },
+      "unavailable": {
+        "email": "Persönliche E-Mail-Benachrichtigungen sind in dieser Installation nicht verfügbar.",
+        "discord": "Persönliche Discord-Benachrichtigungen sind in dieser Installation nicht verfügbar."
+      },
+      "experience": {
+        "presets": {
+          "title": "Schnelleinstellungen",
+          "all": "Alle Ereignisse",
+          "important": "Fehler und Warnungen",
+          "quiet": "Ruhemodus",
+          "help": "Vorlagen ändern nur diesen Entwurf. Alle und wichtige Ereignisse aktivieren Panel und Toasts. Der Ruhemodus deaktiviert Toasts und Ton. E-Mail und Discord werden durch Vorlagen niemals aktiviert.",
+          "custom": "Eigene Einstellungen"
+        },
+        "severity": {
+          "title": "Weitere Ereignistypen"
+        },
+        "sound": {
+          "title": "Benachrichtigungston",
+          "tone": "Signal",
+          "volume": "Lautstärke",
+          "soft": "Sanft",
+          "chime": "Zweiklang",
+          "pulse": "Kurzer Impuls",
+          "preview": "Anhören",
+          "help": "Die Vorschau spielt einen kurzen lokalen Ton ab, auch während der Ruhezeiten. Normale Signale erfordern den Tonkanal und eine Browserinteraktion. Bei 0 % wird kein Ton abgespielt.",
+          "ping": "Kurzer Signalton",
+          "bell": "Glocke",
+          "sparkle": "Funkeln",
+          "digital": "Digital",
+          "droplet": "Wassertropfen",
+          "marimba": "Marimba"
+        },
+        "quiet": {
+          "title": "Ruhezeiten",
+          "enabled": "Ruhezeiten verwenden",
+          "help": "Toasts und Ton in den gewählten Zeiträumen stummschalten. Ereignisse bleiben im Verlauf und Posteingang. E-Mail und Discord behalten ihre eigenen Zustellungseinstellungen.",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage, an denen die Ruhezeit beginnt",
+          "day1": "Mo",
+          "day2": "Di",
+          "day3": "Mi",
+          "day4": "Do",
+          "day5": "Fr",
+          "day6": "Sa",
+          "day7": "So",
+          "overnight": "Gewählte Tage bestimmen den Beginn, z. B. Freitag 22:00 bis Samstag 07:00. Gleiche Uhrzeiten bedeuten 24 Stunden. Es gilt die gewählte Zeitzone einschließlich Sommerzeitwechsel.",
+          "active": "Ruhezeiten sind gerade aktiv: Toasts und Ton sind stummgeschaltet."
+        },
+        "privacy": {
+          "title": "Toast-Inhalte verbergen",
+          "help": "Nur den Ereignistitel ohne Ressourcennamen und Details anzeigen. Der Datenschutzmodus verbirgt diese Inhalte ebenfalls. Der Benachrichtigungsverlauf bleibt verfügbar."
+        },
+        "preview": {
+          "title": "Benachrichtigungsvorschau",
+          "help": "Prüfe, wie der aktuelle Entwurf deine Benachrichtigungen verändert.",
+          "view": "Vorschauformat",
+          "toast": "Toast",
+          "inbox": "Posteingang",
+          "email": "E-Mail",
+          "sampleTitle": "Dienstwarnung",
+          "sampleResource": "Beispieldienst — example-01",
+          "sampleBody": "Der Beispieldienst benötigt Aufmerksamkeit. Öffne die Details, um das Ereignis zu prüfen.",
+          "hidden": "Inhalt verborgen",
+          "administrative": "Verwaltung",
+          "noSend": "Nur Beispieldaten. Diese Vorschau speichert keine Einstellungen, versendet keine E-Mail und benachrichtigt keine anderen Konten.",
+          "emailTitle": "Tyravex-Benachrichtigung",
+          "emailBody": "Ein neues Ereignis ist in deinem Benachrichtigungsverlauf verfügbar.",
+          "emailLink": "Öffne den Benachrichtigungsverlauf im Panel. E-Mails enthalten keine unbearbeiteten Ereignisdetails.",
+          "discord": "Discord",
+          "hiddenResource": "Dienstname ausgeblendet"
+        }
+      },
+      "management": {
+        "adminTitle": "Meine administrativen Benachrichtigungen",
+        "tabsLabel": "Benachrichtigungseinstellungen",
+        "tabs": {
+          "general": "Allgemein",
+          "categories": "Kategorien",
+          "channels": "Zustellkanäle",
+          "sound": "Ton und Ruhezeiten",
+          "privacy": "Datenschutz"
+        },
+        "subscriptions": "Abonnements",
+        "hideServiceName": "Dienstnamen in Vorschau und Toasts ausblenden",
+        "hideTechnicalDetails": "Technische Kennungen in Toasts ausblenden",
+        "categoryOptions": "Kategorieoptionen",
+        "categoryOverrideHelp": "Allgemeine Einstellungen erben oder Kanäle und Schweregrade für diese Kategorie auswählen. Integrationsverfügbarkeit und administrative Richtlinien gelten weiterhin.",
+        "channels": "Kanäle",
+        "severities": "Schweregrad",
+        "inherit": "Erben",
+        "on": "Ein",
+        "off": "Aus",
+        "inheritCategory": "Vererbung der Kategorie wiederherstellen"
+      }
     }
   }
 }

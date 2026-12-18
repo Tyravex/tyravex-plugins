@@ -54,7 +54,7 @@ function open(preview = true) {
   );
 }
 const button = (name: string) =>
-  screen.getByRole("button", { name, exact: true });
+  screen.getByRole("button", { name });
 it("provides interactive templates and simulated success/failure history without any API request", async () => {
   open();
   fireEvent.click(button(en.templates));

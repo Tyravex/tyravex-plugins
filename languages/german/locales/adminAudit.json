@@ -113,7 +113,10 @@
       "PANEL_UPDATE_FINISHED": "Panel-Aktualisierungsvorgang abgeschlossen",
       "PANEL_BRANDING_STORAGE_CLEANUP_REQUESTED": "Bereinigung der Markenbilder angefordert",
       "PANEL_BRANDING_STORAGE_CLEANED": "Nicht verwendete Markenbilder entfernt",
-      "PANEL_BRANDING_STORAGE_CLEANUP_FAILED": "Bereinigung der Markenbilder fehlgeschlagen"
+      "PANEL_BRANDING_STORAGE_CLEANUP_FAILED": "Bereinigung der Markenbilder fehlgeschlagen",
+      "SYSTEM_ALERT_ACKNOWLEDGED": "Vorfall übernommen",
+      "SYSTEM_ALERT_ACKNOWLEDGEMENT_RELEASED": "Übernahme des Vorfalls freigegeben",
+      "NOTIFICATION_DELIVERY_RETRIED": "Benachrichtigungszustellung wiederholt"
     },
     "activityHistory": "Aktivitätsverlauf",
     "actorId": "Administrator-ID",

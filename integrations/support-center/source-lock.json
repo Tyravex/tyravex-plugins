@@ -7,7 +7,7 @@
     "apps/backend/src/plugins/support-center",
     "apps/frontend/src/plugins/support-center"
   ],
-  "snapshotSha256": "2a7053d1566c9a78c0f99637f446794ce6affeaf78ca0aab884a8a63f0b7e933",
+  "snapshotSha256": "1807690985deac36dc610d0b7f8dcfa1ebdfe33a464d63a5dbe81bce93e86c33",
   "files": [
     {
       "path": "apps/backend/src/plugins/support-center/contracts/index.ts",
@@ -107,7 +107,7 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/mutations/support-mutation.service.ts",
-      "sha256": "5232b9460964b0348f7c0c8ff7ab702d275b50288d884c489a32d22abb2fc789"
+      "sha256": "4f6b949d680ea5f134a79cc4c3e6e39ba0b2040c257d9c2c74f8ea805665d89d"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/mutations/support-rate-limit.exception.ts",
@@ -115,7 +115,7 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/mutations/test/support-mutation.service.spec.ts",
-      "sha256": "c3c943f010801bda988d6eccc7a7ec0c6ca4fbe856c02d6a7e8cd746b34a8f43"
+      "sha256": "7d8221027765a861cc9b3e5ffe7a3a1004a2e3b45ccc16627b078449efab67c9"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/notifications/support-notification-buffer.ts",
@@ -123,7 +123,11 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/notifications/support-notifications.ts",
-      "sha256": "90964d0e382f5685f1e4f001991e27a367ad19fc3c0696e401e9e3301bfb8198"
+      "sha256": "18bdc73b6a1ad9c12fed514a20648a6ca8c5c662dcb1a8f401a19696cbdfd30d"
+    },
+    {
+      "path": "apps/backend/src/plugins/support-center/runtime/notifications/test/support-notifications.spec.ts",
+      "sha256": "c9aa49771be187aa84269fe5265482f981e1d490fd43100af64a1feba7fe037d"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/support-activity.ts",
@@ -303,7 +307,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/support-center/runtime/components/SupportNavigationLink.tsx",
-      "sha256": "3d232a5d67353b91bbac3f5a610b98054c38419cc0d7b57844c66acdef2af7d2"
+      "sha256": "d61782bd44a5689ef97ee18001c2368a2bf1dc30bf6f96c4fa839d730584403f"
     },
     {
       "path": "apps/frontend/src/plugins/support-center/runtime/components/SupportOwnerAccess.tsx",

@@ -32,6 +32,10 @@
         "advanced": {
           "title": "Erweitert",
           "help": "Neuinstallation, Wiederherstellung und Vorgänge, die besondere Sorgfalt erfordern."
+        },
+        "notifications": {
+          "title": "Benachrichtigungen",
+          "help": "Wähle deine persönlichen Zustellungseinstellungen für diesen Dienst."
         }
       }
     },

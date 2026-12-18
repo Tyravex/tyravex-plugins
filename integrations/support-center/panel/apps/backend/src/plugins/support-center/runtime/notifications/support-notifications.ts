@@ -1,6 +1,7 @@
 import type { SupportNotificationEvent } from '@/plugins/support-center/contracts';
 import type { Tx } from '../support-context';
 import { bufferSupportNotification } from './support-notification-buffer';
+import type { NotificationSeverity } from '@shared/types';
 
 export async function supportNotify(
   tx: Tx,
@@ -24,8 +25,25 @@ async function supportNotifyMany(
   >`SELECT COALESCE(t.service_id,t.service_snapshot_id) AS "serviceId",COALESCE(s.name,t.service_name) AS "serviceName",t.owner_id AS "ownerId" FROM plugin_support_center.tickets t LEFT JOIN "Service" s ON s.id=t.service_id WHERE t.id=${ticketId}::uuid`;
   if (!rows.length) return;
   const row = rows[0];
+  const severity: NotificationSeverity = [
+    'STATUS_RESOLVED',
+    'STATUS_CLOSED',
+    'ACCESS_ACTIVE',
+    'ACCESS_GRANTED_BY_OWNER',
+  ].includes(event)
+    ? 'success'
+    : ['ACCESS_REJECTED', 'ACCESS_REVOKED'].includes(event)
+      ? 'warning'
+      : 'info';
   const data = userIds.map((userId) => ({
     userId,
+    audience: 'PERSONAL',
+    category: 'PLUGIN',
+    severity,
+    resourceType: 'SUPPORT_TICKET',
+    resourceId: ticketId,
+    resourceName: row.serviceName.slice(0, 200),
+    eventKey: event,
     content: `tyravex:support:v1:${JSON.stringify({ ticketId, serviceId: row.serviceId, serviceName: row.serviceName, staff: userId !== row.ownerId, event })}`,
   }));
   const notifications =

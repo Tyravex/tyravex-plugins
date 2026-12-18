@@ -1,0 +1,145 @@
+{
+  "userSettings": {
+    "title": "User settings",
+    "description": "Panel preferences, notifications and automatic logout. Manage account details and password in your profile.",
+    "navigation": "User settings sections",
+    "tabs": {
+      "notifications": "Notifications",
+      "appearance": "Appearance",
+      "session": "Session",
+      "egg-tags": "Egg tags"
+    },
+    "notificationPreferences": {
+      "title": "Notification preferences",
+      "help": "Choose which events reach you and how they are delivered.",
+      "serviceTitle": "Your notifications for this service",
+      "serviceHelp": "These preferences affect only your account. Other service members keep their own settings.",
+      "historyHelp": "Delivery preferences do not change global event generation or delete history. Security events always remain in your history.",
+      "inherit": "Use account preferences",
+      "inheritHelp": "Disable inheritance to choose different delivery settings for this service.",
+      "showSuccess": "Include successful operations",
+      "showSuccessHelp": "Turn this off to keep warnings, failures and informational events without success messages.",
+      "category": "Category",
+      "delivery": "Deliver",
+      "securityHelp": "Security history is retained even when delivery is disabled.",
+      "channelsTitle": "Delivery channels",
+      "soundHelp": "Requires browser audio permission and an interaction with the page.",
+      "saved": "Notification preferences saved.",
+      "unsaved": "You have unsaved preferences.",
+      "unchanged": "No unsaved changes.",
+      "discard": "Discard changes",
+      "openHistory": "Open notification history",
+      "loadFailed": "Could not load notification preferences.",
+      "saveFailed": "Could not save your preferences. Your draft has been kept.",
+      "conflict": "These preferences changed in another session. Your draft has been kept; reload the latest settings before trying again.",
+      "reloadDiscard": "Load latest settings and discard draft",
+      "retry": "Try again",
+      "categories": {
+        "ACCOUNT": "Account",
+        "SERVICE": "Services",
+        "INFRASTRUCTURE": "Infrastructure",
+        "BACKUP": "Backups",
+        "UPDATE": "Updates",
+        "SECURITY": "Security",
+        "PLUGIN": "Plugins",
+        "GENERAL": "General"
+      },
+      "channels": {
+        "panel": "Panel",
+        "toast": "Toast messages",
+        "email": "E-mail",
+        "discord": "Discord",
+        "sound": "Sound"
+      },
+      "unavailable": {
+        "email": "Personal e-mail delivery is not available in this deployment.",
+        "discord": "Personal Discord delivery is not available in this deployment."
+      },
+      "experience": {
+        "presets": {
+          "title": "Quick preferences",
+          "all": "All events",
+          "important": "Errors and warnings",
+          "quiet": "Quiet mode",
+          "help": "Presets change this draft only. All events and important events enable the panel and toasts. Quiet mode turns off toasts and sound. E-mail and Discord are never enabled by a preset.",
+          "custom": "Custom settings"
+        },
+        "severity": {
+          "title": "Other event types"
+        },
+        "sound": {
+          "title": "Notification sound",
+          "tone": "Signal",
+          "volume": "Volume",
+          "soft": "Soft",
+          "chime": "Chime",
+          "pulse": "Short pulse",
+          "preview": "Listen",
+          "help": "Preview uses a short local sound, even during quiet hours. Live sounds require the Sound channel and a browser interaction. At 0% no sound is played."
+        },
+        "quiet": {
+          "title": "Quiet hours",
+          "enabled": "Use quiet hours",
+          "help": "Mute toasts and sound during the selected intervals. Events remain in history and the inbox. E-mail and Discord keep their own delivery settings.",
+          "start": "From",
+          "end": "Until",
+          "days": "Days when quiet hours begin",
+          "day1": "Mon",
+          "day2": "Tue",
+          "day3": "Wed",
+          "day4": "Thu",
+          "day5": "Fri",
+          "day6": "Sat",
+          "day7": "Sun",
+          "overnight": "Selected days mark the start of an interval, e.g. Friday 22:00 to Saturday 07:00. Equal times mean 24 hours. Times follow the selected time zone, including daylight saving changes.",
+          "active": "Quiet hours are currently active: live toasts and sound are muted."
+        },
+        "privacy": {
+          "title": "Hide toast contents",
+          "help": "Show the event title without its resource name or details. Privacy mode also hides these contents. Your notification history stays available."
+        },
+        "preview": {
+          "title": "Notification preview",
+          "help": "See how the current draft changes your notifications.",
+          "view": "Preview format",
+          "toast": "Toast",
+          "inbox": "Inbox",
+          "email": "E-mail",
+          "sampleTitle": "Service warning",
+          "sampleResource": "Example service — example-01",
+          "sampleBody": "The example service needs attention. Open its details to check the event.",
+          "hidden": "Contents hidden",
+          "administrative": "Administrative",
+          "noSend": "Example data only. This preview does not save settings, send mail or notify another account.",
+          "emailTitle": "Tyravex notification",
+          "emailBody": "A new event is available in your notification history.",
+          "emailLink": "Open your notification history in the panel. E-mail messages do not include raw event details.",
+          "discord": "Discord",
+          "hiddenResource": "Service name hidden"
+        }
+      },
+      "management": {
+        "adminTitle": "My administrative notifications",
+        "tabsLabel": "Notification settings",
+        "tabs": {
+          "general": "General",
+          "categories": "Categories",
+          "channels": "Delivery channels",
+          "sound": "Sound and quiet hours",
+          "privacy": "Privacy"
+        },
+        "subscriptions": "Subscriptions",
+        "hideServiceName": "Hide the service name in preview and toasts",
+        "hideTechnicalDetails": "Hide technical identifiers in toasts",
+        "categoryOptions": "Category options",
+        "categoryOverrideHelp": "Inherit general settings or choose channels and severities for this category. Integration availability and administrative policies still apply.",
+        "channels": "Channels",
+        "severities": "Severity",
+        "inherit": "Inherit",
+        "on": "On",
+        "off": "Off",
+        "inheritCategory": "Restore category inheritance"
+      }
+    }
+  }
+}

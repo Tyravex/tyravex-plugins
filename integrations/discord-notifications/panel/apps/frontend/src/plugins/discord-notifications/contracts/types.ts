@@ -54,6 +54,10 @@ export interface DiscordEvent {
   serviceName?: string;
   scheduleName?: string;
   action?: string;
+  notification?: NotificationMetadata;
+  recipientUserId?: number;
+  incidentId?: string;
+  sourceRevision?: number;
 }
 export interface Connection {
   id: string;
@@ -74,12 +78,7 @@ export interface Delivery {
   connectionName?: string;
   event: DiscordEvent;
   status:
-    | "PENDING"
-    | "SENDING"
-    | "DELIVERED"
-    | "FAILED"
-    | "UNKNOWN"
-    | "CANCELLED";
+    "PENDING" | "SENDING" | "DELIVERED" | "FAILED" | "UNKNOWN" | "CANCELLED";
   attempts: number;
   code: string | null;
   createdAt: string;
@@ -93,3 +92,4 @@ export interface PluginState {
   history: Delivery[];
   hasMore: boolean;
 }
+import type { NotificationMetadata } from "@shared/types";

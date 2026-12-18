@@ -55,7 +55,7 @@
       "status_SKIPPED": "Übersprungen",
       "status_UNKNOWN": "Ergebnis nicht bestätigt",
       "settingsTitle": "Benachrichtigungseinstellungen",
-      "settingsDescription": "Wähle, welche Ergebnisse in der Benachrichtigungsglocke und im Ungelesenzähler erscheinen.",
+      "settingsDescription": "Wählen Sie Anzeige und Zustellung persönlicher Benachrichtigungen. Zähler umfassen den gesamten zugänglichen Verlauf.",
       "showSuccess": "Erfolgsbenachrichtigungen",
       "showSuccessHint": "Deaktiviere diese Option, um erfolgreiche Ergebnisse in der Glocke auszublenden. Fehler, Warnungen und Informationen bleiben sichtbar. Erfolge sind weiterhin im vollständigen Verlauf verfügbar.",
       "saving": "Wird gespeichert…",
@@ -96,7 +96,89 @@
       "runtime_RESTART_EXHAUSTED": "Die Höchstzahl automatischer Neustartversuche wurde erreicht.",
       "runtime_RESTART_BLOCKED": "Automatische Neustarts wurden ausgesetzt. Prüfe die Diagnose.",
       "systemTestTitle": "Test einer administrativen Warnung",
-      "systemTestDescription": "Ihre Testbenachrichtigung wurde zugestellt. Nur Ihr Konto hat diese Benachrichtigung erhalten."
+      "systemTestDescription": "Ihre Testbenachrichtigung wurde zugestellt. Nur Ihr Konto hat diese Benachrichtigung erhalten.",
+      "center": {
+        "audienceFilter": "Benachrichtigungsbereich",
+        "audience": {
+          "personal": "Meine",
+          "admin": "Verwaltung",
+          "all": "Alle"
+        },
+        "category": {
+          "ACCOUNT": "Konto",
+          "SERVICE": "Dienste",
+          "INFRASTRUCTURE": "Infrastruktur",
+          "BACKUP": "Sicherungen",
+          "UPDATE": "Aktualisierungen",
+          "SECURITY": "Sicherheit",
+          "PLUGIN": "Plugins",
+          "GENERAL": "Allgemein"
+        },
+        "categoryFilter": "Ereigniskategorie",
+        "allCategories": "Alle Kategorien",
+        "resourceFilter": "Ressourcentyp",
+        "allResources": "Alle Ressourcen",
+        "resource": {
+          "SERVICE": "Dienst",
+          "NODE": "Knoten",
+          "ACCOUNT": "Konto",
+          "SYSTEM": "Panel",
+          "PANEL_BACKUP": "Panelsicherung",
+          "MAIL": "E-Mail-Versand"
+        },
+        "resolved": "Wiederhergestellt",
+        "related": "Zugehörige Benachrichtigung #{{id}}",
+        "openAdministration": "Verwaltungsdetails öffnen",
+        "filters": "Filter und Suche",
+        "markVisibleHelp": "Nur die aktuell angezeigten ungelesenen Benachrichtigungen markieren. Andere Bereiche und Filter bleiben unberührt.",
+        "recentOnly": "Dieser Posteingang zeigt die 200 neuesten verfügbaren Benachrichtigungen. Der vollständige Verlauf befindet sich auf einer eigenen Seite.",
+        "historyHelp": "Persönliche und berechtigte Verwaltungsereignisse anzeigen, einschließlich stummgeschalteter Benachrichtigungen. Nach Kategorie, Status, Ressource und Datum filtern.",
+        "resetFilters": "Filter zurücksetzen",
+        "from": "Erstellt ab",
+        "to": "Erstellt bis",
+        "recovered": {
+          "nodeOffline": "Der Knoten ist wieder verbunden.",
+          "diskLow": "Der freie Speicherplatz liegt wieder über der Warnschwelle.",
+          "certificateExpiring": "Das konfigurierte Zertifikat ist länger als der Warnzeitraum gültig.",
+          "backupStorageLow": "Die Belegung des Sicherungsspeichers liegt wieder unter der Warnschwelle.",
+          "jobFailed": "Der Dienstvorgang funktioniert wieder.",
+          "backupFailed": "Die Panelsicherung funktioniert wieder.",
+          "smtpFailed": "Der E-Mail-Versand funktioniert wieder."
+        },
+        "lastOccurrence": "Letztes Auftreten: {{time}}"
+      },
+      "timeline": {
+        "actions": "Aktionen: {{title}}",
+        "details": "Ereignisdetails",
+        "hideDetails": "Details ausblenden",
+        "copyId": "Vollständige Ressourcen-ID kopieren",
+        "copied": "ID kopiert.",
+        "copyFailed": "Kopieren fehlgeschlagen. Markieren und kopieren Sie die ID manuell.",
+        "inboxHelp": "Über diesen Posteingang"
+      },
+      "context": {
+        "adminTitle": "Administrative Benachrichtigungen",
+        "adminTrigger": "Administrative Benachrichtigungen. Ungelesen: {{count}}",
+        "waiting": "Warten auf Synchronisierung",
+        "stale": "Letzter bestätigter Stand · Synchronisierung ausstehend",
+        "adminBadgeLabel_one": "{{count}} wichtige ungelesene administrative Benachrichtigung; kritisch: {{critical}}, Fehler: {{errors}}",
+        "adminBadgeLabel_other": "{{count}} wichtige ungelesene administrative Benachrichtigungen; kritisch: {{critical}}, Fehler: {{errors}}",
+        "adminBadgeSummary": "Wichtige ungelesene: {{count}}\nKritisch: {{critical}}\nFehler: {{errors}}",
+        "openAdminHelp": "Öffnen Sie die Administration, um Details anzuzeigen.",
+        "errors": "Fehler",
+        "adminHistoryTitle": "Verlauf administrativer Benachrichtigungen",
+        "markUnread": "Als ungelesen markieren",
+        "countHelp": "Der Zähler umfasst alle für Sie zugänglichen ungelesenen Einträge in diesem Bereich, auch durch Anzeigeeinstellungen ausgeblendete Nachrichten und Einträge außerhalb der letzten 200 Nachrichten.",
+        "historyHelp": "Benachrichtigungsverlauf des aktuellen Bereichs, einschließlich stummgeschalteter Einträge. Filtern Sie nach Kategorie, Status, Ressource und Datum."
+      },
+      "filter_critical": "Kritisch",
+      "filter_important": "Fehler und kritisch",
+      "management": {
+        "unreadFilter": "Nur ungelesene – Filter entfernen",
+        "reminders_one": "Erinnerungen: {{count}}",
+        "reminders_other": "Erinnerungen: {{count}}",
+        "superseded": "Frühere Erinnerung. Aktueller Eintrag: #{{id}}."
+      }
     },
     "ProfileDropdown": {
       "language": "Sprache",
