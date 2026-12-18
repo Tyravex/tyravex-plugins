@@ -94,7 +94,9 @@
       "runtime_RESTART_SCHEDULED": "Ein kontrollierter Neustartversuch wurde geplant.",
       "runtime_RESTARTED": "Der Dienst wurde neu gestartet.",
       "runtime_RESTART_EXHAUSTED": "Die Höchstzahl automatischer Neustartversuche wurde erreicht.",
-      "runtime_RESTART_BLOCKED": "Automatische Neustarts wurden ausgesetzt. Prüfe die Diagnose."
+      "runtime_RESTART_BLOCKED": "Automatische Neustarts wurden ausgesetzt. Prüfe die Diagnose.",
+      "systemTestTitle": "Test einer administrativen Warnung",
+      "systemTestDescription": "Ihre Testbenachrichtigung wurde zugestellt. Nur Ihr Konto hat diese Benachrichtigung erhalten."
     },
     "ProfileDropdown": {
       "language": "Sprache",

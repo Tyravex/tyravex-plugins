@@ -201,6 +201,22 @@
       "removeSourceHelp": "Heruntergeladene Zuweisung „{{name}}“ entfernen? Dienste verwenden wieder geerbte Grafiken. Repository- und Bibliotheksdateien bleiben unverändert. Grafiken können erneut heruntergeladen werden; die Egg-Synchronisierung kann sie wiederherstellen.",
       "isEnabledHelp": "Erlaube Benutzern passender Dienste, diese Grafik auszuwählen. Deaktivierte Grafiken werden nicht zur Auswahl angeboten.",
       "isDefaultHelp": "Verwende diese Grafik automatisch für ihr Ziel, wenn der Benutzer keine andere Option gewählt hat. Banner und Symbol werden getrennt vererbt."
+    },
+    "contrast": {
+      "title": "Kontrastprüfung der Palette",
+      "help": "Normaler Text wird gegen 4,5:1 geprüft, ausgewählte Oberflächensymbole gegen 3:1. Im Panel werden sowohl weiße als auch hintergrundfarbene Texte auf primärfarbenen Schaltflächen verwendet.",
+      "warnings": "Farbpaare unter dem empfohlenen Grenzwert: {{count}}",
+      "passed": "Die geprüften Farbpaare erfüllen ihre Grenzwerte.",
+      "pair": "Farbpaar",
+      "ratio": "Kontrast",
+      "minimum": "Minimum",
+      "whiteButtonText": "Weißer Schaltflächentext",
+      "meets": "Grenzwert erfüllt",
+      "review": "Kontrast prüfen",
+      "invalid": "Nicht verfügbar",
+      "text": "Text",
+      "interface": "Oberflächensymbole",
+      "scope": "Dies ist eine unterstützende Prüfung deckender Palettenfarben und keine Aussage zur WCAG-Konformität des gesamten Panels. Transparenz, Bilder, Hover- und Fokuszustände, Schriftgrößen und weitere Komponenten müssen separat geprüft werden. Angezeigte Werte sind gerundet; Grenzwerte werden mit dem exakten Ergebnis verglichen. Warnungen verhindern das Speichern nicht."
     }
   }
 }

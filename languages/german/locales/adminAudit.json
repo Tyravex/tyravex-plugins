@@ -110,7 +110,10 @@
       "SERVICE_INVITATION_DECLINED": "Diensteinladung abgelehnt",
       "PANEL_UPDATE_CHECKED": "Panel-Aktualisierungen geprüft",
       "PANEL_UPDATE_REQUESTED": "Panel-Aktualisierung angefordert",
-      "PANEL_UPDATE_FINISHED": "Panel-Aktualisierungsvorgang abgeschlossen"
+      "PANEL_UPDATE_FINISHED": "Panel-Aktualisierungsvorgang abgeschlossen",
+      "PANEL_BRANDING_STORAGE_CLEANUP_REQUESTED": "Bereinigung der Markenbilder angefordert",
+      "PANEL_BRANDING_STORAGE_CLEANED": "Nicht verwendete Markenbilder entfernt",
+      "PANEL_BRANDING_STORAGE_CLEANUP_FAILED": "Bereinigung der Markenbilder fehlgeschlagen"
     },
     "activityHistory": "Aktivitätsverlauf",
     "actorId": "Administrator-ID",
