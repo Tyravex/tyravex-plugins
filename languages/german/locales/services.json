@@ -160,7 +160,10 @@
       "locked": "Version und Port können vor Beginn der Installation geändert werden.",
       "saved": "Konfiguration gespeichert. Du kannst mit der Installation des Dienstes fortfahren.",
       "softwareHelp": "Ändere die Spielversion oder Engine nach der Installation auf der Software-Seite. Prüfe den Plan und stoppe den Server vor dem Anwenden.",
-      "savedSoftwareConfiguration": "Gespeichert: Minecraft {{version}}, Java {{java}}."
+      "savedSoftwareConfiguration": "Gespeichert: Minecraft {{version}}, Java {{java}}.",
+      "engineBuild": "{{engine}}-Build / Loader-Version",
+      "latestCompatible": "Neueste kompatible stabile Version",
+      "engineBuildHelp": "Optional. Beim Speichern wird ein bestimmter offizieller Installer festgelegt. Wähle außerdem eine Spielversion."
     },
     "status": {
       "installation": "Installation",
@@ -1308,7 +1311,11 @@
         "MC_EXTENSION_PLAN_INVALID": "Der Installationsplan für Erweiterungen ist ungültig. Lade die Daten neu und erstelle einen neuen Plan.",
         "MC_STATUS_INVALID": "Der Minecraft-Server hat eine ungültige Statusantwort gesendet. Aktualisiere die Abfrage.",
         "MC_STATUS_UNAVAILABLE": "Der Minecraft-Status kann nicht abgefragt werden. Prüfe, ob der Server läuft und der Agent verbunden ist.",
-        "MC_RCON_INVALID": "Der Server hat eine ungültige Antwort zur Minecraft-Steuerung gesendet. Prüfe die Diagnose und die Verbindung zum Server."
+        "MC_RCON_INVALID": "Der Server hat eine ungültige Antwort zur Minecraft-Steuerung gesendet. Prüfe die Diagnose und die Verbindung zum Server.",
+        "MC_EXTENSION_CATALOG_UNAVAILABLE": "Der Erweiterungskatalog ist vorübergehend nicht verfügbar. Versuche es erneut.",
+        "MC_EXTENSION_FILE_MISSING": "Die ausgewählte JAR-Datei ist nicht mehr vorhanden. Aktualisiere die Dateiliste.",
+        "MC_EXTENSION_ENGINE_MISMATCH": "Die installierte JAR-Datei passt nicht zur ausgewählten Server-Software. Prüfe „Version und Server-Software“ vor Änderungen an Erweiterungen.",
+        "MC_EXTENSION_AGENT_UPDATE_REQUIRED": "Aktualisiere den Node-Agenten und seinen Workspace-Helper für die Erweiterungsverwaltung v2."
       },
       "options": {
         "1": "Stufe 1",
@@ -1445,12 +1452,12 @@
       "title": "Minecraft-Erweiterungen",
       "help": "Modrinth-Plugins, Mods und Modpacks, die zur Engine und Version deines Dienstes passen. Prüfe vor der Installation den Änderungsplan und die Abhängigkeiten.",
       "safety": "Stoppe den Dienst vor der Installation. Der Agent erstellt und prüft eine Sicherung, lädt festgelegte Dateien mit SHA-512-Prüfung herunter und protokolliert den Vorgang. Die Installation startet den Server nicht. Modpacks benötigen die passende Loader-Version; Pakete können Ports, server.properties oder Weltdateien nicht überschreiben.",
-      "searchPlaceholder": "Auf Modrinth nach einem Plugin, Mod oder Modpack suchen",
+      "searchPlaceholder": "Projekte auf Modrinth suchen",
       "prepare": "Plan prüfen",
       "plan": "Installations- und Abhängigkeitsplan",
       "expires": "Plan gültig bis {{at}}. Dateiänderungen machen den Plan ungültig.",
       "replaced": "Zu ersetzende oder zu entfernende Dateien",
-      "install": "Plan anwenden und Sicherung erstellen",
+      "install": "Geprüften Plan anwenden",
       "installed": "Über das Panel installiert",
       "checkUpdate": "Nach Aktualisierung suchen",
       "empty": "Das Panel verwaltet noch keine Erweiterungen. Manuell hochgeladene Dateien bleiben unter Dateien verfügbar.",
@@ -1460,7 +1467,62 @@
         "mod": "Mod",
         "modpack": "Modpack",
         "config": "Paketkonfiguration"
-      }
+      },
+      "titles": {
+        "plugin": "Plugins",
+        "mod": "Mods",
+        "modpack": "Modpacks"
+      },
+      "tabs": {
+        "catalog": "Durchsuchen",
+        "installed": "Installierte Dateien",
+        "history": "Verlauf"
+      },
+      "actions": {
+        "INSTALL": "Installieren / aktualisieren",
+        "REMOVE": "Entfernen",
+        "ENABLE": "Aktivieren",
+        "DISABLE": "Deaktivieren"
+      },
+      "channels": {
+        "release": "Stabil",
+        "beta": "Beta",
+        "alpha": "Alpha"
+      },
+      "sorts": {
+        "relevance": "Relevanz",
+        "downloads": "Meiste Downloads",
+        "newest": "Neueste",
+        "updated": "Zuletzt aktualisiert"
+      },
+      "sort": "Projekte sortieren",
+      "navigation": "Minecraft-Erweiterungen",
+      "catalogHelp": "Kompatible Projekte durchsuchen und Serverdateien an einem Ort verwalten.",
+      "downloads": "{{value}} Downloads",
+      "catalogInstalled": "Installiert",
+      "chooseVersion": "Version auswählen",
+      "project": "Projektseite",
+      "noVersions": "Keine kompatiblen Versionen verfügbar.",
+      "compatibleVersions": "Mit diesem Server kompatible Versionen",
+      "modpackHelp": "Ein Modpack benötigt die genaue Minecraft- und Loader-Version. Der Plan zeigt Dateien und Abhängigkeiten. Ändere bei Bedarf zuerst die Server-Software oder den Loader unter „Version und Server-Software“; der Installer ändert sie nicht automatisch.",
+      "manualHelp": "Manuell hochgeladene Dateien werden ebenfalls angezeigt. Katalogaktualisierungen sind nur für über das Panel installierte Projekte verfügbar. Die Deaktivierung benennt eine JAR-Datei in .jar.disabled um und erhält ihre Konfiguration.",
+      "inventoryEmpty": "Keine Erweiterungs-JARs für diese Server-Software gefunden.",
+      "managed": "Vom Panel verwaltet",
+      "manual": "Manuell hochgeladen",
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "packLoader": "Erforderliche Loader-Version: {{version}}",
+      "backupBefore": "Der Agent erstellt und prüft vor Änderungen eine Sicherung. Welten und Netzwerkeinstellungen bleiben erhalten.",
+      "planFiles": "Dateien: {{files}} · Entfernte Dateien: {{removed}}",
+      "agentUpdate": "Dieser Manager benötigt einen aktuellen Agenten und Workspace-Helper mit Erweiterungsverwaltung v2 sowie erkannten JAR-Metadaten.",
+      "engineMismatch": "Die erkannte Server-Software ({{detected}}) wird nicht unterstützt oder weicht von der Konfiguration ({{configured}}) ab. Prüfe und bestätige die richtige Server-Software vor Änderungen an Erweiterungen.",
+      "openSoftware": "„Version und Server-Software“ öffnen",
+      "stopBefore": "Der Server läuft. Projekte können durchsucht werden; stoppe den Server und aktualisiere die Ansicht vor Dateiänderungen.",
+      "filtered": "Gefiltert nach {{engine}} und Minecraft {{version}}. Reine Client-Projekte werden ausgeschlossen.",
+      "noResults": "Keine kompatiblen Projekte für diese Suche gefunden.",
+      "noHistory": "Noch keine Erweiterungsvorgänge aufgezeichnet.",
+      "requirements": "Dieses Modpack benötigt {{engine}}, Minecraft {{game}} und Loader {{loader}}.",
+      "requirementsHelp": "Prüfe zuerst einen separaten Plan zur Softwareänderung. Das Öffnen des Formulars ändert weder Software noch Spielversion oder Dateien. Kehre nach einer erfolgreichen Änderung zu diesem Modpack zurück."
     },
     "access": {
       "menuDenied": "Berechtigung erforderlich",

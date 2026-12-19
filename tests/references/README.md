@@ -31,3 +31,5 @@ German **1.2.25** is an unpublished local draft with account login-method, passk
 - German 1.2.26: account login methods and security-history actions (local draft).
 
 - German 1.2.27: host installer failure messages, current runtime requirement and localized diagnostics (local draft).
+
+German **1.2.28** covers engine-aware Minecraft extension catalogs, game and loader version selection, and local JAR management. Its immutable 33-module English reference is used for release validation; earlier references and release archives are preserved.
