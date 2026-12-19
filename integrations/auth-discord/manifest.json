@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.auth-discord",
+  "version": "0.1.0",
+  "compatibleInstalledVersions": [],
+  "name": "Discord Sign-in",
+  "description": "Optional Discord login for explicitly linked Tyravex accounts.",
+  "type": "integration",
+  "runtime": "native",
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Discord Sign-in",
+        "description": "Optional Discord login for explicitly linked Tyravex accounts."
+      },
+      "pl": {
+        "name": "Logowanie Discord",
+        "description": "Opcjonalne logowanie Discord dla jawnie powiązanych kont Tyravex."
+      },
+      "de": {
+        "name": "Discord-Anmeldung",
+        "description": "Optionale Discord-Anmeldung für ausdrücklich verknüpfte Tyravex-Konten."
+      }
+    }
+  },
+  "translations": {
+    "namespace": "plugin.tyravex.auth-discord",
+    "defaultLanguage": "en",
+    "languages": [
+      "en",
+      "pl",
+      "de"
+    ]
+  },
+  "database": {
+    "schema": "plugin_auth_discord",
+    "migrations": [
+      "001_initial"
+    ]
+  },
+  "permissions": [],
+  "roleTemplates": [],
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  }
+}

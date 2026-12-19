@@ -245,5 +245,6 @@
   "event_NOTE_ADDED": "Interne Notiz hinzugefügt",
   "SUPPORT_ALREADY_ASSIGNED": "Ein anderer Mitarbeiter hat diese Anfrage bereits übernommen. Lade sie vor einer Übergabe neu.",
   "SUPPORT_ASSIGNMENT_INVALID": "Wähle einen aktiven Support-Mitarbeiter, der nicht Eigentümer der Anfrage ist.",
-  "SUPPORT_INTERNAL_DENIED": "Interne Notizen sind in der Kundenrolle nicht verfügbar."
+  "SUPPORT_INTERNAL_DENIED": "Interne Notizen sind in der Kundenrolle nicht verfügbar.",
+  "owner": "Eigentümer"
 }

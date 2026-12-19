@@ -6,7 +6,7 @@ This repository contains official plugin sources, language packs, build and veri
 
 ## Current source and published packages
 
-German Language Pack **1.2.24** is the current local source draft. It includes the expanded notification preferences, alert comparison and nine sound presets. Its versioned English reference lives in tests/references/german/1.2.24/en. Preparing sources or a ZIP does not publish an update.
+German Language Pack **1.2.27** is the current local source draft. It includes the expanded notification preferences, alert comparison, nine sound presets, and account login-method and security-history labels, and complete host installer failure messages. Its versioned English reference lives in tests/references/german/1.2.27/en. Preparing sources or a ZIP does not publish an update.
 
 The public package registry still serves German **1.2.14**. The immutable earlier archives and reference inventories are retained. Marketplace publication requires a separate reviewed release asset and matching checksum/registry update.
 
@@ -290,3 +290,5 @@ node scripts/theme-plugin.cjs verify-archive --theme aurora
 ```
 
 See the theme README for manual ZIP installation and administrator-controlled availability. Rebuilding an existing version is refused; verify it or bump the source version instead.
+
+Optional authentication source drafts: [Discord login](integrations/auth-discord/README.md) and [Google login](integrations/auth-google/README.md), both 0.1.0. They require the reviewed host authentication-provider SDK and are disabled by default. Their official native catalog entries publish source metadata; they are not standalone remote-code ZIP installers.

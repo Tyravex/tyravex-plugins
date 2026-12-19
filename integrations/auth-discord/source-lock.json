@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "tyravex.auth-discord",
+  "version": "0.1.0",
+  "distribution": "native-source",
+  "roots": [
+    "apps/backend/src/plugins/auth-discord",
+    "apps/frontend/src/plugins/auth-discord"
+  ],
+  "snapshotSha256": "2f93a8e9a083e067149b443f587f99dd90e67e83230ca5a390fc48e61bdd61a8",
+  "files": [
+    {
+      "path": "apps/backend/src/plugins/auth-discord/definition.ts",
+      "sha256": "43fdc75ba2ac6763573be4e009526e966da36127c787cc33c184660a55ccf1c9"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-discord/entry.ts",
+      "sha256": "077c298792ead99d5795582a8c59a086b408cbf7ffb9211c6d5bd3ba4bd0e3a9"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-discord/manifest.ts",
+      "sha256": "39a890561bcd15ac4c4ab84bda3e86bffe2d44a7ceece83c0a542bc7c873d065"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-discord/migrations/001-initial.ts",
+      "sha256": "ee1288af03b311626cf80928ddd032dca7723886e6bad1b1350d0525a9d3b0ac"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-discord/module.ts",
+      "sha256": "d960f9438cca0f5f42483a8ca0026ba31c78710f656182d22785189e856c43c3"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-discord/plugin.manifest.json",
+      "sha256": "09cd221ca304fca0d9589ca7c3b2b196ad2f5b1d41ec1b1d8022b790cfa7f4aa"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-discord/entry.tsx",
+      "sha256": "751a2560e25d3e9f4ce3112d2265f4bbca882fb79d99fe600117c5b7a74eb1b2"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-discord/locales/de.json",
+      "sha256": "8e1e0726a0f4143b6f81f491525dd89a3cb0b45302b5cf6b62df3951760c2bbb"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-discord/locales/en.json",
+      "sha256": "843a9d40d8685c59ebb9b420923868a9dfc3bff58de9a7a04726799fb02e0f9b"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-discord/locales/pl.json",
+      "sha256": "f3c0df4997a6c67f53ad2aec69c51a70c14d5c19613bb1b5a58a487516ab621f"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-discord/manifest.ts",
+      "sha256": "99b549536b63d14f8b7300fbd7d25b9748950b24152f3dd267eaa632117d367a"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-discord/plugin.manifest.json",
+      "sha256": "09cd221ca304fca0d9589ca7c3b2b196ad2f5b1d41ec1b1d8022b790cfa7f4aa"
+    }
+  ],
+  "hostChecks": [
+    {
+      "path": "apps/backend/src/modules/plugins/sdk/backend-plugin.ts",
+      "contains": "authentication?: AuthenticationProvider"
+    }
+  ]
+}

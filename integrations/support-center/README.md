@@ -1,6 +1,6 @@
-# Support Center 0.4.0
+# Support Center 0.4.1
 
-Local reviewed native source draft for `tyravex.support-center`. This preparation does not publish, install, enable, or run database migrations. Plugin API 1 is required; the reviewed minimum panel version is 0.0.0, including compatible development builds. Previous installed versions: 0.3.2, 0.3.1.
+Local reviewed native source draft for `tyravex.support-center`. This preparation does not publish, install, enable, or run database migrations. Plugin API 1 is required; the reviewed minimum panel version is 0.0.0, including compatible development builds. Previous installed versions: 0.4.0, 0.3.2, 0.3.1.
 
 ## Source ownership
 
@@ -34,3 +34,5 @@ node --test tests/native/*.test.cjs
 ```
 
 The source ZIP has a new version and cannot overwrite any existing archive or checksum. Historical archives, German references, and the published registry remain immutable. Native source archives are separate from language/theme Marketplace ZIP installation. See [implementation details](docs/implementation.md) for plugin business behavior.
+
+Version 0.4.1 adds the missing owner label in PL/EN/DE. No database migration or permission change is required; historical source archives remain immutable.

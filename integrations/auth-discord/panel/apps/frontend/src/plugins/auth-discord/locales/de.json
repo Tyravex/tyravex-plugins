@@ -1,0 +1,6 @@
+{
+  "title": "Discord-Anmeldung",
+  "description": "Optionale Discord-Anmeldung für ausdrücklich verknüpfte Tyravex-Konten.",
+  "configure": "Anmeldung konfigurieren",
+  "help": "Installieren und aktivieren Sie den Anbieter. Konfigurieren Sie danach den OAuth-Client unter Konten und Zugriff. Benutzer verknüpfen zuerst ihr bestehendes Konto."
+}

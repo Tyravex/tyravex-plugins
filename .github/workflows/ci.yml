@@ -79,7 +79,7 @@ jobs:
             - name: Build or verify each reviewed native source archive
               working-directory: tyravex-plugins
               run: |
-                  foreach ($plugin in @('support-center', 'user-last-seen')) {
+                  foreach ($plugin in @('support-center', 'user-last-seen', 'discord-notifications', 'auth-discord', 'auth-google')) {
                       $manifest = Get-Content -LiteralPath "integrations/$plugin/manifest.json" -Raw -Encoding UTF8 | ConvertFrom-Json
                       $archive = "dist/$($manifest.id)-$($manifest.version)-source.zip"
                       if (Test-Path -LiteralPath $archive) {

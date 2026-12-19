@@ -116,7 +116,12 @@
       "PANEL_BRANDING_STORAGE_CLEANUP_FAILED": "Bereinigung der Markenbilder fehlgeschlagen",
       "SYSTEM_ALERT_ACKNOWLEDGED": "Vorfall übernommen",
       "SYSTEM_ALERT_ACKNOWLEDGEMENT_RELEASED": "Übernahme des Vorfalls freigegeben",
-      "NOTIFICATION_DELIVERY_RETRIED": "Benachrichtigungszustellung wiederholt"
+      "NOTIFICATION_DELIVERY_RETRIED": "Benachrichtigungszustellung wiederholt",
+      "ACCOUNT_PASSKEY_ADDED": "Passkey hinzugefügt",
+      "ACCOUNT_IDENTITY_LINKED": "Anmeldeanbieter verknüpft",
+      "ACCOUNT_LOGIN_METHOD_REMOVED": "Anmeldemethode entfernt",
+      "LOGIN_METHOD_POLICY_UPDATED": "Anmelderichtlinie aktualisiert",
+      "LOGIN_PROVIDER_UPDATED": "Konfiguration des Anmeldeanbieters aktualisiert"
     },
     "activityHistory": "Aktivitätsverlauf",
     "actorId": "Administrator-ID",

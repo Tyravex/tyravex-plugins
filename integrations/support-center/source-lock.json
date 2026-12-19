@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "pluginId": "tyravex.support-center",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "distribution": "native-source",
   "roots": [
     "apps/backend/src/plugins/support-center",
     "apps/frontend/src/plugins/support-center"
   ],
-  "snapshotSha256": "1807690985deac36dc610d0b7f8dcfa1ebdfe33a464d63a5dbe81bce93e86c33",
+  "snapshotSha256": "0177a81988cd082a0bb0ed6d31e959e3eadbb606e762871e59dd5da3d1a41dba",
   "files": [
     {
       "path": "apps/backend/src/plugins/support-center/contracts/index.ts",
@@ -71,7 +71,7 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/plugin.manifest.json",
-      "sha256": "fb97e016ee4525314e5246c81fd04b9bb9798be7bc25789592b8ea0b47cf853e"
+      "sha256": "dca930ad9bab7437a4b991372f8c84e244704052e52d74b59bc993efa5fad13f"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/access/support-access.policy.ts",
@@ -219,15 +219,15 @@
     },
     {
       "path": "apps/frontend/src/plugins/support-center/locales/de.json",
-      "sha256": "a81ae8d26d4ed4434cc663299165063fcb089fc5126c41fd03d37e685ef0bd4d"
+      "sha256": "7cab2357227413d8072b2df39b47adc534e3574b739fac41c667e88dfbf09338"
     },
     {
       "path": "apps/frontend/src/plugins/support-center/locales/en.json",
-      "sha256": "a20c6cce11844578bcba22bbd77ae1f51176be7e0545fcacf2808185d0e5adf7"
+      "sha256": "c4a046118c22f60c5527abf68b5a8bfa20cac6f01c3adb2c72ac5e74f60a9fe0"
     },
     {
       "path": "apps/frontend/src/plugins/support-center/locales/pl.json",
-      "sha256": "5316912cc013baa772a953974b86e42deda32418920158e10e6dc5d9856177a1"
+      "sha256": "3f1beced1e170680f5ae968bacd2be7e661491146a3d0a14ab0b30468f860fdf"
     },
     {
       "path": "apps/frontend/src/plugins/support-center/manifest.ts",
@@ -251,7 +251,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/support-center/plugin.manifest.json",
-      "sha256": "6082987b8d6c6bdaec36cf4d347074dbe075d999b9d08c6c375ff358cca9238e"
+      "sha256": "dca930ad9bab7437a4b991372f8c84e244704052e52d74b59bc993efa5fad13f"
     },
     {
       "path": "apps/frontend/src/plugins/support-center/routes.tsx",

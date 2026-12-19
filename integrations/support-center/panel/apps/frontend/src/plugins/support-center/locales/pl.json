@@ -245,5 +245,6 @@
   "event_NOTE_ADDED": "Dodano notatkę wewnętrzną",
   "SUPPORT_ALREADY_ASSIGNED": "Inny pracownik podjął już to zgłoszenie. Odśwież przed przekazaniem go dalej.",
   "SUPPORT_ASSIGNMENT_INVALID": "Wybierz aktywnego pracownika obsługi innego niż właściciel zgłoszenia.",
-  "SUPPORT_INTERNAL_DENIED": "Notatki wewnętrzne nie są dostępne w roli klienta zgłoszenia."
+  "SUPPORT_INTERNAL_DENIED": "Notatki wewnętrzne nie są dostępne w roli klienta zgłoszenia.",
+  "owner": "Właściciel"
 }

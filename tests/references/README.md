@@ -25,3 +25,9 @@ German **1.2.21** is an unpublished local draft validated against `german/1.2.21
 German **1.2.23** is an unpublished local draft validated against `german/1.2.23/en`. It adds readable configuration comparisons, fixed password-confirmation actions and the compact administrative alert overview. Its English reference contains all 33 current panel translation modules. Earlier references and archives, including 1.2.22, and the published registry are preserved.
 
 German **1.2.24** is an unpublished local draft validated against `german/1.2.24/en`. It adds six local notification sound labels while preserving the original three, all 33 translation modules and earlier release artifacts.
+
+German **1.2.25** is an unpublished local draft with account login-method, passkey and OAuth configuration labels. Its English reference contains all 33 current panel modules. Earlier references and archives remain unchanged.
+
+- German 1.2.26: account login methods and security-history actions (local draft).
+
+- German 1.2.27: host installer failure messages, current runtime requirement and localized diagnostics (local draft).

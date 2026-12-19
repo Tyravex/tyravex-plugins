@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "tyravex.auth-google",
+  "version": "0.1.0",
+  "distribution": "native-source",
+  "roots": [
+    "apps/backend/src/plugins/auth-google",
+    "apps/frontend/src/plugins/auth-google"
+  ],
+  "snapshotSha256": "72713bcb4891dcae96b484cc3448cd357cd0a41678410e422e0672a84176abaa",
+  "files": [
+    {
+      "path": "apps/backend/src/plugins/auth-google/definition.ts",
+      "sha256": "a3d29292d3653223d9d9c866ede96391bcb8cd381823f50d7b79ac69e6184355"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-google/entry.ts",
+      "sha256": "c94fbc60dc36923ca641e76b9e487d66436901cd299211196a3e66f24e3d8c94"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-google/manifest.ts",
+      "sha256": "39a890561bcd15ac4c4ab84bda3e86bffe2d44a7ceece83c0a542bc7c873d065"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-google/migrations/001-initial.ts",
+      "sha256": "4fdcb80c52358ed6eadf5875937b578aad70af4482b252de82c53526ad6c082d"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-google/module.ts",
+      "sha256": "d960f9438cca0f5f42483a8ca0026ba31c78710f656182d22785189e856c43c3"
+    },
+    {
+      "path": "apps/backend/src/plugins/auth-google/plugin.manifest.json",
+      "sha256": "41317be63960ec2adf0412ba2b2c7503b605e38161ec3613153ee67d11e61a6e"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-google/entry.tsx",
+      "sha256": "8dada498bd835731302f6674bf0f26854bf1da5aac7aff5d5c8a72496a29fe8d"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-google/locales/de.json",
+      "sha256": "a872c5ed1b59ce26337c2718813574f82f0fb2521d9f2af8bf086a07a4721d4a"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-google/locales/en.json",
+      "sha256": "0190c31c09c617638b4c33285caec8c5678e29f1f5f8346cd5a6cf5310efa0e8"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-google/locales/pl.json",
+      "sha256": "c07d0ea01a9c8646c7df6180a5976c878a25e34d950ab9432a41d005222a0a66"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-google/manifest.ts",
+      "sha256": "99b549536b63d14f8b7300fbd7d25b9748950b24152f3dd267eaa632117d367a"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-google/plugin.manifest.json",
+      "sha256": "41317be63960ec2adf0412ba2b2c7503b605e38161ec3613153ee67d11e61a6e"
+    }
+  ],
+  "hostChecks": [
+    {
+      "path": "apps/backend/src/modules/plugins/sdk/backend-plugin.ts",
+      "contains": "authentication?: AuthenticationProvider"
+    }
+  ]
+}

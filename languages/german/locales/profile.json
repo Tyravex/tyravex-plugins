@@ -220,7 +220,10 @@
           "ACCOUNT_API_KEY_CREATED": "API-Schlüssel erstellt",
           "ACCOUNT_API_KEY_REVOKED": "API-Schlüssel widerrufen",
           "ACCOUNT_SSH_KEY_CREATED": "SSH-Schlüssel hinzugefügt",
-          "ACCOUNT_SSH_KEY_REVOKED": "SSH-Schlüssel widerrufen"
+          "ACCOUNT_SSH_KEY_REVOKED": "SSH-Schlüssel widerrufen",
+          "ACCOUNT_PASSKEY_ADDED": "Passkey hinzugefügt",
+          "ACCOUNT_IDENTITY_LINKED": "Anmeldeanbieter verknüpft",
+          "ACCOUNT_LOGIN_METHOD_REMOVED": "Anmeldemethode entfernt"
         }
       },
       "errors": {

@@ -245,5 +245,6 @@
   "event_NOTE_ADDED": "Internal note added",
   "SUPPORT_ALREADY_ASSIGNED": "Another staff member has already taken this ticket. Refresh before transferring it.",
   "SUPPORT_ASSIGNMENT_INVALID": "Choose an active support staff member other than the ticket owner.",
-  "SUPPORT_INTERNAL_DENIED": "Internal notes are not available in the client role."
+  "SUPPORT_INTERNAL_DENIED": "Internal notes are not available in the client role.",
+  "owner": "Owner"
 }

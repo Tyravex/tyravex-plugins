@@ -4,7 +4,7 @@
     {
       "id": "tyravex.support-center",
       "name": "Support Center",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "type": "integration",
       "runtime": "native",
       "distribution": "source",
@@ -107,6 +107,82 @@
           "de": {
             "name": "Discord-Benachrichtigungen",
             "description": "Konfigurierbare Discord-Webhook-Benachrichtigungen mit Vorlagen und Versandverlauf."
+          }
+        }
+      },
+      "compatibility": {
+        "pluginApiVersion": 1,
+        "minimumPanelVersion": "0.0.0"
+      }
+    },
+    {
+      "id": "tyravex.auth-discord",
+      "name": "Discord Sign-in",
+      "description": "Optional Discord login for explicitly linked Tyravex accounts.",
+      "version": "0.1.0",
+      "type": "integration",
+      "runtime": "native",
+      "distribution": "source",
+      "path": "integrations/auth-discord",
+      "repositoryUrl": "https://github.com/Tyravex/tyravex-plugins",
+      "languages": [
+        "en",
+        "pl",
+        "de"
+      ],
+      "requiresHostIntegration": true,
+      "presentation": {
+        "defaultLanguage": "en",
+        "locales": {
+          "en": {
+            "name": "Discord Sign-in",
+            "description": "Optional Discord login for explicitly linked Tyravex accounts."
+          },
+          "pl": {
+            "name": "Logowanie Discord",
+            "description": "Opcjonalne logowanie Discord dla jawnie powiązanych kont Tyravex."
+          },
+          "de": {
+            "name": "Discord-Anmeldung",
+            "description": "Optionale Discord-Anmeldung für ausdrücklich verknüpfte Tyravex-Konten."
+          }
+        }
+      },
+      "compatibility": {
+        "pluginApiVersion": 1,
+        "minimumPanelVersion": "0.0.0"
+      }
+    },
+    {
+      "id": "tyravex.auth-google",
+      "name": "Google Sign-in",
+      "description": "Optional Google login for explicitly linked Tyravex accounts.",
+      "version": "0.1.0",
+      "type": "integration",
+      "runtime": "native",
+      "distribution": "source",
+      "path": "integrations/auth-google",
+      "repositoryUrl": "https://github.com/Tyravex/tyravex-plugins",
+      "languages": [
+        "en",
+        "pl",
+        "de"
+      ],
+      "requiresHostIntegration": true,
+      "presentation": {
+        "defaultLanguage": "en",
+        "locales": {
+          "en": {
+            "name": "Google Sign-in",
+            "description": "Optional Google login for explicitly linked Tyravex accounts."
+          },
+          "pl": {
+            "name": "Logowanie Google",
+            "description": "Opcjonalne logowanie Google dla jawnie powiązanych kont Tyravex."
+          },
+          "de": {
+            "name": "Google-Anmeldung",
+            "description": "Optionale Google-Anmeldung für ausdrücklich verknüpfte Tyravex-Konten."
           }
         }
       },

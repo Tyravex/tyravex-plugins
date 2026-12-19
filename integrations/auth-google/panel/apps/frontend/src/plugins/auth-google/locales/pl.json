@@ -1,0 +1,6 @@
+{
+  "title": "Logowanie Google",
+  "description": "Opcjonalne logowanie Google dla jawnie powiązanych kont Tyravex.",
+  "configure": "Konfiguruj logowanie",
+  "help": "Zainstaluj i włącz dodatek, a następnie skonfiguruj klienta OAuth w Konta i dostęp. Użytkownik najpierw łączy swoje istniejące konto."
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Discord Sign-in",
+  "description": "Optional Discord login for explicitly linked Tyravex accounts.",
+  "configure": "Configure sign-in",
+  "help": "Install and enable the provider, then configure its OAuth client under Accounts and access. Users link their existing account before using social login."
+}

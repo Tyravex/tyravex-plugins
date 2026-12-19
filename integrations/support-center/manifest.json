@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "tyravex.support-center",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "compatibleInstalledVersions": [
+    "0.4.0",
     "0.3.2",
     "0.3.1"
   ],

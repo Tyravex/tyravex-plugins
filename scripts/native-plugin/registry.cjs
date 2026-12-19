@@ -1,11 +1,13 @@
 /** Host-reviewed definitions. Remote catalog claims never select code, SQL or filesystem roots. */
 const definitions = Object.freeze({
+  "auth-discord": Object.freeze({ id:"tyravex.auth-discord",schema:"plugin_auth_discord",permissions:[],roleTemplates:[],migrations:["001_initial"],compatibleInstalledVersions:[] }),
+  "auth-google": Object.freeze({ id:"tyravex.auth-google",schema:"plugin_auth_google",permissions:[],roleTemplates:[],migrations:["001_initial"],compatibleInstalledVersions:[] }),
   "support-center": Object.freeze({
     id: "tyravex.support-center", schema: "plugin_support_center",
     permissions: ["support:read", "support:manage", "support:access"],
     roleTemplates: [{ name: "Support", permissions: ["support:read", "support:manage"] }],
     migrations: ["001_initial", "002_managed_roles", "003_workflow", "004_reliability"],
-    compatibleInstalledVersions: ["0.3.2", "0.3.1"],
+    compatibleInstalledVersions: ["0.4.0", "0.3.2", "0.3.1"],
   }),
   "discord-notifications": Object.freeze({
     id: "tyravex.discord-notifications", schema: "plugin_discord_notifications",

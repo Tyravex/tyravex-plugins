@@ -156,7 +156,7 @@
       "redis": "Prüft die Verbindung für Zwischenspeicherung und die Koordination von Hintergrundaufgaben.",
       "storage": "Prüft den Lese- und Schreibzugriff auf das Datenverzeichnis des Panels.",
       "https": "Öffentliche Installationen benötigen HTTPS. Für lokale Tests auf localhost ist HTTP erlaubt.",
-      "runtime": "Prüft die Node.js-Laufzeit des Panel-Backends.",
+      "runtime": "Prüft die Laufzeit des Panel-Backends. Node.js 22.12 oder neuer ist erforderlich.",
       "disk": "Freier Speicherplatz im Dateisystem des Panel-Datenverzeichnisses. Zu wenig Platz kann Uploads und Sicherungen verhindern."
     },
     "hostPreparationTitle": "Host-Konfiguration",

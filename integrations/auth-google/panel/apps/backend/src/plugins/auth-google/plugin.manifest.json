@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "tyravex.auth-google",
+  "version": "0.1.0",
+  "compatibleInstalledVersions": [],
+  "name": "Google Sign-in",
+  "description": "Optional Google login for explicitly linked Tyravex accounts.",
+  "type": "integration",
+  "runtime": "native",
+  "presentation": {
+    "defaultLanguage": "en",
+    "locales": {
+      "en": {
+        "name": "Google Sign-in",
+        "description": "Optional Google login for explicitly linked Tyravex accounts."
+      },
+      "pl": {
+        "name": "Logowanie Google",
+        "description": "Opcjonalne logowanie Google dla jawnie powiązanych kont Tyravex."
+      },
+      "de": {
+        "name": "Google-Anmeldung",
+        "description": "Optionale Google-Anmeldung für ausdrücklich verknüpfte Tyravex-Konten."
+      }
+    }
+  },
+  "translations": {
+    "namespace": "plugin.tyravex.auth-google",
+    "defaultLanguage": "en",
+    "languages": [
+      "en",
+      "pl",
+      "de"
+    ]
+  },
+  "database": {
+    "schema": "plugin_auth_google",
+    "migrations": [
+      "001_initial"
+    ]
+  },
+  "permissions": [],
+  "roleTemplates": [],
+  "compatibility": {
+    "pluginApiVersion": 1,
+    "minimumPanelVersion": "0.0.0"
+  }
+}

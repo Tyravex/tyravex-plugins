@@ -1,8 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "tyravex.support-center",
-  "version": "0.4.0",
-  "compatibleInstalledVersions": ["0.3.2", "0.3.1"],
+  "version": "0.4.1",
+  "compatibleInstalledVersions": [
+    "0.4.0",
+    "0.3.2",
+    "0.3.1"
+  ],
   "name": "Support Center",
   "description": "Support tickets, staff conversations and controlled temporary access to services.",
   "type": "integration",
@@ -27,7 +31,11 @@
   "translations": {
     "namespace": "plugin.tyravex.support-center",
     "defaultLanguage": "en",
-    "languages": ["en", "pl", "de"]
+    "languages": [
+      "en",
+      "pl",
+      "de"
+    ]
   },
   "database": {
     "schema": "plugin_support_center",
@@ -38,11 +46,18 @@
       "004_reliability"
     ]
   },
-  "permissions": ["support:read", "support:manage", "support:access"],
+  "permissions": [
+    "support:read",
+    "support:manage",
+    "support:access"
+  ],
   "roleTemplates": [
     {
       "name": "Support",
-      "permissions": ["support:read", "support:manage"]
+      "permissions": [
+        "support:read",
+        "support:manage"
+      ]
     }
   ],
   "compatibility": {

@@ -418,7 +418,8 @@
       },
       "manual": "Manuell",
       "automatic": "Automatisch",
-      "storage": "Sicherungsspeicher"
+      "storage": "Sicherungsspeicher",
+      "runtimeSummary": "Node.js {{node}} · Betriebszeit: {{minutes}} Min. · RAM: {{memory}} MiB"
     },
     "defaultRoleOverview": {
       "edit": "Bearbeiten",
