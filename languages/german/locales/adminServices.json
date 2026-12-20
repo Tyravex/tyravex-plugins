@@ -59,7 +59,9 @@
       "NETWORK_REQUIRED_BY_EGG": "Dieses Egg benötigt eingehende Ports; die Portgruppe kann nicht deaktiviert werden.",
       "NETWORK_DOMAINS_IN_USE": "Entferne zugewiesene Domains und schließe die Bereinigung der DNS-Einträge ab, bevor du eingehende Ports deaktivierst.",
       "AGENT_NETWORK_UNAVAILABLE": "Aktualisiere den Agenten, damit er eingehende Ports für diese Anwendung unterstützt.",
-      "SERVICE_READINESS_DETAILS_RESTRICTED": "Details zur Konfiguration sind für den Eigentümer oder ein Mitglied mit den erforderlichen Berechtigungen verfügbar."
+      "SERVICE_READINESS_DETAILS_RESTRICTED": "Details zur Konfiguration sind für den Eigentümer oder ein Mitglied mit den erforderlichen Berechtigungen verfügbar.",
+      "PROXY_CONFIGURATION_REQUIRED": "Wähle eine Proxy-Version und speichere ihre Konfiguration.",
+      "PROXY_FILES_REQUIRED": "Die Proxy-Programmdatei fehlt. Prüfe die Installation."
     },
     "jobHistory": "Letzte Installationsaufträge",
     "backToList": "Zurück zu den Diensten",

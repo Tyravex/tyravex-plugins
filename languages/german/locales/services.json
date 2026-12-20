@@ -218,6 +218,10 @@
         "other": {
           "title": "Dienst",
           "description": "Konsole, Ressourcen und Konfiguration für deinen Dienst."
+        },
+        "minecraft-proxy": {
+          "title": "Minecraft-Proxy",
+          "description": "Backend-Verbindungen, Proxy-Konfiguration, Konsole und Plugins."
         }
       },
       "resources": {
@@ -294,7 +298,8 @@
         "data": "Dateien und Daten",
         "automation": "Automatisierung",
         "settings": "Einstellungen",
-        "advanced": "Erweiterungen"
+        "advanced": "Erweiterungen",
+        "proxy": "Minecraft-Proxy"
       }
     },
     "sources": {
@@ -1522,7 +1527,8 @@
       "noResults": "Keine kompatiblen Projekte für diese Suche gefunden.",
       "noHistory": "Noch keine Erweiterungsvorgänge aufgezeichnet.",
       "requirements": "Dieses Modpack benötigt {{engine}}, Minecraft {{game}} und Loader {{loader}}.",
-      "requirementsHelp": "Prüfe zuerst einen separaten Plan zur Softwareänderung. Das Öffnen des Formulars ändert weder Software noch Spielversion oder Dateien. Kehre nach einer erfolgreichen Änderung zu diesem Modpack zurück."
+      "requirementsHelp": "Prüfe zuerst einen separaten Plan zur Softwareänderung. Das Öffnen des Formulars ändert weder Software noch Spielversion oder Dateien. Kehre nach einer erfolgreichen Änderung zu diesem Modpack zurück.",
+      "proxyFiltered": "Mit {{engine}} kompatible Plugins. Bukkit-Plugins und Modpacks werden ausgeschlossen."
     },
     "access": {
       "menuDenied": "Berechtigung erforderlich",
@@ -1538,6 +1544,40 @@
       "readOnly": {
         "title": "Nur Lesezugriff",
         "help": "Du kannst die verfügbaren Daten ansehen. Aktionen mit zusätzlichen Berechtigungen sind gesperrt; bitte den Diensteigentümer um den erforderlichen Zugriff."
+      }
+    },
+    "proxy": {
+      "title": "Minecraft-Proxy",
+      "help": "Ein separater Einstiegspunkt leitet Spieler an Minecraft-Dienste weiter. Er besitzt keine Welten oder Spielmodi.",
+      "assignedPort": "Vom Administrator zugewiesener TCP-Port: {{port}}",
+      "velocitySecurity": "Velocity verwendet modernes Forwarding. Hinterlege das gleiche forwarding.secret auf jedem kompatiblen Backend und beschränke den direkten Zugriff auf die Backend-Ports. Das Geheimnis bleibt in den Proxy-Dateien; konfiguriere Backend-Sicherheit und Firewall vor der Freigabe für Spieler.",
+      "bungeeSecurity": "BungeeCord verwendet Legacy-Forwarding. Aktiviere die passenden Backend-Einstellungen und beschränke die Backend-Ports auf den Proxy. Das Panel deaktiviert weder die Backend-Authentifizierung noch verändert es deine Firewall automatisch.",
+      "loadError": "Die Proxy-Konfiguration konnte nicht geladen werden. Prüfe deine Leserechte für Software und Netzwerk.",
+      "version": "Proxy-Version",
+      "maxPlayers": "Angezeigtes Spielerlimit",
+      "backends": "Backend-Dienste",
+      "addBackend": "Server hinzufügen",
+      "empty": "Keine Backend-Dienste verknüpft. Der Proxy kann zuerst installiert werden; Spieler können erst nach der Konfiguration eines Backends beitreten.",
+      "backendName": "Netzwerkname (zum Beispiel lobby)",
+      "service": "Minecraft-Dienst",
+      "selectService": "Dienst auswählen",
+      "remove": "Backend entfernen",
+      "defaultServer": "Standard- / Ersatzserver",
+      "restartNote": "Die Konfiguration wird beim nächsten Start oder Neustart angewendet. Das Speichern startet den Proxy nicht neu. Die installierte Programmversion bleibt erhalten.",
+      "saved": "Konfiguration gespeichert. Starte den Proxy neu, um sie anzuwenden.",
+      "createHelp": "Speichere den Dienst und wähle anschließend die Proxy-Version und Backend-Dienste in seinen Details aus. Das Panel weist den Port automatisch zu.",
+      "errors": {
+        "PROXY_CONFIGURATION_REQUIRED": "Wähle eine Proxy-Version und bereite ihre Konfiguration vor.",
+        "PROXY_INVALID_CONFIGURATION": "Prüfe Servernamen, Ersatzserver und ausgewählte Dienste.",
+        "PROXY_CONFIGURATION_CHANGED": "Die Konfiguration wurde geändert. Lade sie vor dem Speichern neu.",
+        "PROXY_BACKEND_UNAVAILABLE": "Wähle installierte Minecraft-Dienste desselben Eigentümers.",
+        "PROXY_BACKEND_ADDRESS_REQUIRED": "Das Backend benötigt eine erreichbare Knotenadresse. localhost und Loopback-Adressen sind aus einem anderen Dienstcontainer nicht erreichbar.",
+        "PROXY_PORT_REQUIRED": "Bitte den Administrator, einen TCP-Port zuzuweisen.",
+        "PROXY_RESOURCE_LIMITS": "Der Proxy benötigt mindestens 512 MiB RAM und 1024 MiB Speicherplatz.",
+        "PROXY_OPERATION_ACTIVE": "Warte, bis die laufende Dienstoperation abgeschlossen ist.",
+        "PROXY_REINSTALL_REQUIRED": "Die installierte Proxy-Programmdatei kann nicht durch Speichern der Konfiguration ersetzt werden.",
+        "PROXY_VERSION_UNAVAILABLE": "Der ausgewählte offizielle Proxy-Build ist nicht verfügbar.",
+        "PROXY_PROVIDER_UNAVAILABLE": "Der offizielle Katalog der Proxy-Versionen ist nicht verfügbar."
       }
     }
   }
