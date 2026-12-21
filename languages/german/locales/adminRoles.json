@@ -130,7 +130,8 @@
       "service_minecraft_teleport_any": "Minecraft-Spieler teleportieren",
       "service_minecraft_gameplay_any": "Spielmodus, Lebenspunkte und Hunger ändern",
       "service_minecraft_give_any": "Minecraft-Gegenstände vergeben",
-      "service_minecraft_extensions_any": "Minecraft-Mods und -Plugins installieren"
+      "service_minecraft_extensions_any": "Minecraft-Mods und -Plugins installieren",
+      "service_migrate_any": "Dienst zwischen Knoten übertragen"
     },
     "permissionDescriptions": {
       "service_install_any": "Erlaubt das Anfordern von Dienstinstallationen für alle Benutzer nach der Backend-Prüfung.",
@@ -197,7 +198,8 @@
       "service_minecraft_teleport_any": "Erlaubt diesen administrativen Vorgang in Minecraft-Diensten aller Benutzer. Der Dienstzugriff wird separat geprüft.",
       "service_minecraft_gameplay_any": "Erlaubt diesen administrativen Vorgang in Minecraft-Diensten aller Benutzer. Der Dienstzugriff wird separat geprüft.",
       "service_minecraft_give_any": "Erlaubt diesen administrativen Vorgang in Minecraft-Diensten aller Benutzer. Der Dienstzugriff wird separat geprüft.",
-      "service_minecraft_extensions_any": "Erlaubt diesen administrativen Vorgang in Minecraft-Diensten aller Benutzer. Der Dienstzugriff wird separat geprüft."
+      "service_minecraft_extensions_any": "Erlaubt diesen administrativen Vorgang in Minecraft-Diensten aller Benutzer. Der Dienstzugriff wird separat geprüft.",
+      "service_migrate_any": "Erlaubt Prüfung, Ausführung und Wiederherstellung von Dienstübertragungen zwischen Knoten. Erlaubt keinen Wechsel des Dienstinhabers."
     },
     "editDescription": "Aktualisiere den Rollennamen und die Berechtigungen. Änderungen gelten für Benutzer mit dieser Rolle.",
     "loadingRole": "Rolle wird geladen…",

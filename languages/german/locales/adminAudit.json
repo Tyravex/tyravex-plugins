@@ -121,7 +121,12 @@
       "ACCOUNT_IDENTITY_LINKED": "Anmeldeanbieter verknüpft",
       "ACCOUNT_LOGIN_METHOD_REMOVED": "Anmeldemethode entfernt",
       "LOGIN_METHOD_POLICY_UPDATED": "Anmelderichtlinie aktualisiert",
-      "LOGIN_PROVIDER_UPDATED": "Konfiguration des Anmeldeanbieters aktualisiert"
+      "LOGIN_PROVIDER_UPDATED": "Konfiguration des Anmeldeanbieters aktualisiert",
+      "SERVICE_TRANSFER_REQUESTED": "Dienstübertragung angefordert",
+      "SERVICE_TRANSFER_COMPLETED": "Dienstübertragung abgeschlossen",
+      "SERVICE_TRANSFER_CANCELLED": "Dienstübertragung abgebrochen",
+      "SERVICE_TRANSFER_CANCEL_REQUESTED": "Abbruch der Dienstübertragung angefordert",
+      "SERVICE_TRANSFER_RESUME_REQUESTED": "Wiederaufnahme der Dienstübertragung angefordert"
     },
     "activityHistory": "Aktivitätsverlauf",
     "actorId": "Administrator-ID",
