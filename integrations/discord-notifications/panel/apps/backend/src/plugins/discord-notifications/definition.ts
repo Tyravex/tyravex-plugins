@@ -1,6 +1,6 @@
-import type { NativePluginDefinition } from "@/modules/plugins/functional/native-plugin-definition";
-import { discordManifest } from "./manifest";
-import { initialMigration } from "./migrations/001-initial";
+import type { NativePluginDefinition } from '@/modules/plugins/functional/native-plugin-definition';
+import { discordManifest } from './manifest';
+import { initialMigration } from './migrations/001-initial';
 export const discordDefinition: NativePluginDefinition = {
   manifest: discordManifest,
   initialMigration,
@@ -11,10 +11,10 @@ export const discordDefinition: NativePluginDefinition = {
   },
   async removeData(tx) {
     await tx.$executeRawUnsafe(
-      "DROP TABLE plugin_discord_notifications.deliveries,plugin_discord_notifications.connections,plugin_discord_notifications.feed_state,plugin_discord_notifications.seen,plugin_discord_notifications.migrations RESTRICT",
+      'DROP TABLE plugin_discord_notifications.deliveries,plugin_discord_notifications.connections,plugin_discord_notifications.feed_state,plugin_discord_notifications.seen,plugin_discord_notifications.migrations RESTRICT',
     );
     await tx.$executeRawUnsafe(
-      "DROP SCHEMA plugin_discord_notifications RESTRICT",
+      'DROP SCHEMA plugin_discord_notifications RESTRICT',
     );
   },
 };

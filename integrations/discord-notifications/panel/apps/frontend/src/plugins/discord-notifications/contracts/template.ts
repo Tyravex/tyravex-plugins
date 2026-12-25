@@ -156,6 +156,7 @@ export function validateTemplate(value: unknown): value is MessageTemplate {
     if (
       typeof text !== "string" ||
       text.length > max ||
+      // eslint-disable-next-line no-control-regex -- Template input must not contain control bytes.
       /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text)
     )
       return false;

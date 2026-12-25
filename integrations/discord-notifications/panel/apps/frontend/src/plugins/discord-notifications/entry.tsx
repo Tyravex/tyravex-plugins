@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { createElement, lazy } from "react";
 import type { FrontendPluginDefinition } from "@/features/plugins/sdk/frontend-plugin";
 import { adminRoute } from "@/app/router/routeFactory";
 import { discordManifest, translations } from "./manifest";
@@ -8,7 +8,11 @@ const Page = lazy(() =>
     default: m.DiscordNotificationsPage,
   })),
 );
-const Preview = () => <Page preview />;
+const Preview = lazy(() =>
+  import("./runtime/components/DiscordPreview").then((m) => ({
+    default: m.DiscordPreview,
+  })),
+);
 const DiscoveryCard = lazy(() =>
   import("./runtime/components/DiscoveryCard").then((m) => ({
     default: m.DiscoveryCard,
@@ -29,18 +33,18 @@ export const frontendPlugin: FrontendPluginDefinition = {
       default: m.DiscordSidebar,
     })),
   ),
-  Details: () => <DiscoveryCard />,
+  Details: DiscoveryCard,
   routes: () => [
-    { path: "/settings/discord-notifications", element: <Page /> },
+    { path: "/settings/discord-notifications", element: createElement(Page) },
     adminRoute(
       "/admin/plugins/discord-notifications",
       ["discord:manage", "system:read"],
-      <Page admin />,
+      createElement(Page, { admin: true }),
     ),
     adminRoute(
       "/admin/plugins/discord-notifications/preview",
       "plugin:read",
-      <Page preview />,
+      createElement(Page, { preview: true }),
     ),
   ],
   roles: {

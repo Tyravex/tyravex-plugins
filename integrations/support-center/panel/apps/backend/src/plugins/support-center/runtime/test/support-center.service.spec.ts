@@ -1,3 +1,4 @@
+import { asyncFixture } from '@/common/test/async-fixture';
 import { SupportCenterService } from '../support-center.service';
 const actor = { id: 1, username: 'client', permissions: [] };
 const original = {
@@ -10,15 +11,68 @@ const original = {
   status: 'OPEN',
 };
 describe('support ticket authorization', () => {
-  let tx: any;
-  let prisma: any;
-  let workspace: any;
+  let tx: ReturnType<typeof createTxFixture>;
+  let prisma: ReturnType<typeof createPrismaFixture>;
+  let workspace: ReturnType<typeof createWorkspaceFixture>;
   let service: SupportCenterService;
-  let ticket: any;
-  let grant: any;
-  beforeEach(() => {
-    ticket = { ...original };
-    grant = {
+  let ticket: ReturnType<typeof createTicketFixture>;
+  let grant: ReturnType<typeof createGrantFixture>;
+
+  function createTxFixture() {
+    return {
+      $queryRaw: jest
+        .fn<Promise<unknown>, [TemplateStringsArray, ...unknown[]]>()
+        .mockImplementation(
+          asyncFixture((parts: TemplateStringsArray) => {
+            const sql = parts.join('');
+            if (sql.includes('FROM "Plugin"')) return [{ id: 'plugin' }];
+            if (sql.includes('plugin_support_center.migrations'))
+              return [{ ready: true }];
+            if (sql.includes('count(*)')) return [{ count: 0n }];
+            if (sql.includes('SELECT t.id::text')) return [ticket];
+            if (
+              sql.includes('SELECT status FROM plugin_support_center.tickets')
+            )
+              return [{ status: ticket.status }];
+            if (sql.includes('SELECT staff_id AS'))
+              return [{ staffId: 2, status: 'PENDING', duration: 60 }];
+            if (sql.includes('g.expires_at AS')) return [grant];
+            if (sql.includes('SELECT COALESCE(t.service_id'))
+              return [{ serviceId: 'service', serviceName: 'Bot', ownerId: 1 }];
+            return [];
+          }),
+        ),
+      $executeRaw: jest.fn<
+        Promise<unknown>,
+        [TemplateStringsArray, ...unknown[]]
+      >(),
+      user: {
+        findFirst: jest.fn().mockResolvedValue({ id: 2 }),
+        findMany: jest.fn().mockResolvedValue([{ id: 2 }]),
+      },
+      service: { findFirst: jest.fn() },
+      notification: {
+        create: jest.fn<Promise<unknown>, [{ data: { content: string } }]>(),
+      },
+    };
+  }
+  function createPrismaFixture() {
+    return {
+      plugin: { findFirst: jest.fn().mockResolvedValue(null) },
+      service: { findMany: jest.fn() },
+      $transaction: jest.fn((fn: (transaction: typeof tx) => unknown) =>
+        fn(tx),
+      ),
+    };
+  }
+  function createWorkspaceFixture() {
+    return { execute: jest.fn() };
+  }
+  function createTicketFixture() {
+    return { ...original };
+  }
+  function createGrantFixture() {
+    return {
       status: 'ACTIVE',
       expiresAt: new Date('2030-01-01'),
       scopes: ['status', 'files:read'],
@@ -27,41 +81,29 @@ describe('support ticket authorization', () => {
       currentOwnerId: 1,
       ticketStatus: 'OPEN',
     };
-    tx = {
-      $queryRaw: jest.fn().mockImplementation((parts: any) => {
-        const sql = parts.join('');
-        if (sql.includes('FROM "Plugin"')) return [{ id: 'plugin' }];
-        if (sql.includes('plugin_support_center.migrations'))
-          return [{ ready: true }];
-        if (sql.includes('count(*)')) return [{ count: 0n }];
-        if (sql.includes('SELECT t.id::text')) return [ticket];
-        if (sql.includes('SELECT status FROM plugin_support_center.tickets'))
-          return [{ status: ticket.status }];
-        if (sql.includes('SELECT staff_id AS'))
-          return [{ staffId: 2, status: 'PENDING', duration: 60 }];
-        if (sql.includes('g.expires_at AS')) return [grant];
-        if (sql.includes('SELECT COALESCE(t.service_id'))
-          return [{ serviceId: 'service', serviceName: 'Bot', ownerId: 1 }];
-        return [];
-      }),
-      $executeRaw: jest.fn(),
-      user: {
-        findFirst: jest.fn().mockResolvedValue({ id: 2 }),
-        findMany: jest.fn().mockResolvedValue([{ id: 2 }]),
-      },
-      service: { findFirst: jest.fn() },
-      notification: { create: jest.fn() },
-    };
-    prisma = {
-      plugin: { findFirst: jest.fn().mockResolvedValue(null) },
-      service: { findMany: jest.fn() },
-      $transaction: jest.fn().mockImplementation((fn) => fn(tx)),
-    };
-    workspace = { execute: jest.fn() };
-    service = new SupportCenterService(prisma, workspace, {
-      run: (_actor: any, _action: any, _payload: any, fn: any) =>
-        prisma.$transaction(fn),
-    } as any);
+  }
+  beforeEach(() => {
+    ticket = createTicketFixture();
+    grant = createGrantFixture();
+    tx = createTxFixture();
+    prisma = createPrismaFixture();
+    workspace = createWorkspaceFixture();
+    service = new SupportCenterService(
+      prisma as unknown as ConstructorParameters<
+        typeof SupportCenterService
+      >[0],
+      workspace as unknown as ConstructorParameters<
+        typeof SupportCenterService
+      >[1],
+      {
+        run: (
+          _actor: any,
+          _action: any,
+          _payload: any,
+          fn: (transaction: typeof tx) => unknown,
+        ) => prisma.$transaction(fn),
+      } as unknown as ConstructorParameters<typeof SupportCenterService>[2],
+    );
   });
   it('availability never initializes plugin tables', async () => {
     expect(await service.availability()).toEqual({

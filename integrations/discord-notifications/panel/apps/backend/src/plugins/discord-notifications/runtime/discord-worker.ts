@@ -3,9 +3,9 @@ import {
   Logger,
   type OnModuleDestroy,
   type OnModuleInit,
-} from "@nestjs/common";
-import { DiscordFeed } from "./events/discord-feed";
-import { DiscordDispatcher } from "./delivery/discord-dispatcher";
+} from '@nestjs/common';
+import { DiscordFeed } from './events/discord-feed';
+import { DiscordDispatcher } from './delivery/discord-dispatcher';
 @Injectable()
 export class DiscordWorker implements OnModuleInit, OnModuleDestroy {
   private timer?: NodeJS.Timeout;
@@ -35,7 +35,7 @@ export class DiscordWorker implements OnModuleInit, OnModuleDestroy {
       if (Date.now() - this.lastWarning > 60000) {
         this.lastWarning = Date.now();
         this.logger.warn(
-          "Discord notification worker unavailable; persisted delivery state is preserved.",
+          'Discord notification worker unavailable; persisted delivery state is preserved.',
         );
       }
     } finally {

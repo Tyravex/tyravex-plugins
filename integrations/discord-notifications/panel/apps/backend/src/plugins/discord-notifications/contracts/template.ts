@@ -4,104 +4,104 @@ import {
   type DiscordEvent,
   type Language,
   type MessageTemplate,
-} from "./types";
+} from './types';
 const labels = {
   en: {
-    panel: "Tyravex",
-    title: "{{service.name}} — {{event.name}}",
-    body: "Status: {{event.status}}",
-    footer: "Hosting notifications",
-    success: "Completed",
-    error: "Failed",
-    warning: "Warning",
-    info: "Information",
-    fields: ["Service", "Service ID", "Operation", "Schedule", "Time"],
+    panel: 'Tyravex',
+    title: '{{service.name}} — {{event.name}}',
+    body: 'Status: {{event.status}}',
+    footer: 'Hosting notifications',
+    success: 'Completed',
+    error: 'Failed',
+    warning: 'Warning',
+    info: 'Information',
+    fields: ['Service', 'Service ID', 'Operation', 'Schedule', 'Time'],
     events: [
-      "Operation completed",
-      "Operation failed",
-      "Backup completed",
-      "Backup failed",
-      "Schedule completed",
-      "Schedule failed",
-      "Schedule skipped",
-      "Service failure",
-      "System alert",
-      "Test message",
+      'Operation completed',
+      'Operation failed',
+      'Backup completed',
+      'Backup failed',
+      'Schedule completed',
+      'Schedule failed',
+      'Schedule skipped',
+      'Service failure',
+      'System alert',
+      'Test message',
     ],
   },
   pl: {
-    panel: "Tyravex",
-    title: "{{service.name}} — {{event.name}}",
-    body: "Status: {{event.status}}",
-    footer: "Powiadomienia hostingu",
-    success: "Zakończono",
-    error: "Błąd",
-    warning: "Ostrzeżenie",
-    info: "Informacja",
-    fields: ["Usługa", "ID usługi", "Operacja", "Harmonogram", "Czas"],
+    panel: 'Tyravex',
+    title: '{{service.name}} — {{event.name}}',
+    body: 'Status: {{event.status}}',
+    footer: 'Powiadomienia hostingu',
+    success: 'Zakończono',
+    error: 'Błąd',
+    warning: 'Ostrzeżenie',
+    info: 'Informacja',
+    fields: ['Usługa', 'ID usługi', 'Operacja', 'Harmonogram', 'Czas'],
     events: [
-      "Operacja zakończona",
-      "Operacja nieudana",
-      "Kopia gotowa",
-      "Kopia nieudana",
-      "Harmonogram wykonany",
-      "Harmonogram nieudany",
-      "Harmonogram pominięty",
-      "Awaria usługi",
-      "Alert systemowy",
-      "Wiadomość testowa",
+      'Operacja zakończona',
+      'Operacja nieudana',
+      'Kopia gotowa',
+      'Kopia nieudana',
+      'Harmonogram wykonany',
+      'Harmonogram nieudany',
+      'Harmonogram pominięty',
+      'Awaria usługi',
+      'Alert systemowy',
+      'Wiadomość testowa',
     ],
   },
   de: {
-    panel: "Tyravex",
-    title: "{{service.name}} — {{event.name}}",
-    body: "Status: {{event.status}}",
-    footer: "Hosting-Benachrichtigungen",
-    success: "Abgeschlossen",
-    error: "Fehlgeschlagen",
-    warning: "Warnung",
-    info: "Information",
-    fields: ["Dienst", "Dienst-ID", "Vorgang", "Zeitplan", "Zeit"],
+    panel: 'Tyravex',
+    title: '{{service.name}} — {{event.name}}',
+    body: 'Status: {{event.status}}',
+    footer: 'Hosting-Benachrichtigungen',
+    success: 'Abgeschlossen',
+    error: 'Fehlgeschlagen',
+    warning: 'Warnung',
+    info: 'Information',
+    fields: ['Dienst', 'Dienst-ID', 'Vorgang', 'Zeitplan', 'Zeit'],
     events: [
-      "Vorgang abgeschlossen",
-      "Vorgang fehlgeschlagen",
-      "Sicherung abgeschlossen",
-      "Sicherung fehlgeschlagen",
-      "Zeitplan ausgeführt",
-      "Zeitplan fehlgeschlagen",
-      "Zeitplan übersprungen",
-      "Dienstausfall",
-      "Systemwarnung",
-      "Testnachricht",
+      'Vorgang abgeschlossen',
+      'Vorgang fehlgeschlagen',
+      'Sicherung abgeschlossen',
+      'Sicherung fehlgeschlagen',
+      'Zeitplan ausgeführt',
+      'Zeitplan fehlgeschlagen',
+      'Zeitplan übersprungen',
+      'Dienstausfall',
+      'Systemwarnung',
+      'Testnachricht',
     ],
   },
 };
 const kinds = [
-  "operation.completed",
-  "operation.failed",
-  "backup.completed",
-  "backup.failed",
-  "schedule.completed",
-  "schedule.failed",
-  "schedule.skipped",
-  "service.failed",
-  "system.alert",
-  "test",
+  'operation.completed',
+  'operation.failed',
+  'backup.completed',
+  'backup.failed',
+  'schedule.completed',
+  'schedule.failed',
+  'schedule.skipped',
+  'service.failed',
+  'system.alert',
+  'test',
 ];
 export function defaultTemplate(language: Language): MessageTemplate {
   const l = labels[language];
   return {
-    username: "{{panel.name}}",
-    avatarUrl: "",
-    content: "",
+    username: '{{panel.name}}',
+    avatarUrl: '',
+    content: '',
     title: l.title,
     description: l.body,
-    color: "#818cf8",
+    color: '#818cf8',
     automaticColor: true,
-    thumbnailUrl: "",
-    imageUrl: "",
+    thumbnailUrl: '',
+    imageUrl: '',
     footer: l.footer,
-    fields: ["service.id", "event.action", "event.time"],
+    fields: ['service.id', 'event.action', 'event.time'],
     timestamp: true,
   };
 }
@@ -110,23 +110,23 @@ export function imageUrl(value: string) {
   try {
     const u = new URL(value);
     return (
-      u.protocol === "https:" &&
+      u.protocol === 'https:' &&
       !u.username &&
       !u.password &&
       !u.port &&
       !u.hash &&
-      u.hostname.includes(".") &&
+      u.hostname.includes('.') &&
       !/^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(
         u.hostname,
       ) &&
-      !u.hostname.startsWith("[")
+      !u.hostname.startsWith('[')
     );
   } catch {
     return false;
   }
 }
 export function validateTemplate(value: unknown): value is MessageTemplate {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const t = value as MessageTemplate;
   const limits = {
     username: 80,
@@ -144,9 +144,9 @@ export function validateTemplate(value: unknown): value is MessageTemplate {
       (key) =>
         ![
           ...Object.keys(limits),
-          "automaticColor",
-          "timestamp",
-          "fields",
+          'automaticColor',
+          'timestamp',
+          'fields',
         ].includes(key),
     )
   )
@@ -154,23 +154,24 @@ export function validateTemplate(value: unknown): value is MessageTemplate {
   for (const [key, max] of Object.entries(limits)) {
     const text = t[key as keyof typeof limits];
     if (
-      typeof text !== "string" ||
+      typeof text !== 'string' ||
       text.length > max ||
+      // eslint-disable-next-line no-control-regex -- Reject control bytes in untrusted input.
       /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text)
     )
       return false;
     for (const match of text.matchAll(/\{\{([^{}]*)\}\}/g))
       if (!(VARIABLES as readonly string[]).includes(match[1])) return false;
-    if (text.replace(/\{\{[^{}]*\}\}/g, "").includes("{{")) return false;
+    if (text.replace(/\{\{[^{}]*\}\}/g, '').includes('{{')) return false;
   }
   return (
     !!t.username.trim() &&
     !!t.title.trim() &&
     /^#[a-f0-9]{6}$/i.test(t.color) &&
-    typeof t.automaticColor === "boolean" &&
-    typeof t.timestamp === "boolean" &&
-    ["avatarUrl", "thumbnailUrl", "imageUrl"].every((key) =>
-      imageUrl(t[key as "avatarUrl"]),
+    typeof t.automaticColor === 'boolean' &&
+    typeof t.timestamp === 'boolean' &&
+    ['avatarUrl', 'thumbnailUrl', 'imageUrl'].every((key) =>
+      imageUrl(t[key as 'avatarUrl']),
     ) &&
     Array.isArray(t.fields) &&
     t.fields.length <= FIELD_KEYS.length &&
@@ -183,27 +184,27 @@ export function renderMessage(
   template: MessageTemplate,
   event: DiscordEvent,
   language: Language,
-  panelName = "Tyravex",
+  panelName = 'Tyravex',
 ) {
-  if (!validateTemplate(template)) throw Error("TEMPLATE_INVALID");
+  if (!validateTemplate(template)) throw Error('TEMPLATE_INVALID');
   const l = labels[language];
   const safe = (s: string) =>
-    s.replace(/[\\`*_~|<>@]/g, (character) => "\\" + character).slice(0, 200);
+    s.replace(/[\\`*_~|<>@]/g, (character) => '\\' + character).slice(0, 200);
   const values: Record<string, string> = {
-    "panel.name": safe(panelName),
-    "service.name": safe(event.serviceName ?? panelName),
-    "service.id": event.serviceId ?? "—",
-    "event.name": l.events[kinds.indexOf(event.kind)] ?? l.events[9],
-    "event.status": l[event.status],
-    "event.action": event.action ?? "—",
-    "schedule.name": safe(event.scheduleName ?? "—"),
-    "event.time":
-      new Date(event.occurredAt).toLocaleString(language, { timeZone: "UTC" }) +
-      " UTC",
+    'panel.name': safe(panelName),
+    'service.name': safe(event.serviceName ?? panelName),
+    'service.id': event.serviceId ?? '—',
+    'event.name': l.events[kinds.indexOf(event.kind)] ?? l.events[9],
+    'event.status': l[event.status],
+    'event.action': event.action ?? '—',
+    'schedule.name': safe(event.scheduleName ?? '—'),
+    'event.time':
+      new Date(event.occurredAt).toLocaleString(language, { timeZone: 'UTC' }) +
+      ' UTC',
   };
   const fill = (text: string, max: number) =>
     text
-      .replace(/\{\{([^{}]+)\}\}/g, (_, key: string) => values[key] ?? "")
+      .replace(/\{\{([^{}]+)\}\}/g, (_, key: string) => values[key] ?? '')
       .slice(0, max);
   const color = template.automaticColor
     ? { success: 0x34d399, error: 0xef4444, warning: 0xfacc15, info: 0x818cf8 }[
@@ -216,7 +217,7 @@ export function renderMessage(
     color,
     fields: template.fields.map((key) => ({
       name: l.fields[FIELD_KEYS.indexOf(key)],
-      value: values[key] || "—",
+      value: values[key] || '—',
       inline: true,
     })),
     footer: { text: fill(template.footer, 512) },
@@ -227,7 +228,7 @@ export function renderMessage(
     ...(template.imageUrl ? { image: { url: template.imageUrl } } : {}),
   };
   return {
-    username: fill(template.username, 80).replace(/[\\@]/g, ""),
+    username: fill(template.username, 80).replace(/[\\@]/g, ''),
     ...(template.avatarUrl ? { avatar_url: template.avatarUrl } : {}),
     content: fill(template.content, 2000),
     allowed_mentions: { parse: [] as string[] },
@@ -235,24 +236,24 @@ export function renderMessage(
   };
 }
 export function sampleEvent(
-  kind: DiscordEvent["kind"] = "schedule.completed",
+  kind: DiscordEvent['kind'] = 'schedule.completed',
 ): DiscordEvent {
   const status =
-    kind.includes("failed") || kind === "system.alert"
-      ? "error"
-      : kind.endsWith("skipped")
-        ? "warning"
-        : kind === "test"
-          ? "info"
-          : "success";
+    kind.includes('failed') || kind === 'system.alert'
+      ? 'error'
+      : kind.endsWith('skipped')
+        ? 'warning'
+        : kind === 'test'
+          ? 'info'
+          : 'success';
   return {
-    key: "preview",
+    key: 'preview',
     kind,
     status,
-    serviceId: "example-service-01",
-    serviceName: "Minecraft Demo",
-    scheduleName: "Daily backup",
-    action: "BACKUP",
-    occurredAt: "2026-12-15T12:00:00.000Z",
+    serviceId: 'example-service-01',
+    serviceName: 'Minecraft Demo',
+    scheduleName: 'Daily backup',
+    action: 'BACKUP',
+    occurredAt: '2026-12-15T12:00:00.000Z',
   };
 }

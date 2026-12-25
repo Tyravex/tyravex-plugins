@@ -7,7 +7,7 @@
     "apps/backend/src/plugins/auth-google",
     "apps/frontend/src/plugins/auth-google"
   ],
-  "snapshotSha256": "72713bcb4891dcae96b484cc3448cd357cd0a41678410e422e0672a84176abaa",
+  "snapshotSha256": "4feaaa8136ef1eefe1aadbfd84d1eced9af89c98aaba1deb36116f1194fb0cde",
   "files": [
     {
       "path": "apps/backend/src/plugins/auth-google/definition.ts",
@@ -35,7 +35,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/auth-google/entry.tsx",
-      "sha256": "8dada498bd835731302f6674bf0f26854bf1da5aac7aff5d5c8a72496a29fe8d"
+      "sha256": "496f1d973050a422a35790fea4e0fa4c32bf8399a05bea0a79f84c74eca326c2"
     },
     {
       "path": "apps/frontend/src/plugins/auth-google/locales/de.json",
@@ -56,6 +56,10 @@
     {
       "path": "apps/frontend/src/plugins/auth-google/plugin.manifest.json",
       "sha256": "41317be63960ec2adf0412ba2b2c7503b605e38161ec3613153ee67d11e61a6e"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-google/runtime/components/AuthProviderDetails.tsx",
+      "sha256": "d27320f9150a69de0edcd408067f8d2a620ad2bd8d543aa619da0d5c1a0e11d2"
     }
   ],
   "hostChecks": [

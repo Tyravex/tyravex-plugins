@@ -126,7 +126,16 @@
       "SERVICE_TRANSFER_COMPLETED": "Dienstübertragung abgeschlossen",
       "SERVICE_TRANSFER_CANCELLED": "Dienstübertragung abgebrochen",
       "SERVICE_TRANSFER_CANCEL_REQUESTED": "Abbruch der Dienstübertragung angefordert",
-      "SERVICE_TRANSFER_RESUME_REQUESTED": "Wiederaufnahme der Dienstübertragung angefordert"
+      "SERVICE_TRANSFER_RESUME_REQUESTED": "Wiederaufnahme der Dienstübertragung angefordert",
+      "SERVICE_DATABASE_OPERATION_REQUESTED": "Datenbankvorgang angefordert",
+      "SERVICE_DATABASE_OPERATION_COMPLETED": "Datenbankvorgang abgeschlossen",
+      "SERVICE_DATABASE_OPERATION_FAILED": "Datenbankvorgang fehlgeschlagen",
+      "SERVICE_DATABASE_OPERATION_REVIEWED": "Ergebnis des Datenbankvorgangs geprüft",
+      "SERVICE_DATABASE_IMPORT_UPLOADED": "Datenbankarchiv hochgeladen",
+      "SERVICE_DATABASE_BACKUP_DOWNLOADED": "Datenbanksicherung heruntergeladen",
+      "SERVICE_DATABASE_BACKUP_DELETED": "Datenbanksicherung gelöscht",
+      "SERVICE_DATABASE_SCHEDULE_UPDATED": "Datenbanksicherungszeitplan geändert",
+      "SERVICE_DATABASE_BACKUP_POLICY_UPDATED": "Datenbanksicherungslimits geändert"
     },
     "activityHistory": "Aktivitätsverlauf",
     "actorId": "Administrator-ID",

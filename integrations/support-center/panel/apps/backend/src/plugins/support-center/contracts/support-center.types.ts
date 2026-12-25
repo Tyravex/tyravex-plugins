@@ -8,16 +8,9 @@ export const SUPPORT_SCOPES = [
 ] as const;
 export type SupportScope = (typeof SUPPORT_SCOPES)[number];
 export type SupportTicketStatus =
-  | 'OPEN'
-  | 'IN_PROGRESS'
-  | 'RESOLVED'
-  | 'CLOSED';
+  'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED';
 export type SupportGrantStatus =
-  | 'PENDING'
-  | 'ACTIVE'
-  | 'REJECTED'
-  | 'REVOKED'
-  | 'EXPIRED';
+  'PENDING' | 'ACTIVE' | 'REJECTED' | 'REVOKED' | 'EXPIRED';
 
 export interface SupportMessage {
   internal?: boolean;

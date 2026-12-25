@@ -1,56 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
-import { DiscordStore, type StoredConnection } from '../storage/discord-store';
+import { DiscordStore } from '../storage/discord-store';
 import type { Prisma } from '@prisma/client';
 import type { DiscordEvent } from '../../contracts/types';
-import { eventAccess } from '../policy/discord-access';
+import { enqueueDiscordEvent } from './discord-enqueue';
 import { notificationEvent } from './notification-event';
 import { preserveDiscordOptIn } from './discord-preferences';
 @Injectable()
 export class DiscordFeed {
   constructor(private readonly store: DiscordStore) {}
-  private async enqueue(tx: Prisma.TransactionClient, event: DiscordEvent) {
-    if (event.serviceId) {
-      const service = await tx.service.findUnique({
-        where: { id: event.serviceId },
-        select: { name: true },
-      });
-      if (!service) return;
-      event = { ...event, serviceName: service.name.slice(0, 200) };
-    }
-    const fresh =
-      await tx.$executeRaw`INSERT INTO plugin_discord_notifications.seen(source_key) VALUES (${event.key}) ON CONFLICT DO NOTHING`;
-    if (!fresh) return;
-    let cursor: string | null = null;
-    // Page through every matching connection; a fixed recipient cap would lose events.
-    for (;;) {
-      const connections: StoredConnection[] = await tx.$queryRaw<
-        StoredConnection[]
-      >`SELECT * FROM plugin_discord_notifications.connections WHERE enabled=true AND ${event.kind}=ANY(events) AND (${event.serviceId ?? ''}=ANY(service_ids) OR (${event.kind}='system.alert' AND scope='admin')) AND (${cursor}::uuid IS NULL OR id>${cursor}::uuid) AND date_trunc('milliseconds',updated_at)<=${new Date(event.occurredAt)} ORDER BY id LIMIT 100`;
-      for (const connection of connections) {
-        try {
-          await eventAccess(tx, connection, event);
-        } catch (error) {
-          if (
-            error &&
-            typeof error === 'object' &&
-            'getStatus' in error &&
-            [403, 404].includes(
-              (error as { getStatus: () => number }).getStatus(),
-            )
-          )
-            continue;
-          throw error;
-        }
-        const budget = await tx.$queryRaw<
-          { count: bigint }[]
-        >`SELECT count(*) FROM plugin_discord_notifications.deliveries WHERE connection_id=${connection.id}::uuid AND created_at>=now()-interval '1 day'`;
-        if (Number(budget[0]?.count) >= 500) continue;
-        await tx.$executeRaw`INSERT INTO plugin_discord_notifications.deliveries(id,connection_id,source_key,event,connection_version) VALUES (${randomUUID()}::uuid,${connection.id}::uuid,${event.key},${JSON.stringify(event)}::jsonb,${connection.version}) ON CONFLICT(connection_id,source_key) DO NOTHING`;
-      }
-      if (connections.length < 100) break;
-      cursor = connections.at(-1)!.id;
-    }
+  private enqueue(tx: Prisma.TransactionClient, event: DiscordEvent) {
+    return enqueueDiscordEvent(tx, event);
   }
   async ingest() {
     if (!(await this.store.enabled())) return;

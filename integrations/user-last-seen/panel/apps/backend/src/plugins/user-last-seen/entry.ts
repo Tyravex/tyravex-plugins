@@ -21,7 +21,7 @@ export const backendPlugin: BackendPluginEntry = {
           const result = await service.page(
             { ...options, ...input },
             input.permissions,
-            input.loadUsers,
+            (tx, ids) => input.loadUsers(tx, ids),
           );
           return result
             ? { ...result, metadata: { userLastSeenEnabled: true } }

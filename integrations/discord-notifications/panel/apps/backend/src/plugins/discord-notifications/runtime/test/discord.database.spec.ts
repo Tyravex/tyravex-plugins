@@ -1,3 +1,4 @@
+import { enqueueDiscordEvent } from '../events/discord-enqueue';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { PrismaService } from '@/prisma/prisma.service';
 import { requireIntegrationDatabase } from '@/test/test-database.guard';
@@ -422,6 +423,26 @@ describe('Discord lifecycle and durable delivery on isolated PostgreSQL', () => 
     expect(state.connections[0].enabled).toBe(false);
     expect(state.history[0].status).toBe('CANCELLED');
   });
+  it('keeps per-connection daily budgets and authorization isolated within a batch', async () => {
+    const allowed = await create();
+    const full = await api.save(owner, { ...input(), name: 'Budget fixture' });
+    const event = {
+      key: 'quota-' + randomUUID(),
+      kind: 'schedule.completed' as const,
+      status: 'success' as const,
+      serviceId: service,
+      occurredAt: new Date().toISOString(),
+    };
+    await db.$executeRaw`INSERT INTO plugin_discord_notifications.deliveries(id,connection_id,source_key,event,connection_version) SELECT gen_random_uuid(),${full.id}::uuid,'budget-'||i,${JSON.stringify(event)}::jsonb,${full.version} FROM generate_series(1,500) AS i`;
+    // Same event settings with another account must never reuse the owner's authorization.
+    await db.$executeRaw`INSERT INTO plugin_discord_notifications.connections(id,user_id,name,scope,enabled,language,service_ids,events,template,encrypted_url) SELECT gen_random_uuid(),${other},'Denied fixture',scope,enabled,language,service_ids,events,template,encrypted_url FROM plugin_discord_notifications.connections WHERE id=${allowed.id}::uuid`;
+    event.occurredAt = new Date().toISOString();
+    await store.transaction((tx) => enqueueDiscordEvent(tx, event));
+    const deliveries = await db.$queryRaw<
+      { connection_id: string }[]
+    >`SELECT connection_id FROM plugin_discord_notifications.deliveries WHERE source_key=${event.key}`;
+    expect(deliveries).toEqual([{ connection_id: allowed.id }]);
+  });
   it('paginates fan-out beyond 500 recipients without dropping the remaining connections', async () => {
     const row = await create();
     // Bypass per-account creation quotas only to model a larger set of recipients in this owned fixture.
@@ -439,6 +460,7 @@ describe('Discord lifecycle and durable delivery on isolated PostgreSQL', () => 
           }),
       },
     });
+    const beforeQueries = db.getPerformanceSnapshot().queries.count;
     const feed = new DiscordFeed(store);
     await feed.ingest();
     await feed.ingest();
@@ -446,6 +468,9 @@ describe('Discord lifecycle and durable delivery on isolated PostgreSQL', () => 
       { count: bigint }[]
     >`SELECT count(*) FROM plugin_discord_notifications.deliveries`;
     expect(Number(count.count)).toBe(506);
+    expect(
+      db.getPerformanceSnapshot().queries.count - beforeQueries,
+    ).toBeLessThan(200);
     expect((await api.state(owner, 'personal')).hasMore).toBe(true);
     // Two feed transactions each have a 15-second database timeout. This verifies
     // pagination and authorization, not a five-second load-performance target.

@@ -126,7 +126,16 @@
       "SERVICE_TRANSFER_COMPLETED": "Service migration completed",
       "SERVICE_TRANSFER_CANCELLED": "Service migration cancelled",
       "SERVICE_TRANSFER_CANCEL_REQUESTED": "Service migration cancellation requested",
-      "SERVICE_TRANSFER_RESUME_REQUESTED": "Service migration recovery requested"
+      "SERVICE_TRANSFER_RESUME_REQUESTED": "Service migration recovery requested",
+      "SERVICE_DATABASE_OPERATION_REQUESTED": "Database operation requested",
+      "SERVICE_DATABASE_OPERATION_COMPLETED": "Database operation completed",
+      "SERVICE_DATABASE_OPERATION_FAILED": "Database operation failed",
+      "SERVICE_DATABASE_OPERATION_REVIEWED": "Database operation outcome reviewed",
+      "SERVICE_DATABASE_IMPORT_UPLOADED": "Database archive uploaded",
+      "SERVICE_DATABASE_BACKUP_DOWNLOADED": "Database backup downloaded",
+      "SERVICE_DATABASE_BACKUP_DELETED": "Database backup deleted",
+      "SERVICE_DATABASE_SCHEDULE_UPDATED": "Database backup schedule changed",
+      "SERVICE_DATABASE_BACKUP_POLICY_UPDATED": "Database backup limits changed"
     },
     "activityHistory": "Activity history",
     "actorId": "Actor ID",

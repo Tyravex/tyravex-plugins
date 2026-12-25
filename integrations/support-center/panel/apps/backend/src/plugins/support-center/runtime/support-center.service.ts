@@ -15,12 +15,9 @@ import {
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { supportAccessStaffWhere } from './access/support-staff.policy';
-import type { Prisma } from '@prisma/client';
+
 import { PrismaService } from '@/prisma/prisma.service';
-import type {
-  SupportTicket,
-  SupportGrant,
-} from '@/plugins/support-center/contracts';
+import type { SupportGrant } from '@/plugins/support-center/contracts';
 import { ServiceWorkspaceBroker } from '@/modules/services/workspace/service-workspace.broker';
 import type {
   CreateSupportTicketDto,

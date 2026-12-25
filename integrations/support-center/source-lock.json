@@ -7,7 +7,7 @@
     "apps/backend/src/plugins/support-center",
     "apps/frontend/src/plugins/support-center"
   ],
-  "snapshotSha256": "0177a81988cd082a0bb0ed6d31e959e3eadbb606e762871e59dd5da3d1a41dba",
+  "snapshotSha256": "472ba4b898f4a478ea3579fd20c4da54dceef23d3e3a8cc49b3e0c702c690017",
   "files": [
     {
       "path": "apps/backend/src/plugins/support-center/contracts/index.ts",
@@ -15,7 +15,7 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/contracts/support-center.types.ts",
-      "sha256": "2e6343b1f666ace473bba719710749dcc7c54e9bbe85552de54e611793b094b0"
+      "sha256": "2e6dfee6008d45c8b1c4111766ed04f0acce6b2e08caac97ab30b1eacd14927e"
     },
     {
       "path": "apps/backend/src/plugins/support-center/contracts/support-notification.types.ts",
@@ -103,7 +103,7 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/access/test/support-consent.service.spec.ts",
-      "sha256": "81a7a1ff58950e989c9afc46715440c2b8c55c8f4d181a8547414294a2393bcb"
+      "sha256": "17cf0a0408cdfe9919ffa3e2c83b205dc76c56d7d1a47e312df5524633b4795e"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/mutations/support-mutation.service.ts",
@@ -147,7 +147,7 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/support-center.service.ts",
-      "sha256": "2000ff2843762c03404f289495c54b2a0af8d9883667aa95984edfe1d5a333d8"
+      "sha256": "06402e6f4b01e58ae2c606d15d75e6db346d43cf87717d91d0102ba8a524853d"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/support-context.ts",
@@ -155,11 +155,11 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/test/support-center.http.spec.ts",
-      "sha256": "aae3bbfe2255d0cfe68ed5e6c9d28bc3186645fd41de8a305ccd8a62ea90e1be"
+      "sha256": "7a6e85c5837ae98daa388a5098df3f81b30bbfae4cfe2abeea933287e4e5c3c7"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/test/support-center.service.spec.ts",
-      "sha256": "51038369e909c390a29ff458f450fb19a9ab61a648cea95d94507348779d7dd9"
+      "sha256": "7ac6643d58c18f407ae22efe132b49bab5026a329f59ae0dac0be0878ebf1a8a"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/workflow/support-status.policy.ts",
@@ -175,7 +175,7 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/workflow/support-workflow.dto.ts",
-      "sha256": "af64e817d437966685a49f87f8f5d2912e0e90ad07934d0d2fd6d58eb1dbcc45"
+      "sha256": "5dd59d1f14b99617d9b2f37afaae6c3c94637bfe73eab12a52c6bca3d0f4c878"
     },
     {
       "path": "apps/backend/src/plugins/support-center/runtime/workflow/support-workflow.policy.ts",
@@ -191,11 +191,11 @@
     },
     {
       "path": "apps/backend/src/plugins/support-center/test/support-role-management.spec.ts",
-      "sha256": "cc2787a74d7b6a707d12bf360ca85fd2ff5824ebb0df8592143e32cfe2fb9e77"
+      "sha256": "e51ebd8edc0a96b283887af32e87b650757fbe2b3fe1001a53be355d06e7e9a2"
     },
     {
       "path": "apps/backend/src/plugins/support-center/test/support-role-templates.spec.ts",
-      "sha256": "7becd3fb13005992e07a955cd32788c4a279ed445ea4661481fa979023b9fe3d"
+      "sha256": "55a28f2d931142c2f1b6ddeab6bc1d45e3def8fa4d48e2e2d16dffa2d6be8da4"
     },
     {
       "path": "apps/frontend/src/plugins/support-center/contracts/index.ts",
@@ -279,7 +279,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/support-center/runtime/components/ServiceSupportAccessBanner.tsx",
-      "sha256": "b66f8b834a7fd9a402323363d2410d9c5d75c156caae640bc7fc302937c70bfd"
+      "sha256": "10454da18e5fb1f2c9676423dc55651c9a4813256c93c90bd2e8c2c51ff8a27f"
     },
     {
       "path": "apps/frontend/src/plugins/support-center/runtime/components/ServiceSupportAction.tsx",
@@ -319,7 +319,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/support-center/runtime/components/SupportPluginCard.tsx",
-      "sha256": "5109b015b2bc8caf0b5cf3cffc68c781d8c5d24589e7596df1f85562dccd4229"
+      "sha256": "8e79ad06a46a9ee4534f31013e906fe6b2598d44691577338a0896b8929ad551"
     },
     {
       "path": "apps/frontend/src/plugins/support-center/runtime/components/SupportQueueFilters.tsx",
@@ -518,6 +518,14 @@
     {
       "path": "scripts/plugins/composition.cjs",
       "contains": "function review("
+    },
+    {
+      "path": "apps/frontend/src/shared/lib/state/useScopedState.ts",
+      "contains": "export function useScopedState"
+    },
+    {
+      "path": "apps/frontend/src/shared/lib/state/useRequestScope.ts",
+      "contains": "export function useRequestScope"
     }
   ]
 }

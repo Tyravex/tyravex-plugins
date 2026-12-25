@@ -1,8 +1,12 @@
+import { useScopedState } from "@/shared/lib/state/useScopedState";
+import { useRequestScope } from "@/shared/lib/state/useRequestScope";
 import { pluginCompatibility } from "@/features/plugins/sdk/compatibility";
-import { resolvePluginPresentation, type NativeMarketplacePlugin } from "@shared/types";
+import {
+  resolvePluginPresentation,
+  type NativeMarketplacePlugin,
+} from "@shared/types";
 import { useSupportPublication } from "../hooks/useSupportPublication";
 import { newerNativeVersion } from "../lib/nativePluginVersions";
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Headset, Eye, Download } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -35,22 +39,15 @@ export function SupportPluginCard({
   const actor = useAuthStore((state) => state.user);
   const session = useAuthStore((state) => state.sessionVersion);
   const scope = `${actor?.id}:${session}`;
-  const currentScope = useRef(scope);
-  currentScope.current = scope;
-  const [action, setAction] = useState<
+  const currentScope = useRequestScope(scope);
+  const [action, setAction] = useScopedState<
     "install" | "uninstall" | "upgrade" | null
-  >(null);
-  const [confirmation, setConfirmation] = useState("");
-  const [deleteData, setDeleteData] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    setAction(null);
-    setConfirmation("");
-    setDeleteData(false);
-    setBusy(false);
-    setError("");
-  }, [scope]);
+  >([scope], null);
+  const [confirmation, setConfirmation] = useScopedState([scope], "");
+  const [deleteData, setDeleteData] = useScopedState([scope], false);
+  const [busy, setBusy] = useScopedState([scope], false);
+  const [error, setError] = useScopedState([scope], "");
+
   const query = useQuery({
     queryKey: ["local-plugins", actor?.id],
     queryFn: supportCenterApi.localCatalog,
@@ -71,7 +68,9 @@ export function SupportPluginCard({
   );
   const availableVersion =
     plugin?.manifest.version ?? published?.compiledVersion ?? null;
-  const manage = pluginCompatibility(supportCenterPlugin.compatibility).compatible && !!actor?.permissions.includes("plugin:manage");
+  const manage =
+    pluginCompatibility(supportCenterPlugin.compatibility).compatible &&
+    !!actor?.permissions.includes("plugin:manage");
   const run = async (operation: () => Promise<unknown>) => {
     if (busy) return;
     const requestScope = scope;

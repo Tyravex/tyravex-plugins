@@ -1,3 +1,4 @@
+import { testMatch } from '@/common/test/matchers';
 import {
   INestApplication,
   UnauthorizedException,
@@ -13,7 +14,7 @@ import { SupportConsentService } from '../access/support-consent.service';
 import { SupportRateLimitException } from '../mutations/support-rate-limit.exception';
 
 describe('support ticket HTTP input boundaries', () => {
-  let app: INestApplication;
+  let app: INestApplication<import('node:http').Server>;
   let authenticated = true;
   const id = '11111111-1111-4111-8111-111111111111';
   const service = {
@@ -34,13 +35,16 @@ describe('support ticket HTTP input boundaries', () => {
     })
       .overrideGuard(JwtAuthGuard)
       .useValue({
-        canActivate: (context: any) => {
+        canActivate: (context: import('@nestjs/common').ExecutionContext) => {
           if (!authenticated) throw new UnauthorizedException();
-          context.switchToHttp().getRequest().user = {
-            id: 7,
-            username: 'client',
-            permissions: [],
-          };
+          context
+            .switchToHttp()
+            .getRequest<import('express').Request & { user: unknown }>().user =
+            {
+              id: 7,
+              username: 'client',
+              permissions: [],
+            };
           return true;
         },
       })
@@ -85,7 +89,7 @@ describe('support ticket HTTP input boundaries', () => {
     expect(service.grantToAssignee).toHaveBeenCalledWith(
       id,
       { id: 7, username: 'client', permissions: [] },
-      expect.objectContaining(body),
+      testMatch.objectContaining(body),
       undefined,
     );
   });
@@ -109,7 +113,7 @@ describe('support ticket HTTP input boundaries', () => {
       .expect(201);
     expect(service.create).toHaveBeenCalledWith(
       { id: 7, username: 'client', permissions: [] },
-      expect.objectContaining(body),
+      testMatch.objectContaining(body),
       undefined,
     );
   });
@@ -130,8 +134,8 @@ describe('support ticket HTTP input boundaries', () => {
       retryAfter: 45,
     });
     expect(service.create).toHaveBeenCalledWith(
-      expect.objectContaining({ id: 7 }),
-      expect.anything(),
+      testMatch.objectContaining({ id: 7 }),
+      testMatch.anything(),
       id,
     );
   });

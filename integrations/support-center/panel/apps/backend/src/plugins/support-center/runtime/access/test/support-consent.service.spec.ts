@@ -1,3 +1,5 @@
+import { asyncFixture } from '@/common/test/async-fixture';
+import { testMatch } from '@/common/test/matchers';
 import { SupportConsentService } from '../support-consent.service';
 
 describe('owner-initiated support consent', () => {
@@ -8,43 +10,66 @@ describe('owner-initiated support consent', () => {
     scopes: ['status', 'files:read'],
     durationMinutes: 30,
   };
-  let tx: any;
+  let tx: ReturnType<typeof createTxFixture>;
   let service: SupportConsentService;
-  let ticket: any;
+  let ticket: ReturnType<typeof createTicketFixture>;
   let assigned: number;
-  let current: any[];
-  beforeEach(() => {
-    ticket = {
+  let current: { id: string }[];
+
+  function createTxFixture() {
+    return {
+      $queryRaw: jest
+        .fn<Promise<unknown>, [TemplateStringsArray, ...unknown[]]>()
+        .mockImplementation(
+          asyncFixture((parts: TemplateStringsArray) => {
+            const sql = parts.join('');
+            if (sql.includes('FROM "Plugin"')) return [{ id: 'plugin' }];
+            if (sql.includes('plugin_support_center.migrations'))
+              return [{ ready: true }];
+            if (sql.includes('SELECT t.id::text')) return [ticket];
+            if (sql.includes('SELECT status FROM'))
+              return [{ status: ticket.status }];
+            if (sql.includes('assigned_staff_id'))
+              return [{ staffId: assigned }];
+            if (sql.includes('FROM plugin_support_center.grants'))
+              return current;
+            if (sql.includes('SELECT COALESCE(t.service_id'))
+              return [{ serviceId: 'service', serviceName: 'Bot', ownerId: 1 }];
+            return [];
+          }),
+        ),
+      $executeRaw: jest.fn<
+        Promise<unknown>,
+        [TemplateStringsArray, ...unknown[]]
+      >(),
+      user: { findFirst: jest.fn().mockResolvedValue({ username: 'admin4' }) },
+      notification: {
+        create: jest.fn<Promise<unknown>, [{ data: { content: string } }]>(),
+      },
+    };
+  }
+  function createTicketFixture() {
+    return {
       id: 'ticket',
       serviceId: 'service',
       ownerId: 1,
       currentOwnerId: 1,
       status: 'IN_PROGRESS',
     };
+  }
+  beforeEach(() => {
+    ticket = createTicketFixture();
     assigned = 4;
     current = [];
-    tx = {
-      $queryRaw: jest.fn().mockImplementation((parts: TemplateStringsArray) => {
-        const sql = parts.join('');
-        if (sql.includes('FROM "Plugin"')) return [{ id: 'plugin' }];
-        if (sql.includes('plugin_support_center.migrations'))
-          return [{ ready: true }];
-        if (sql.includes('SELECT t.id::text')) return [ticket];
-        if (sql.includes('SELECT status FROM'))
-          return [{ status: ticket.status }];
-        if (sql.includes('assigned_staff_id')) return [{ staffId: assigned }];
-        if (sql.includes('FROM plugin_support_center.grants')) return current;
-        if (sql.includes('SELECT COALESCE(t.service_id'))
-          return [{ serviceId: 'service', serviceName: 'Bot', ownerId: 1 }];
-        return [];
-      }),
-      $executeRaw: jest.fn(),
-      user: { findFirst: jest.fn().mockResolvedValue({ username: 'admin4' }) },
-      notification: { create: jest.fn() },
-    };
+    tx = createTxFixture();
     service = new SupportConsentService({
-      run: (_actor: any, _action: any, _payload: any, fn: any) => fn(tx),
-    } as any);
+      run: (
+        _actor: any,
+        _action: any,
+        _payload: any,
+        fn: (transaction: typeof tx) => unknown,
+      ) => fn(tx),
+    } as unknown as ConstructorParameters<typeof SupportConsentService>[0]);
   });
   it('lets the current owner grant only the displayed assignee scoped, expiring access', async () => {
     await expect(
@@ -58,14 +83,14 @@ describe('owner-initiated support consent', () => {
       'ACCESS_GRANTED_BY_OWNER',
     );
     expect(tx.notification.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({ userId: 4 }),
+      data: testMatch.objectContaining({ userId: 4 }),
     });
     expect(tx.user.findFirst).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: expect.objectContaining({
+      testMatch.objectContaining({
+        where: testMatch.objectContaining({
           id: 4,
           isActive: true,
-          AND: expect.any(Array),
+          AND: testMatch.any(Array),
         }),
       }),
     );

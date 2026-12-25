@@ -1,13 +1,13 @@
-import { Injectable } from "@nestjs/common";
-import { decryptSecuritySecret } from "@/infrastructure/security/secret-vault";
+import { Injectable } from '@nestjs/common';
+import { decryptSecuritySecret } from '@/infrastructure/security/secret-vault';
 import {
   DiscordStore,
   type StoredConnection,
   type StoredDelivery,
-} from "../storage/discord-store";
-import { eventAccess } from "../policy/discord-access";
-import { renderMessage } from "../../contracts/template";
-import { DiscordTransport, type TransportResult } from "./discord-transport";
+} from '../storage/discord-store';
+import { eventAccess } from '../policy/discord-access';
+import { renderMessage } from '../../contracts/template';
+import { DiscordTransport, type TransportResult } from './discord-transport';
 @Injectable()
 export class DiscordDispatcher {
   constructor(
@@ -57,7 +57,7 @@ export class DiscordDispatcher {
       }
       let result: TransportResult;
       try {
-        if (!connection?.enabled) throw Error("disabled");
+        if (!connection?.enabled) throw Error('disabled');
         await eventAccess(tx, connection, row.event);
       } catch {
         await tx.$executeRaw`UPDATE plugin_discord_notifications.deliveries SET status='CANCELLED',code='ACCESS_REVOKED',finished_at=now() WHERE id=${claimed}::uuid`;
@@ -78,15 +78,15 @@ export class DiscordDispatcher {
             connection.template,
             row.event,
             connection.language,
-            branding?.panelName ?? "Tyravex",
+            branding?.panelName ?? 'Tyravex',
           ),
         );
       } catch {
-        result = { status: "FAILED", code: "CONFIGURATION_INVALID" };
+        result = { status: 'FAILED', code: 'CONFIGURATION_INVALID' };
       }
-      if (result.status === "PENDING" && row.attempts >= 5)
-        result = { status: "FAILED", code: "RATE_LIMIT_EXHAUSTED" };
-      if (result.status === "PENDING")
+      if (result.status === 'PENDING' && row.attempts >= 5)
+        result = { status: 'FAILED', code: 'RATE_LIMIT_EXHAUSTED' };
+      if (result.status === 'PENDING')
         await tx.$executeRaw`UPDATE plugin_discord_notifications.deliveries SET status='PENDING',code=${result.code},due_at=now()+make_interval(secs=>${result.retrySeconds ?? 60}::double precision) WHERE id=${claimed}::uuid`;
       else
         await tx.$executeRaw`UPDATE plugin_discord_notifications.deliveries SET status=${result.status},code=${result.code},finished_at=now() WHERE id=${claimed}::uuid`;

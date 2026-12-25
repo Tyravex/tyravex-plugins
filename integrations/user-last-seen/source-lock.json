@@ -7,7 +7,7 @@
     "apps/backend/src/plugins/user-last-seen",
     "apps/frontend/src/plugins/user-last-seen"
   ],
-  "snapshotSha256": "82b18c08ef31a731bba592c5c81edb4406a833aa2d247d7de660bc6ef2517b92",
+  "snapshotSha256": "178046f979878c279e06ebd6f6284a0b343de064a292da89aeaf2a5b644e4713",
   "files": [
     {
       "path": "apps/backend/src/plugins/user-last-seen/contracts/index.ts",
@@ -23,7 +23,7 @@
     },
     {
       "path": "apps/backend/src/plugins/user-last-seen/entry.ts",
-      "sha256": "e588dfece81f004eb4ab30c9ccc38dbf5b60186a84d01734dd46306d38f0dc7f"
+      "sha256": "10632d49c7fb413b9f6558218c83b770b04d8f3ec37d69f84b78175cbe6ed474"
     },
     {
       "path": "apps/backend/src/plugins/user-last-seen/manifest.ts",
@@ -131,7 +131,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/runtime/components/UserLastSeenPluginCard.tsx",
-      "sha256": "8ce22d2f5cdf76ef48b8b67a85e9ec7cd59f74cf9cf42c0b8b051e51dcd5f4ff"
+      "sha256": "288332b9793daa7cadd533b58d2fb7c0cafe959898bb93c253cebbbf0515256d"
     },
     {
       "path": "apps/frontend/src/plugins/user-last-seen/runtime/components/UserLastSeenPreview.tsx",
@@ -214,6 +214,14 @@
     {
       "path": "scripts/plugins/composition.cjs",
       "contains": "function review("
+    },
+    {
+      "path": "apps/frontend/src/shared/lib/state/useScopedState.ts",
+      "contains": "export function useScopedState"
+    },
+    {
+      "path": "apps/frontend/src/shared/lib/state/useRequestScope.ts",
+      "contains": "export function useRequestScope"
     }
   ]
 }

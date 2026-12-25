@@ -78,7 +78,17 @@
       "service_minecraft_worlds_view": "Minecraft-Welten anzeigen",
       "service_minecraft_configuration_view": "Minecraft-Konfiguration und MOTD anzeigen",
       "service_minecraft_diagnostics_view": "Minecraft-Diagnose anzeigen",
-      "service_minecraft_extensions_view": "Minecraft-Mods und -Plugins anzeigen"
+      "service_minecraft_extensions_view": "Minecraft-Mods und -Plugins anzeigen",
+      "service_databases_delete": "Datenbanken löschen",
+      "service_databases_data_view": "Datenbankinhalte ansehen",
+      "service_databases_export": "Datenbanken exportieren",
+      "service_databases_import": "Datenbankarchive importieren",
+      "service_databases_backups_view": "Datenbanksicherungen und Verlauf ansehen",
+      "service_databases_backups_create": "Datenbanksicherungen erstellen",
+      "service_databases_backups_download": "Datenbanksicherungen herunterladen",
+      "service_databases_backups_restore": "Datenbanksicherungen wiederherstellen",
+      "service_databases_backups_delete": "Datenbanksicherungen löschen",
+      "service_databases_backups_manage": "Zeitpläne für Datenbanksicherungen verwalten"
     },
     "receivedCount_one": "{{count}} ausstehend",
     "receivedCount_other": "{{count}} ausstehend",

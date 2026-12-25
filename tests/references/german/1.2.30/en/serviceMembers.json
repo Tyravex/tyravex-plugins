@@ -78,7 +78,17 @@
       "service_minecraft_worlds_view": "View Minecraft worlds",
       "service_minecraft_configuration_view": "View Minecraft configuration and MOTD",
       "service_minecraft_diagnostics_view": "View Minecraft diagnostics",
-      "service_minecraft_extensions_view": "View Minecraft mods and plugins"
+      "service_minecraft_extensions_view": "View Minecraft mods and plugins",
+      "service_databases_delete": "Delete databases",
+      "service_databases_data_view": "Browse database data",
+      "service_databases_export": "Export databases",
+      "service_databases_import": "Import database archives",
+      "service_databases_backups_view": "View database backups and history",
+      "service_databases_backups_create": "Create database backups",
+      "service_databases_backups_download": "Download database backups",
+      "service_databases_backups_restore": "Restore database backups",
+      "service_databases_backups_delete": "Delete database backups",
+      "service_databases_backups_manage": "Manage database backup schedules"
     },
     "receivedCount_one": "{{count}} pending",
     "receivedCount_other": "{{count}} pending",

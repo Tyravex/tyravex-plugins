@@ -7,7 +7,7 @@
     "apps/backend/src/plugins/auth-discord",
     "apps/frontend/src/plugins/auth-discord"
   ],
-  "snapshotSha256": "2f93a8e9a083e067149b443f587f99dd90e67e83230ca5a390fc48e61bdd61a8",
+  "snapshotSha256": "39695441fa9082a197e8d772e77989b1bdfbea9d29c147a632524cac550af408",
   "files": [
     {
       "path": "apps/backend/src/plugins/auth-discord/definition.ts",
@@ -35,7 +35,7 @@
     },
     {
       "path": "apps/frontend/src/plugins/auth-discord/entry.tsx",
-      "sha256": "751a2560e25d3e9f4ce3112d2265f4bbca882fb79d99fe600117c5b7a74eb1b2"
+      "sha256": "496f1d973050a422a35790fea4e0fa4c32bf8399a05bea0a79f84c74eca326c2"
     },
     {
       "path": "apps/frontend/src/plugins/auth-discord/locales/de.json",
@@ -56,6 +56,10 @@
     {
       "path": "apps/frontend/src/plugins/auth-discord/plugin.manifest.json",
       "sha256": "09cd221ca304fca0d9589ca7c3b2b196ad2f5b1d41ec1b1d8022b790cfa7f4aa"
+    },
+    {
+      "path": "apps/frontend/src/plugins/auth-discord/runtime/components/AuthProviderDetails.tsx",
+      "sha256": "03fef4b882adaaa5c3b76b567eedf847221b4fcbe353a63aee401eb9855f37a0"
     }
   ],
   "hostChecks": [

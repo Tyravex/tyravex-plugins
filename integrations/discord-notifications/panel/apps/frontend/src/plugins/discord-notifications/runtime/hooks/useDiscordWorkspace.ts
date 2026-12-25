@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useScopedState } from "@/shared/lib/state/useScopedState";
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/app/store/auth.store";
 import { useTranslation } from "react-i18next";
@@ -67,13 +68,19 @@ export function useDiscordWorkspace(
     history: [],
     hasMore: false,
   });
-  const [selected, setSelected] = useState<string>(""),
-    [draft, setDraft] = useState<Connection | null>(null),
-    [url, setUrl] = useState(""),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState(""),
-    [notice, setNotice] = useState(""),
-    [page, setPage] = useState(1);
+  const [selected, setSelected] = useScopedState<string>(
+      [sessionKey, scope],
+      "",
+    ),
+    [draft, setDraft] = useScopedState<Connection | null>(
+      [sessionKey, scope],
+      null,
+    ),
+    [url, setUrl] = useScopedState([sessionKey, scope], ""),
+    [busy, setBusy] = useScopedState([sessionKey, scope], false),
+    [error, setError] = useScopedState([sessionKey, scope], ""),
+    [notice, setNotice] = useScopedState([sessionKey, scope], ""),
+    [page, setPage] = useScopedState([sessionKey, scope], 1);
   const queryKey = ["discord-workspace", sessionKey, scope, page];
   const query = useQuery({
     queryKey,
@@ -102,14 +109,7 @@ export function useDiscordWorkspace(
     const state = useAuthStore.getState();
     return `${state.user?.id}:${state.sessionVersion}` === sessionKey;
   };
-  useEffect(() => {
-    setDraft(null);
-    setUrl("");
-    setSelected("");
-    setError("");
-    setNotice("");
-    setPage(1);
-  }, [sessionKey, scope]);
+
   const select = (id: string) =>
     guard.requestAction(() => {
       setSelected(id);

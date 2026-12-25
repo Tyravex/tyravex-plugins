@@ -1,9 +1,13 @@
+import { useScopedState } from "@/shared/lib/state/useScopedState";
+import { useRequestScope } from "@/shared/lib/state/useRequestScope";
 import { pluginCompatibility } from "@/features/plugins/sdk/compatibility";
-import { useEffect, useRef, useState } from "react";
 import { Clock3, Eye, Download } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { USER_LAST_SEEN_PLUGIN_ID } from "@/plugins/user-last-seen/contracts";
-import { resolvePluginPresentation, type NativeMarketplacePlugin } from "@shared/types";
+import {
+  resolvePluginPresentation,
+  type NativeMarketplacePlugin,
+} from "@shared/types";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@/app/store/auth.store";
 import { Modal } from "@/shared/ui/Modal";
@@ -23,10 +27,11 @@ export function UserLastSeenPluginCard({
   const session = useAuthStore((state) => state.sessionVersion);
   const client = useQueryClient();
   const scope = `${actor?.id}:${session}`;
-  const currentScope = useRef(scope);
-  currentScope.current = scope;
+  const currentScope = useRequestScope(scope);
   const canRead = !!actor?.permissions.includes("plugin:read");
-  const canManage = pluginCompatibility(userLastSeenPlugin.compatibility).compatible && !!actor?.permissions.includes("plugin:manage");
+  const canManage =
+    pluginCompatibility(userLastSeenPlugin.compatibility).compatible &&
+    !!actor?.permissions.includes("plugin:manage");
   const canDelete = !!actor?.permissions.includes("plugin:delete");
   const query = useQuery({
     queryKey: ["local-plugins", actor?.id],
@@ -48,22 +53,15 @@ export function UserLastSeenPluginCard({
       userLastSeenPlugin.presentation,
     userLastSeenPlugin,
   );
-  const [dialog, setDialog] = useState<
+  const [dialog, setDialog] = useScopedState<
     "preview" | "install" | "uninstall" | null
-  >(null);
-  const [confirmation, setConfirmation] = useState("");
-  const [deleteData, setDeleteData] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
-  const [changed, setChanged] = useState(false);
-  useEffect(() => {
-    setDialog(null);
-    setConfirmation("");
-    setDeleteData(false);
-    setBusy(false);
-    setError(false);
-    setChanged(false);
-  }, [scope]);
+  >([scope], null);
+  const [confirmation, setConfirmation] = useScopedState([scope], "");
+  const [deleteData, setDeleteData] = useScopedState([scope], false);
+  const [busy, setBusy] = useScopedState([scope], false);
+  const [error, setError] = useScopedState([scope], false);
+  const [changed, setChanged] = useScopedState([scope], false);
+
   const open = (value: typeof dialog) => {
     setConfirmation("");
     setDeleteData(false);
@@ -95,7 +93,13 @@ export function UserLastSeenPluginCard({
   return (
     <section className="space-y-4 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 to-surface p-5">
       <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
-        {t(publication?.publishedVersion ? "published" : publication ? "publicationUnknown" : "local")}
+        {t(
+          publication?.publishedVersion
+            ? "published"
+            : publication
+              ? "publicationUnknown"
+              : "local",
+        )}
       </p>
       <div className="flex flex-wrap items-start gap-4">
         <span className="rounded-2xl bg-primary/15 p-4 text-primary">

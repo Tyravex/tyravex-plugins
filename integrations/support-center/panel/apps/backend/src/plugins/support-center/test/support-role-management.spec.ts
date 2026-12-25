@@ -1,39 +1,74 @@
+import { testMatch } from '@/common/test/matchers';
 import { SupportRoleManagementService as PluginRoleManagementService } from '../lifecycle/support-role-management.service';
 import { RbacService } from '@/rbac/rbac.service';
 
 describe('plugin-managed role ownership', () => {
-  let tx: any;
-  let prisma: any;
+  let tx: Omit<ReturnType<typeof createTxFixture>, 'role'> & {
+    role: ReturnType<typeof createTxFixture>['role'] & { update?: jest.Mock };
+    permission?: { upsert: jest.Mock };
+    rbacSettings?: { findUnique: jest.Mock };
+  };
+  let prisma: ReturnType<typeof createPrismaFixture>;
   let service: PluginRoleManagementService;
-  beforeEach(() => {
-    tx = {
-      $queryRaw: jest.fn(),
-      $executeRaw: jest.fn().mockResolvedValue(1),
+
+  function createTxFixture() {
+    return {
+      $queryRaw: jest.fn<
+        Promise<unknown>,
+        [TemplateStringsArray, ...unknown[]]
+      >(),
+      $executeRaw: jest
+        .fn<Promise<unknown>, [TemplateStringsArray, ...unknown[]]>()
+        .mockResolvedValue(1),
       $executeRawUnsafe: jest.fn(),
       role: { findUnique: jest.fn(), findMany: jest.fn() },
       adminAuditLog: { create: jest.fn() },
     };
-    prisma = {
+  }
+  function createPrismaFixture() {
+    return {
       role: { findMany: jest.fn() },
-      $transaction: jest.fn().mockImplementation((fn) => fn(tx)),
+      $transaction: jest.fn((fn: (transaction: typeof tx) => unknown) =>
+        fn(tx),
+      ),
     };
-    service = new PluginRoleManagementService(prisma);
+  }
+  beforeEach(() => {
+    tx = createTxFixture();
+    prisma = createPrismaFixture();
+    service = new PluginRoleManagementService(
+      prisma as unknown as ConstructorParameters<
+        typeof PluginRoleManagementService
+      >[0],
+    );
   });
   it('protects a bound role even when the plugin is disabled', async () => {
     tx.$queryRaw
       .mockResolvedValueOnce([{ status: 'DISABLED' }])
       .mockResolvedValueOnce([{ name: 'plugin_support_center.managed_roles' }])
       .mockResolvedValueOnce([{ roleId: 'owned' }]);
-    await expect(service.assertMutable(tx, 'owned', 'DELETE')).rejects.toThrow(
-      'PLUGIN_ROLE_DELETE_PROTECTED',
-    );
+    await expect(
+      service.assertMutable(
+        tx as unknown as Parameters<
+          PluginRoleManagementService['assertMutable']
+        >[0],
+        'owned',
+        'DELETE',
+      ),
+    ).rejects.toThrow('PLUGIN_ROLE_DELETE_PROTECTED');
   });
   it('does not infer ownership from a role name or take over an older installation', async () => {
     tx.$queryRaw
       .mockResolvedValueOnce([{ status: 'INSTALLED' }])
       .mockResolvedValueOnce([{ name: null }]);
     await expect(
-      service.assertMutable(tx, 'custom-support', 'DELETE'),
+      service.assertMutable(
+        tx as unknown as Parameters<
+          PluginRoleManagementService['assertMutable']
+        >[0],
+        'custom-support',
+        'DELETE',
+      ),
     ).resolves.toBeUndefined();
     expect(tx.$executeRaw).not.toHaveBeenCalled();
     expect(tx.$executeRawUnsafe).not.toHaveBeenCalled();
@@ -90,7 +125,7 @@ describe('plugin-managed role ownership', () => {
     });
     expect(tx.permission.upsert).toHaveBeenCalledTimes(2);
     expect(tx.permission.upsert).not.toHaveBeenCalledWith(
-      expect.objectContaining({ where: { name: 'support:access' } }),
+      testMatch.objectContaining({ where: { name: 'support:access' } }),
     );
     expect(tx).not.toHaveProperty('userRole');
   });
@@ -120,13 +155,13 @@ describe('plugin-managed role ownership', () => {
       protected: true,
     });
     expect(tx.$executeRawUnsafe).toHaveBeenCalledWith(
-      expect.stringContaining(
+      testMatch.stringContaining(
         'CREATE TABLE plugin_support_center.managed_roles',
       ),
     );
     expect(tx.role).not.toHaveProperty('update');
     expect(tx.adminAuditLog.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({
+      data: testMatch.objectContaining({
         actorId: 7,
         action: 'PLUGIN_ROLE_BOUND',
         targetId: 'role',
@@ -140,7 +175,10 @@ describe('plugin-managed role ownership', () => {
         .mockRejectedValue(new Error('PLUGIN_ROLE_DELETE_PROTECTED')),
     };
     const roleTx = {
-      $queryRaw: jest.fn(),
+      $queryRaw: jest.fn<
+        Promise<unknown>,
+        [TemplateStringsArray, ...unknown[]]
+      >(),
       role: {
         findUnique: jest.fn().mockResolvedValue({ name: 'Support' }),
         delete: jest.fn(),
@@ -148,7 +186,10 @@ describe('plugin-managed role ownership', () => {
       },
     };
     const rbac = new RbacService(
-      { $transaction: (fn: any) => fn(roleTx) } as never,
+      {
+        $transaction: (fn: (transaction: typeof roleTx) => unknown) =>
+          fn(roleTx),
+      } as never,
       policy as never,
     );
     await expect(rbac.deleteRole('owned', 1)).rejects.toThrow(

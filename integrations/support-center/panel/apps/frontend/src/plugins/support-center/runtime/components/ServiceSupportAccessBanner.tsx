@@ -27,7 +27,7 @@ export function ServiceSupportAccessBanner({
     retry: false,
     refetchInterval: (query) => (query.state.error ? false : 10000),
   });
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
   const [busy, setBusy] = useState("");
   const [error, setError] = useState(false);
   useEffect(() => {

@@ -1,5 +1,5 @@
+import { useScopedState } from "@/shared/lib/state/useScopedState";
 import { Bell, Eye, Settings2, Download } from "lucide-react";
-import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/app/store/auth.store";
 import { nativePluginsApi } from "@/features/plugins/native/nativePlugins";
@@ -14,17 +14,12 @@ export function DiscoveryCard() {
   const actor = useAuthStore((s) => s.user),
     session = useAuthStore((s) => s.sessionVersion),
     client = useQueryClient();
-  const [dialog, setDialog] = useState(false),
-    [confirmation, setConfirmation] = useState(""),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState(false);
   const scope = `${actor?.id}:${session}`;
-  useEffect(() => {
-    setDialog(false);
-    setConfirmation("");
-    setBusy(false);
-    setError(false);
-  }, [scope]);
+  const [dialog, setDialog] = useScopedState([scope], false),
+    [confirmation, setConfirmation] = useScopedState([scope], ""),
+    [busy, setBusy] = useScopedState([scope], false),
+    [error, setError] = useScopedState([scope], false);
+
   const current = () => {
     const state = useAuthStore.getState();
     return `${state.user?.id}:${state.sessionVersion}` === scope;

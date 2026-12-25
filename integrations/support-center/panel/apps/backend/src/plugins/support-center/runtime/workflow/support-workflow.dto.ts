@@ -34,8 +34,7 @@ export class SupportCursorQueryDto extends SupportViewQueryDto {
 }
 export class SupportAssigneeDto {
   @ValidateIf((_object, value) => value !== null) @IsInt() @Min(1) staffId!:
-    | number
-    | null;
+    number | null;
 }
 export class SupportReadDto {
   @IsUUID() throughMessageId!: string;

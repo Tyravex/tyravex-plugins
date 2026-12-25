@@ -1,3 +1,4 @@
+import { testMatch } from '@/common/test/matchers';
 import { registerSupportRoleTemplates } from '../lifecycle/support-role-templates';
 import { supportCenterManifest } from '@/plugins/support-center/manifest';
 
@@ -6,9 +7,12 @@ describe('Support plugin role templates', () => {
     const tx = {
       role: {
         findUnique: jest.fn().mockResolvedValue({ id: 'existing-role' }),
-        create: jest.fn(),
+        create: jest.fn<
+          Promise<{ id: string }>,
+          [{ data: Record<string, unknown> }]
+        >(),
       },
-      $executeRaw: jest.fn(),
+      $executeRaw: jest.fn<unknown, [TemplateStringsArray, ...unknown[]]>(),
     };
     await registerSupportRoleTemplates(tx as never, supportCenterManifest);
     expect(tx.role.create).not.toHaveBeenCalled();
@@ -18,9 +22,11 @@ describe('Support plugin role templates', () => {
     const tx = {
       role: {
         findUnique: jest.fn().mockResolvedValue(null),
-        create: jest.fn().mockResolvedValue({ id: 'new-role' }),
+        create: jest
+          .fn<Promise<{ id: string }>, [{ data: Record<string, unknown> }]>()
+          .mockResolvedValue({ id: 'new-role' }),
       },
-      $executeRaw: jest.fn(),
+      $executeRaw: jest.fn<unknown, [TemplateStringsArray, ...unknown[]]>(),
     };
     await registerSupportRoleTemplates(tx as never, supportCenterManifest);
     const input = tx.role.create.mock.calls[0][0];
@@ -33,7 +39,7 @@ describe('Support plugin role templates', () => {
     expect(input.data).not.toHaveProperty('users');
     expect(JSON.stringify(input)).not.toContain('support:access');
     expect(tx.$executeRaw).toHaveBeenCalledWith(
-      expect.any(Array),
+      testMatch.any(Array),
       'new-role',
       'Support',
     );
@@ -42,9 +48,11 @@ describe('Support plugin role templates', () => {
     const tx = {
       role: {
         findUnique: jest.fn().mockResolvedValue(null),
-        create: jest.fn().mockRejectedValue({ code: 'P2002' }),
+        create: jest
+          .fn<Promise<{ id: string }>, [{ data: Record<string, unknown> }]>()
+          .mockRejectedValue({ code: 'P2002' }),
       },
-      $executeRaw: jest.fn(),
+      $executeRaw: jest.fn<unknown, [TemplateStringsArray, ...unknown[]]>(),
     };
     await expect(
       registerSupportRoleTemplates(tx as never, supportCenterManifest),
@@ -52,7 +60,14 @@ describe('Support plugin role templates', () => {
     expect(tx.$executeRaw).not.toHaveBeenCalled();
   });
   it('rejects unrelated permission declarations before changing roles', async () => {
-    const tx = { role: { create: jest.fn() } };
+    const tx = {
+      role: {
+        create: jest.fn<
+          Promise<{ id: string }>,
+          [{ data: Record<string, unknown> }]
+        >(),
+      },
+    };
     await expect(
       registerSupportRoleTemplates(tx as never, {
         ...supportCenterManifest,
