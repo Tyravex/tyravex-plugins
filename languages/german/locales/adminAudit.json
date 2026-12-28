@@ -135,7 +135,11 @@
       "SERVICE_DATABASE_BACKUP_DOWNLOADED": "Datenbanksicherung heruntergeladen",
       "SERVICE_DATABASE_BACKUP_DELETED": "Datenbanksicherung gelöscht",
       "SERVICE_DATABASE_SCHEDULE_UPDATED": "Datenbanksicherungszeitplan geändert",
-      "SERVICE_DATABASE_BACKUP_POLICY_UPDATED": "Datenbanksicherungslimits geändert"
+      "SERVICE_DATABASE_BACKUP_POLICY_UPDATED": "Datenbanksicherungslimits geändert",
+      "NODE_AGENT_UPDATE_SETTINGS": "Agent-Update-Einstellungen geändert",
+      "NODE_AGENT_UPDATE_REQUESTED": "Agent-Update angefordert",
+      "NODE_AGENT_UPDATE_COMPLETED": "Agent-Update bestätigt",
+      "NODE_AGENT_UPDATE_FAILED": "Agent-Update nicht abgeschlossen"
     },
     "activityHistory": "Aktivitätsverlauf",
     "actorId": "Administrator-ID",

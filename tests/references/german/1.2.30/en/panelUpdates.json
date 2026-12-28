@@ -11,7 +11,7 @@
         "advanced": "Advanced settings"
       },
       "states": {
-        "current": "Your panel is up to date",
+        "current": "You have the latest published release",
         "available": "A new release is available",
         "checking": "Checking for updates",
         "unavailable": "Unable to confirm the latest version",
@@ -20,7 +20,7 @@
         "restricted": "Release policy applies"
       },
       "stateHelp": {
-        "current": "The last successful check confirms this is the latest release in your selected channel.",
+        "current": "Checks cover releases published in the selected GitHub Releases channel. A Git tag alone does not provide an update; installation requires a signed package.",
         "available": "Review the release and prepare a verified update plan before installation.",
         "checking": "Checking official releases. Your running panel remains available.",
         "unavailable": "The previous result may be outdated. Retry the check to confirm availability.",
@@ -144,7 +144,7 @@
     "details": "View details",
     "check": "Check for updates",
     "current": "Current version",
-    "latest": "Latest version",
+    "latest": "Latest published release",
     "checking": "Checking the release…",
     "changelog": "Release notes",
     "noNotes": "No release notes.",
@@ -272,7 +272,7 @@
       "plan": "Prepare update plan",
       "review": "Review and approve plan",
       "install": "Create backup and install",
-      "empty": "No update operations have been requested.",
+      "empty": "No saved update history. A panel reset or retention policy may have removed earlier entries.",
       "planSummary": "{{from}} → {{to}} · Pending migrations: {{count}}",
       "backupHelp": "A verified encrypted backup will be created before switching. Operator configuration and the previous application version are preserved. Code rollback does not automatically undo database migrations.",
       "approveMigrations": "I approve exactly the migrations listed in this plan.",
@@ -353,6 +353,12 @@
       "PASSWORD_CONFIRMATION_REQUIRED": "Enter your current account password to approve installation.",
       "PASSWORD_CONFIRMATION_INCORRECT": "The password is incorrect. Enter it again.",
       "PASSWORD_CONFIRMATION_RATE_LIMITED": "Too many password confirmation attempts. Try again later."
+    },
+    "pluginCompatibility": {
+      "versions": "Installed: {{installed}} · Included in the update: {{target}}",
+      "missing": "Not included",
+      "PLUGIN_MISSING": "The target release does not include this native plugin. Review the installed plugin before updating.",
+      "VERSION_UNSUPPORTED": "The included plugin does not declare support for the installed version. A compatible plugin release or panel package is required."
     }
   }
 }

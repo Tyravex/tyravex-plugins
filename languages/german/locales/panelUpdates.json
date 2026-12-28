@@ -353,6 +353,12 @@
       "PASSWORD_CONFIRMATION_REQUIRED": "Dein aktuelles Kontopasswort eingeben, um die Installation zu genehmigen.",
       "PASSWORD_CONFIRMATION_INCORRECT": "Das Passwort ist falsch. Erneut eingeben.",
       "PASSWORD_CONFIRMATION_RATE_LIMITED": "Zu viele Passwortbestätigungsversuche. Später erneut versuchen."
+    },
+    "pluginCompatibility": {
+      "versions": "Installiert: {{installed}} · Im Update enthalten: {{target}}",
+      "missing": "Nicht enthalten",
+      "PLUGIN_MISSING": "Die Zielversion enthält dieses native Plugin nicht. Prüfe das installierte Plugin vor dem Update.",
+      "VERSION_UNSUPPORTED": "Das enthaltene Plugin unterstützt die installierte Version laut Manifest nicht. Eine kompatible Plugin-Version oder ein passendes Panel-Paket ist erforderlich."
     }
   }
 }

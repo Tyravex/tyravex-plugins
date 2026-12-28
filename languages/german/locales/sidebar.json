@@ -12,7 +12,8 @@
       "management": "Verwaltung",
       "operations": "Betrieb",
       "plugins": "Plugins",
-      "system": "System"
+      "system": "System",
+      "updates": "Updates"
     },
     "soon": "Bald",
     "toggleGroup": "Ein- oder ausklappen: {{name}}",
