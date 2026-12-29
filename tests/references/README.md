@@ -33,3 +33,5 @@ German **1.2.25** is an unpublished local draft with account login-method, passk
 - German 1.2.27: host installer failure messages, current runtime requirement and localized diagnostics (local draft).
 
 German **1.2.28** covers engine-aware Minecraft extension catalogs, game and loader version selection, and local JAR management. Its immutable 33-module English reference is used for release validation; earlier references and release archives are preserved.
+
+German **1.2.32** covers Hytale owner device authorization, dedicated-game configuration, 7 Days to Die Steam/Epic modes, readiness, audit events and system tags. Its immutable 33-module English reference comes from the local panel prepared for 1.0.0-rc.12 on 29 December 2026. Earlier inventories and archives remain unchanged.

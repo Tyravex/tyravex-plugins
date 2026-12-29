@@ -1714,6 +1714,73 @@
         "TRANSFER_COMMAND_ALREADY_CLAIMED": "Der Vorgang kann im aktuellen Zustand nicht fortgesetzt werden. Aktualisiere seinen Status vor der nächsten Aktion.",
         "TRANSFER_CANCEL_REQUESTED": "Der Vorgang kann im aktuellen Zustand nicht fortgesetzt werden. Aktualisiere seinen Status vor der nächsten Aktion."
       }
+    },
+    "games": {
+      "configurationHelp": "Speichere die Spieleinstellungen vor der Installation. Das Panel weist die öffentliche Adresse und Ports zu; das Spiel verwendet verwaltete interne Ports.",
+      "passwordStored": "Passwort gespeichert — neuen Wert zum Ersetzen eingeben",
+      "passwordOptional": "Optionales Serverpasswort",
+      "clearPassword": "Serverpasswort beim Speichern entfernen",
+      "fields": {
+        "HYTALE_PATCHLINE": "Veröffentlichungskanal",
+        "SDTD_SERVER_NAME": "Servername",
+        "SDTD_GAME_NAME": "Spielstandname",
+        "SDTD_WORLD": "Welt / Karte",
+        "SDTD_MAX_PLAYERS": "Maximale Spielerzahl",
+        "SDTD_BRANCH": "Steam-Zweig",
+        "SDTD_PASSWORD": "Serverpasswort",
+        "SDTD_PLATFORM": "Onlinedienste"
+      },
+      "help": {
+        "HYTALE_PATCHLINE": "Testversionen können instabil sein. Diese Einstellung ersetzt keine installierten Spieldateien.",
+        "SDTD_SERVER_NAME": "Öffentlicher Name, bis zu 64 Zeichen.",
+        "SDTD_GAME_NAME": "Buchstaben, Ziffern, Unterstriche und Bindestriche. Für vorhandene Spielstände den Namen beibehalten.",
+        "SDTD_WORLD": "Navezgane, RWG oder der Name einer installierten Welt.",
+        "SDTD_MAX_PLAYERS": "Zwischen 1 und 64 Spielern. RAM an Welt und Spielerzahl anpassen.",
+        "SDTD_BRANCH": "public, latest_experimental oder ein verfügbarer Versionszweig. Wird bei der Installation angewendet; Speichern aktualisiert keine Spieldateien.",
+        "SDTD_PLATFORM": "Für den normalen Betrieb Epic verwenden. Nur Steam ist eine bewusste Ausweichoption bei Anbieterausfällen."
+      },
+      "sevenDays": {
+        "title": "7 Days to Die konfigurieren",
+        "epic": "Epic Online Services (Standard)",
+        "steamOnly": "Nur Steam (ohne Crossplay / EAC)",
+        "steamOnlyWarning": "Der Steam-Modus deaktiviert die Epic-Anmeldung, Konsolen-Crossplay und Easy Anti-Cheat. Spielerkennungen können abweichen: Vor dem Wechsel eine Sicherung aufbewahren. Dieser Modus wird nie automatisch aktiviert."
+      },
+      "hytale": {
+        "title": "Hytale konfigurieren",
+        "authorization": "Dein Hytale-Konto",
+        "authorizationHelp": "Autorisiere den offiziellen Downloader und den Spielserver getrennt. Öffne die Anbieterseite und gib den angezeigten Code ein. Tyravex fragt nie nach deinem Hytale-Passwort; verschlüsselte Aktualisierungstokens verbleiben im Panel.",
+        "purposes": {
+          "download": "Spieldateien herunterladen",
+          "server": "Server authentifizieren"
+        },
+        "connected": "Verbunden",
+        "notConnected": "Nicht verbunden",
+        "selectProfile": "Profil {{name}} verwenden",
+        "openAuthorization": "Hytale-Autorisierung öffnen",
+        "waiting": "Warte auf die Zustimmung im Browser. Der Code läuft automatisch ab.",
+        "disconnect": "Trennen / erneut autorisieren",
+        "connect": "Konto verbinden",
+        "disconnectHelp": "Das Trennen entfernt die gespeicherte Autorisierung aus Tyravex. Ein laufendes Spiel und seine aktuelle Sitzung werden dadurch nicht beendet.",
+        "ownerOnly": "Nur der Dienstbesitzer kann ein Hytale-Konto verbinden.",
+        "release": "Stabile Version",
+        "prerelease": "Testversion"
+      },
+      "errors": {
+        "generic": "Die Spielkonfiguration konnte nicht aktualisiert werden. Aktualisiere die Seite und versuche es erneut.",
+        "HYTALE_PROVIDER_UNAVAILABLE": "Hytale ist vorübergehend nicht verfügbar. Versuche es gleich erneut.",
+        "HYTALE_PROVIDER_INVALID": "Hytale hat eine unerwartete Antwort geliefert. Versuche es erneut oder prüfe den Anbieterstatus.",
+        "HYTALE_REAUTHORIZE_REQUIRED": "Die Autorisierung ist abgelaufen oder wurde widerrufen. Trenne und verbinde dein Konto erneut.",
+        "HYTALE_CODE_EXPIRED": "Dieser Code ist abgelaufen. Starte eine neue Autorisierung.",
+        "HYTALE_AUTHORIZATION_DENIED": "Die Autorisierung wurde abgelehnt. Verbinde dein Konto erneut, wenn du bereit bist.",
+        "HYTALE_AUTHORIZATION_REQUIRED": "Verbinde zuerst dein Hytale-Konto.",
+        "HYTALE_PROFILE_INVALID": "Wähle ein Profil des autorisierten Hytale-Kontos.",
+        "HYTALE_PROFILE_REQUIRED": "Wähle dein Hytale-Profil.",
+        "HYTALE_OWNER_REQUIRED": "Nur der Dienstbesitzer kann ein Hytale-Konto verbinden.",
+        "HYTALE_SESSION_TOO_SHORT": "Die Download-Autorisierung ist zu kurz. Autorisiere den Downloader erneut.",
+        "HYTALE_PATCHLINE_INVALID": "Wähle einen unterstützten Hytale-Veröffentlichungskanal.",
+        "SEVEN_DAYS_CONFIGURATION_INVALID": "Prüfe Servername, Spielstand, Welt, Spielerlimit und Steam-Zweig.",
+        "SERVICE_OPERATION_ACTIVE": "Warte, bis der laufende Dienstvorgang abgeschlossen ist."
+      }
     }
   }
 }

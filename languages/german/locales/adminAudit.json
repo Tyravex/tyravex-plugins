@@ -139,7 +139,9 @@
       "NODE_AGENT_UPDATE_SETTINGS": "Agent-Update-Einstellungen geändert",
       "NODE_AGENT_UPDATE_REQUESTED": "Agent-Update angefordert",
       "NODE_AGENT_UPDATE_COMPLETED": "Agent-Update bestätigt",
-      "NODE_AGENT_UPDATE_FAILED": "Agent-Update nicht abgeschlossen"
+      "NODE_AGENT_UPDATE_FAILED": "Agent-Update nicht abgeschlossen",
+      "SERVICE_GAME_ACCOUNT_CONNECTED": "Spielkonto verbunden",
+      "SERVICE_GAME_ACCOUNT_DISCONNECTED": "Spielkonto getrennt"
     },
     "activityHistory": "Aktivitätsverlauf",
     "actorId": "Administrator-ID",
