@@ -1779,7 +1779,15 @@
         "HYTALE_SESSION_TOO_SHORT": "Die Download-Autorisierung ist zu kurz. Autorisiere den Downloader erneut.",
         "HYTALE_PATCHLINE_INVALID": "Wähle einen unterstützten Hytale-Veröffentlichungskanal.",
         "SEVEN_DAYS_CONFIGURATION_INVALID": "Prüfe Servername, Spielstand, Welt, Spielerlimit und Steam-Zweig.",
-        "SERVICE_OPERATION_ACTIVE": "Warte, bis der laufende Dienstvorgang abgeschlossen ist."
+        "SERVICE_OPERATION_ACTIVE": "Warte, bis der laufende Dienstvorgang abgeschlossen ist.",
+        "STEAM_GAME_CONFIGURATION_INVALID": "Prüfe die Werte der Spielkonfiguration."
+      }
+    },
+    "steamGames": {
+      "help": "Installiere den nativen Linux-Server mit SteamCMD. Änderungen gelten beim nächsten Start oder Neustart.",
+      "portsManaged": "Das Panel weist alle Spiel- und Abfrageports zu. Benutzer können sie nicht überschreiben.",
+      "fields": {
+        "SERVER_NAME": "Servername"
       }
     }
   }
