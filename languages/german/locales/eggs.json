@@ -21,7 +21,10 @@
         "updates": "Aktualisierungen"
       },
       "nextStep": "Egg hinzugefügt. Aktiviere es, um es für Dienste bereitzustellen.",
-      "catalogVersion": "Katalogversion: {{version}}"
+      "catalogVersion": "Katalogversion: {{version}}",
+      "minimumPanelVersion": "Erfordert Tyravex Panel {{version}} oder neuer",
+      "panelUpdateRequired": "Aktualisiere das Panel auf {{version}} oder neuer, bevor du dieses Egg hinzufügst.",
+      "developmentCompatibility": "Entwicklungsversion: Die Kompatibilität mit einer Veröffentlichung ist nicht bestätigt; Installationsfunktionen werden weiterhin geprüft."
     },
     "catalogFlow": {
       "addFromCatalog": "Aus Katalog hinzufügen",
