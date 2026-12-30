@@ -74,7 +74,8 @@
       "STEAM_GAME_CONFIGURATION_INVALID": "Prüfe die Werte der Spielkonfiguration.",
       "STEAM_GAME_BINARY_REQUIRED": "Die ausführbare Datei des Spielservers fehlt. Prüfe die Installation.",
       "NATIVE_GAME_CONFIGURATION_INVALID": "Prüfe die Serverkonfiguration und den privaten AssaultCube-Schlüssel.",
-      "NATIVE_GAME_BINARY_REQUIRED": "Die ausführbare Datei des Spielservers fehlt. Prüfe die Installation."
+      "NATIVE_GAME_BINARY_REQUIRED": "Die ausführbare Datei des Spielservers fehlt. Prüfe die Installation.",
+      "NETWORK_ADVERTISED_IPV4_REQUIRED": "Bitte den Administrator, eine IPv4-Adresse für die zugewiesene Knotenadresse einzutragen. Impostor benötigt eine konkrete Adresse statt einer Wildcard-Bindung oder eines ungeprüften DNS-Namens."
     },
     "jobHistory": "Letzte Installationsaufträge",
     "backToList": "Zurück zu den Diensten",

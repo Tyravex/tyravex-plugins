@@ -105,7 +105,8 @@
       "NETWORK_ADDRESS_NOT_FOUND": "Knotenadresse nicht gefunden.",
       "NETWORK_ADDRESS_LIMIT": "Das Limit von 100 Adressen pro Knoten wurde erreicht.",
       "NETWORK_ADDRESS_DUPLICATE": "Diese Verbindungsadresse existiert bereits auf dem Knoten.",
-      "NETWORK_ADMIN_MANAGED": "Nur ein Administrator kann die Adresse oder die Ports ändern."
+      "NETWORK_ADMIN_MANAGED": "Nur ein Administrator kann die Adresse oder die Ports ändern.",
+      "NETWORK_ADVERTISED_IPV4_REQUIRED": "Bitte den Administrator, eine IPv4-Adresse für die zugewiesene Knotenadresse einzutragen. Impostor benötigt eine konkrete Adresse statt einer Wildcard-Bindung oder eines ungeprüften DNS-Namens."
     },
     "publishedMapping": "Vom Agenten veröffentlicht",
     "ui": {
