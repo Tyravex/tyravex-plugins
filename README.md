@@ -6,9 +6,9 @@ This repository contains official plugin sources, language packs, build and veri
 
 ## Current source and published packages
 
-German Language Pack **1.2.27** is the current local source draft. It includes the expanded notification preferences, alert comparison, nine sound presets, and account login-method and security-history labels, and complete host installer failure messages. Its versioned English reference lives in tests/references/german/1.2.27/en. Preparing sources or a ZIP does not publish an update.
+German Language Pack **1.2.34** is the current published package. It adds local/online Don't Starve Together settings and per-field secret-presence labels. The exact English reference is stored in `tests/references/german/1.2.34/en`. Preparing sources or a ZIP does not publish an update.
 
-The public package registry still serves German **1.2.14**. The immutable earlier archives and reference inventories are retained. Marketplace publication requires a separate reviewed release asset and matching checksum/registry update.
+The public registry serves German **1.2.34**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
 
 Reviewed native source packages are listed in native-plugins.json: [Support Center](integrations/support-center/README.md) **0.4.0**, [User Last Seen](integrations/user-last-seen/README.md) **0.2.1**, and [Discord Notifications](integrations/discord-notifications/README.md) **0.1.0**. Published source metadata, a panel's compiled capabilities and installed database state are distinct. Native packages require a compatible reviewed panel build; the language/theme ZIP installer cannot load arbitrary backend code.
 

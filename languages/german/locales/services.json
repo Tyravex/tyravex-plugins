@@ -1787,7 +1787,17 @@
       "help": "Installiere den nativen Linux-Server mit SteamCMD. Änderungen gelten beim nächsten Start oder Neustart.",
       "portsManaged": "Das Panel weist alle Spiel- und Abfrageports zu. Benutzer können sie nicht überschreiben.",
       "fields": {
-        "SERVER_NAME": "Servername"
+        "SERVER_NAME": "Servername",
+        "LAN_ONLY": "Lokaler Modus (offline)",
+        "CLUSTER_TOKEN": "Klei-Servertoken"
+      },
+      "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
+      "secretOptional": "Kein Wert gespeichert",
+      "clearSecret": "Gespeicherten Wert entfernen",
+      "recipes": {
+        "dont-starve-together": {
+          "help": "Standardmäßig wird eine lokale Master-Welt ohne Höhlen eingerichtet. Der Onlinemodus erfordert einen eigenen Servertoken vom Klei-Konto. Das Token bleibt nach dem Speichern verborgen; Änderungen gelten beim nächsten Start. Ports vergibt der Administrator. Spielerbeitritt und Onlinemodus müssen separat geprüft werden. Der Administrator muss einen UDP-Pool für einen freien Hauptport zwischen 10998 und 11018 sowie die nächsten zwei Ports bereitstellen. Dieses Egg behält den Bereich in beiden Modi bei, da lokales DST sonst selbst auf Port 10999 wechselt."
+        }
       }
     }
   }
