@@ -6,9 +6,9 @@ This repository contains official plugin sources, language packs, build and veri
 
 ## Current source and published packages
 
-German Language Pack **1.2.43** is the current published package. It adds reviewed Mindustry Java runtime, allocated networking and world-save shutdown guidance. The exact English reference is stored in `tests/references/german/1.2.43/en`. Preparing sources or a ZIP does not publish an update.
+German Language Pack **1.2.44** is the current published package. It adds reviewed Limbo ALPHA lobby, allocated networking and proxy guidance. The exact English reference is stored in `tests/references/german/1.2.44/en`. Preparing sources or a ZIP does not publish an update.
 
-The public registry serves German **1.2.43**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
+The public registry serves German **1.2.44**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
 
 Reviewed native source packages are listed in native-plugins.json: [Support Center](integrations/support-center/README.md) **0.4.0**, [User Last Seen](integrations/user-last-seen/README.md) **0.2.1**, and [Discord Notifications](integrations/discord-notifications/README.md) **0.1.0**. Published source metadata, a panel's compiled capabilities and installed database state are distinct. Native packages require a compatible reviewed panel build; the language/theme ZIP installer cannot load arbitrary backend code.
 

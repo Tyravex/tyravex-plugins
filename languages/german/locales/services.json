@@ -1841,6 +1841,9 @@
         },
         "mindustry": {
           "help": "Mindustry 160.9 mit festgelegtem Java 21. Das Panel erzwingt die zugewiesenen TCP- und UDP-Ports. Der erste Start erstellt eine Karte, weitere Starts laden config/saves/tyravex.msav. Normales Stoppen wartet auf den bestätigten Weltspeichervorgang. Bei einem Fehler läuft der Server zur Wiederherstellung weiter; Kill umgeht diesen Schutz. Eigene startCommands werden deaktiviert, andere gültige Einstellungen bleiben erhalten."
+        },
+        "limbo": {
+          "help": "Limbo 2026.0.6-ALPHA für Minecraft 26.4.1 mit Java 21. Eigenständiger Warte-/AFK-Server, keine Survival-Engine. Benötigt einen zugewiesenen TCP-Port. Das Panel erzwingt Bind-Adresse, Port, Spielerlimit und MOTD; andere gültige Eigenschaften bleiben erhalten. Vanilla-/Paper-Welt-, Mod- und Plugin-Werkzeuge werden nicht angeboten. Empfohlen wird ein privates Netz hinter einem Proxy; Identitätsweiterleitung gemäß Limbo-Dokumentation konfigurieren. Der Anbieter kennzeichnet dieses Release als ALPHA."
         }
       }
     }
