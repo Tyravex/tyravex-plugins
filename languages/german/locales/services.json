@@ -1823,6 +1823,9 @@
         },
         "kissmp": {
           "help": "Nativer Linux-KissMP-Server für BeamNG.drive. Das Panel weist UDP zu und setzt seinen Port bei jedem Start durch. Eigene Karte, Mods und weitere config.json-Einstellungen bleiben in linux/ erhalten. Öffentliche Liste und UPnP sind standardmäßig aus. Spieler benötigen passenden KissMP-Client-Mod und Bridge. Konsoleneingaben sind für dieses Egg nicht aktiviert."
+        },
+        "cuberite": {
+          "help": "Nativer C++-Cuberite-Server, offizieller Linux-Build 445, für Minecraft-Java-Clients 1.8–1.12.2. Kein Java/Paper-Server. Das Panel weist TCP zu, behält die Spielerauthentifizierung bei und deaktiviert WebAdmin, RCON und Query-Ports. Welten und Lua-Plugins bleiben erhalten. Java-Minecraft-Werkzeuge, JAR-Plugins und Versionswechsel sind für dieses Egg nicht aktiviert."
         }
       }
     }
