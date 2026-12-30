@@ -1807,7 +1807,9 @@
         "SERVER_NAME": "Servername",
         "LAN_ONLY": "Lokaler Modus (LAN)",
         "SERVER_KEY": "Privater AssaultCube-Serverschlüssel",
-        "RCON_PASSWORD": "Passwort der Remotekonsole (optional)"
+        "RCON_PASSWORD": "Passwort der Remotekonsole (optional)",
+        "FACTORIO_USERNAME": "Factorio-Benutzername (öffentliche Liste)",
+        "FACTORIO_TOKEN": "Factorio-Token (öffentliche Liste)"
       },
       "recipes": {
         "assaultcube": {
@@ -1815,6 +1817,9 @@
         },
         "ddnet": {
           "help": "Das Panel weist den UDP-Port zu. Der lokale Modus deaktiviert die öffentliche Registrierung. Tutorial ist die Startkarte; Ranglisten und Konfiguration bleiben in userdata. Bei Bedarf ein eigenes geschütztes RCON-Passwort setzen; sonst wird es privat erzeugt und nicht ausgegeben."
+        },
+        "factorio": {
+          "help": "Das Panel weist UDP zu und erstellt die erste Basiswelt nur ohne vorhandenen Spielstand. Spielstände und Mods bleiben in factorio/userdata. Die öffentliche Liste erfordert eigenen Factorio-Benutzernamen und Token; Spielerkonten werden weiterhin geprüft. Mods werden nicht automatisch aktualisiert."
         }
       }
     }
