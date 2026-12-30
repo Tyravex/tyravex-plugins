@@ -1838,6 +1838,9 @@
         },
         "gtac": {
           "help": "GTA Connected 1.7.3 für Linux x64. Wähle ein unterstütztes Spiel; das Panel erzwingt den zugewiesenen UDP-Spielport und TCP-Ressourcentransfer. Standardmäßig ist der Server privat und RCON deaktiviert. Eigene Ressourcen und Regeln bleiben in resources/ und server.xml. Eigenständiges Projekt, kein FiveM oder alt:V."
+        },
+        "mindustry": {
+          "help": "Mindustry 160.9 mit festgelegtem Java 21. Das Panel erzwingt die zugewiesenen TCP- und UDP-Ports. Der erste Start erstellt eine Karte, weitere Starts laden config/saves/tyravex.msav. Normales Stoppen wartet auf den bestätigten Weltspeichervorgang. Bei einem Fehler läuft der Server zur Wiederherstellung weiter; Kill umgeht diesen Schutz. Eigene startCommands werden deaktiviert, andere gültige Einstellungen bleiben erhalten."
         }
       }
     }
