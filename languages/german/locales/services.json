@@ -1811,7 +1811,8 @@
         "FACTORIO_USERNAME": "Factorio-Benutzername (öffentliche Liste)",
         "FACTORIO_TOKEN": "Factorio-Token (öffentliche Liste)",
         "AUTH_KEY": "BeamMP-Authentifizierungsschlüssel (öffentliche Liste)",
-        "MAX_CARS": "Maximale Fahrzeuge pro Spieler"
+        "MAX_CARS": "Maximale Fahrzeuge pro Spieler",
+        "GAME_TYPE": "Spiel"
       },
       "recipes": {
         "assaultcube": {
@@ -1834,6 +1835,9 @@
         },
         "cs2d": {
           "help": "Nativer CS2D-1.0.1.8-Server für Linux x64. Das Installationsprogramm prüft Basisdateien und Server getrennt; das Panel erzwingt den zugewiesenen UDP-Port. Standardmäßig ist der private LAN-Modus aktiv. Karten und Regeln stehen in sys/server.cfg; RCON benötigt eine separate Konfiguration."
+        },
+        "gtac": {
+          "help": "GTA Connected 1.7.3 für Linux x64. Wähle ein unterstütztes Spiel; das Panel erzwingt den zugewiesenen UDP-Spielport und TCP-Ressourcentransfer. Standardmäßig ist der Server privat und RCON deaktiviert. Eigene Ressourcen und Regeln bleiben in resources/ und server.xml. Eigenständiges Projekt, kein FiveM oder alt:V."
         }
       }
     }
