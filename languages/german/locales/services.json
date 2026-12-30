@@ -1780,7 +1780,8 @@
         "HYTALE_PATCHLINE_INVALID": "Wähle einen unterstützten Hytale-Veröffentlichungskanal.",
         "SEVEN_DAYS_CONFIGURATION_INVALID": "Prüfe Servername, Spielstand, Welt, Spielerlimit und Steam-Zweig.",
         "SERVICE_OPERATION_ACTIVE": "Warte, bis der laufende Dienstvorgang abgeschlossen ist.",
-        "STEAM_GAME_CONFIGURATION_INVALID": "Prüfe die Werte der Spielkonfiguration."
+        "STEAM_GAME_CONFIGURATION_INVALID": "Prüfe die Werte der Spielkonfiguration.",
+        "NATIVE_GAME_CONFIGURATION_INVALID": "Prüfe Servername, Spielerlimit und Serverschlüssel. Die öffentliche AssaultCube-Liste erfordert einen eigenen 64-stelligen Hexadezimalschlüssel."
       }
     },
     "steamGames": {
@@ -1797,6 +1798,19 @@
       "recipes": {
         "dont-starve-together": {
           "help": "Standardmäßig wird eine lokale Master-Welt ohne Höhlen eingerichtet. Der Onlinemodus erfordert einen eigenen Servertoken vom Klei-Konto. Das Token bleibt nach dem Speichern verborgen; Änderungen gelten beim nächsten Start. Ports vergibt der Administrator. Spielerbeitritt und Onlinemodus müssen separat geprüft werden. Der Administrator muss einen UDP-Pool für einen freien Hauptport zwischen 10998 und 11018 sowie die nächsten zwei Ports bereitstellen. Dieses Egg behält den Bereich in beiden Modi bei, da lokales DST sonst selbst auf Port 10999 wechselt."
+        }
+      }
+    },
+    "nativeGames": {
+      "help": "Der native Linux-Server wird aus einem überprüften Herstellerarchiv installiert. Änderungen gelten beim nächsten Start oder Neustart.",
+      "fields": {
+        "SERVER_NAME": "Servername",
+        "LAN_ONLY": "Lokaler Modus (LAN)",
+        "SERVER_KEY": "Privater AssaultCube-Serverschlüssel"
+      },
+      "recipes": {
+        "assaultcube": {
+          "help": "Der Server startet lokal und wird nicht öffentlich gelistet. Erstelle für die öffentliche Liste mit „authkey new server“ im offiziellen AssaultCube-Client einen eigenen Schlüssel, kopiere den 64-stelligen privaten Schlüssel aus config/authkeys.cfg und deaktiviere den LAN-Modus. Gespeicherte Schlüssel bleiben verborgen; gib sie niemals in Supportanfragen an. Das Panel vergibt beide UDP-Ports. Öffentliche Erreichbarkeit und Spielerverbindungen müssen im Zielnetz geprüft werden."
         }
       }
     }
