@@ -1806,11 +1806,15 @@
       "fields": {
         "SERVER_NAME": "Servername",
         "LAN_ONLY": "Lokaler Modus (LAN)",
-        "SERVER_KEY": "Privater AssaultCube-Serverschlüssel"
+        "SERVER_KEY": "Privater AssaultCube-Serverschlüssel",
+        "RCON_PASSWORD": "Passwort der Remotekonsole (optional)"
       },
       "recipes": {
         "assaultcube": {
           "help": "Der Server startet lokal und wird nicht öffentlich gelistet. Erstelle für die öffentliche Liste mit „authkey new server“ im offiziellen AssaultCube-Client einen eigenen Schlüssel, kopiere den 64-stelligen privaten Schlüssel aus config/authkeys.cfg und deaktiviere den LAN-Modus. Gespeicherte Schlüssel bleiben verborgen; gib sie niemals in Supportanfragen an. Das Panel vergibt beide UDP-Ports. Öffentliche Erreichbarkeit und Spielerverbindungen müssen im Zielnetz geprüft werden."
+        },
+        "ddnet": {
+          "help": "Das Panel weist den UDP-Port zu. Der lokale Modus deaktiviert die öffentliche Registrierung. Tutorial ist die Startkarte; Ranglisten und Konfiguration bleiben in userdata. Bei Bedarf ein eigenes geschütztes RCON-Passwort setzen; sonst wird es privat erzeugt und nicht ausgegeben."
         }
       }
     }
