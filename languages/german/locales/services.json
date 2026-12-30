@@ -1820,6 +1820,9 @@
         },
         "factorio": {
           "help": "Das Panel weist UDP zu und erstellt die erste Basiswelt nur ohne vorhandenen Spielstand. Spielstände und Mods bleiben in factorio/userdata. Die öffentliche Liste erfordert eigenen Factorio-Benutzernamen und Token; Spielerkonten werden weiterhin geprüft. Mods werden nicht automatisch aktualisiert."
+        },
+        "kissmp": {
+          "help": "Nativer Linux-KissMP-Server für BeamNG.drive. Das Panel weist UDP zu und setzt seinen Port bei jedem Start durch. Eigene Karte, Mods und weitere config.json-Einstellungen bleiben in linux/ erhalten. Öffentliche Liste und UPnP sind standardmäßig aus. Spieler benötigen passenden KissMP-Client-Mod und Bridge. Konsoleneingaben sind für dieses Egg nicht aktiviert."
         }
       }
     }
