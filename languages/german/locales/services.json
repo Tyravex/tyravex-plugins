@@ -1809,7 +1809,9 @@
         "WORLD_NAME": "Weltname",
         "MAX_PLAYERS": "Maximale Spielerzahl",
         "PAUSE_WHEN_EMPTY": "Ohne Spieler pausieren",
-        "STARTUP_MAP": "Startkarte"
+        "STARTUP_MAP": "Startkarte",
+        "FACTORY": "Spielmodus",
+        "SERVER_TYPE": "Netzwerkmodus"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1826,6 +1828,9 @@
         },
         "no-more-room-in-hell": {
           "help": "Nativer Linux-Server für No More Room in Hell. Ein Egg enthält die geprüften Objective-Karten (nmo_) und Survival-Karten (nms_). LAN_ONLY=1 ist der lokale Modus; für Onlinebetrieb ausdrücklich 0 wählen und bei Bedarf eine eigene Steam-Serveridentität konfigurieren. Der zugewiesene Spiel-UDP-Port wird vom Panel verwaltet. TCP-RCON, SourceTV und feste LAN-Erkennung werden nicht veröffentlicht. Die Anwendungskonsole unterstützt native Befehle und quit. Erfordert Panel 1.0.0-rc.30 und Agent 0.5.0-rc.19."
+        },
+        "quake-live": {
+          "help": "Nativer Linux-Server für Quake Live. Ein Egg bietet FFA, Duel, Clan Arena und TDM mit geprüften Startkarten. SERVER_TYPE=1 ist LAN; für Internetbetrieb ausdrücklich 2 wählen. Das Panel verwaltet den Spiel-UDP-Port und gleicht verwaltete Werte in baseq3/server.cfg bei jedem Start ab. Gewöhnliche einzeilige set/seta-Einstellungen bleiben erhalten; ausführbare Konfigurationsbefehle werden ohne Dateiänderung abgelehnt. ZMQ-RCON und Statistiken bleiben deaktiviert und unveröffentlicht. Die Anwendungskonsole unterstützt native Befehle; Stop sendet quit. Erfordert Panel 1.0.0-rc.31 und Agent 0.5.0-rc.20."
         }
       }
     },
