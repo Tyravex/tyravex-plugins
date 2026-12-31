@@ -681,7 +681,8 @@
         "RUST_WIPE_OUTCOME_UNKNOWN": "Das Ergebnis des Zurücksetzens ist nicht bestätigt. Prüfe den Vorgang und die Sicherung vor einem erneuten Versuch.",
         "RUST_WIPE_SAFETY_BACKUP_AVAILABLE": "Das Zurücksetzen wurde nicht abgeschlossen. Eine geprüfte Sicherung ist verfügbar; prüfe die Dateien vor dem Neustart.",
         "RUST_CONTROLS_UNAVAILABLE": "Die private Rust-Steuerung ist nicht verfügbar. Prüfe den Agent-Helper und die Startkonfiguration.",
-        "RUST_SHUTDOWN_UNCONFIRMED": "Speichern und Beenden von Rust konnten nicht bestätigt werden. Prüfe Protokolle und Dienststatus vor einem weiteren Vorgang."
+        "RUST_SHUTDOWN_UNCONFIRMED": "Speichern und Beenden von Rust konnten nicht bestätigt werden. Prüfe Protokolle und Dienststatus vor einem weiteren Vorgang.",
+        "GAME_GRACEFUL_STOP_UNCONFIRMED": "Das Spiel hat keinen gespeicherten, sauberen Stopp bestätigt. Prüfe die aktuellen Protokolle und den Dienststatus vor einer weiteren Aktion."
       },
       "fullVolumeBackup": "Vollständige Sicherung von Software und Daten",
       "backupStorage": {
@@ -1804,7 +1805,10 @@
         "LAN_ONLY": "Lokaler Modus (offline)",
         "CLUSTER_TOKEN": "Klei-Servertoken",
         "WORLD_SEED": "Welt-Seed",
-        "WORLD_SIZE": "Weltgröße"
+        "WORLD_SIZE": "Weltgröße",
+        "WORLD_NAME": "Weltname",
+        "MAX_PLAYERS": "Maximale Spielerzahl",
+        "PAUSE_WHEN_EMPTY": "Ohne Spieler pausieren"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1815,6 +1819,9 @@
         },
         "rust": {
           "help": "Nativer Rust-Server für Linux (mindestens 12 GiB RAM). Das Panel weist die UDP-Spiel- und Abfrageports zu. WebRCON bleibt privat; Rust+ und externe Mod-Loader sind nicht aktiviert."
+        },
+        "necesse": {
+          "help": "Nativer Linux-Server für Necesse mit mitgeliefertem Java. WORLD_NAME wählt oder erstellt eine ZIP-Welt; ein neuer Name erhält die alte Welt. MAX_PLAYERS: 1–32. PAUSE_WHEN_EMPTY pausiert ohne Spieler. Der zugewiesene UDP-Port wird vor jedem Start angewendet. Konsole: players, save und stop. Ein normaler Stopp erfordert den bestätigten Weltspeichervorgang. Eigentümereinstellungen bleiben in cfg/server.cfg. Erfordert Panel 1.0.0-rc.29 und Agent 0.5.0-rc.18."
         }
       }
     },
