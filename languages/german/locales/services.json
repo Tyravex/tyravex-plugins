@@ -1850,6 +1850,9 @@
         },
         "nanolimbo": {
           "help": "NanoLimbo 1.14.0 mit Java 21 ist eine kleine eigenständige Minecraft-Wartelobby, keine Survival-Engine und kein Proxy. Ein zugewiesener TCP-Port ist erforderlich. Das Panel setzt Bind-Adresse, Port, Spielerlimit und Beschreibung erneut; andere gültige YAML-Blockeinstellungen bleiben erhalten. Komplexe oder mehrdeutige Zuordnungsschlüssel werden ohne Überschreiben der Datei abgelehnt. Normales Stoppen verwendet den Befehl stop. Identitätsweiterleitung und Proxy-Schutz separat konfigurieren; Survival-Welt- und Mod-Werkzeuge gelten hier nicht."
+        },
+        "openmp": {
+          "help": "Offizieller open.mp-Server 1.6.7.3218 für GTA San Andreas unter Linux. Das Panel weist einen UDP-Port zu und erhält config.json sowie Pawn-Skripte. Netzwerk-RCON und HTTP für eigene Modelle bleiben deaktiviert. LAN_ONLY verhindert standardmäßig den öffentlichen Listeneintrag, ist aber keine Firewall. Diese Version mit statischem OpenSSL umfasst die mitgelieferten Komponenten; fremde OpenSSL-Plugins wurden nicht geprüft. Eine alte server.cfg muss in config.json umgewandelt werden. Unterstützt ab Panel 1.0.0-rc.23 und Agent 0.5.0-rc.12."
         }
       }
     }
