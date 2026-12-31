@@ -1841,6 +1841,9 @@
         },
         "left-4-dead": {
           "help": "Nativer Left-4-Dead-Server unter Linux aus dem offiziellen Steam App 222840. Geprüfte Co-op-Startkarten: No Mercy oder Blood Harvest. Das Spiel bestimmt die Standardplätze; keine zusätzlichen Spieler-Mods werden installiert. LAN_ONLY=1 ist lokal; für Internetbetrieb bewusst 0 wählen und Routing sowie Steam-Lobbys separat prüfen. Das Panel weist Spiel-/Abfrage-UDP zu; TCP-RCON, SourceTV und feste LAN-/Client-Sockets bleiben unveröffentlicht. Die Anwendungskonsole unterstützt native Befehle; Stop sendet quit. Eigene Dateien bleiben erhalten; vor Steam-Validierung sichern. Andere Spielmodi benötigen kompatible Karten und eigene Abnahmetests. Erfordert Panel 1.0.0-rc.34 und Agent 0.5.0-rc.23."
+        },
+        "project-zomboid": {
+          "help": "Nativer Project-Zomboid-Server unter Linux aus dem offiziellen Steam App 380870, stabiler Public-Zweig, mit mitgeliefertem Java. Erfordert 4 GiB RAM und 16 GiB Speicher sowie Reserven für Spieler, Welt und Sicherungen. ADMIN_PASSWORD muss ein eigenes Geheimnis mit mindestens 8 Bytes sein; das aktuelle Spiel setzt es beim Start auch für bestehende Admin-Konten. Als verwaltetes Administratorpasswort behandeln. WORLD_NAME bestimmt die Speicheridentität: Eine Änderung wählt eine andere Welt. Das Panel weist beide aufeinanderfolgenden UDP-Ports zu und deaktiviert UPnP und RCON. PUBLIC=false deaktiviert die öffentliche Liste im Spiel, nicht Steam-Integration oder Authentifizierung. Eigene INI-Werte und Lua-Sandbox-Dateien bleiben erhalten; vor Validierung und Updates sichern. Die native Konsole unterstützt players, save und quit. Keine automatischen Workshop-Mods. Erfordert Panel 1.0.0-rc.35 und Agent 0.5.0-rc.24."
         }
       }
     },
