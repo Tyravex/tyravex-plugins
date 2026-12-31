@@ -1867,7 +1867,11 @@
         "FACTORIO_TOKEN": "Factorio-Token (öffentliche Liste)",
         "AUTH_KEY": "BeamMP-Authentifizierungsschlüssel (öffentliche Liste)",
         "MAX_CARS": "Maximale Fahrzeuge pro Spieler",
-        "GAME_TYPE": "Spiel"
+        "GAME_TYPE": "Spiel",
+        "GAME_MOD": "Spielvariante (ra / cnc / d2k)",
+        "ADVERTISE_ONLINE": "In öffentlicher Serverliste anzeigen",
+        "ENABLE_SINGLEPLAYER": "Einen menschlichen Spieler mit Bots erlauben",
+        "JOIN_PASSWORD": "Beitrittspasswort (optional)"
       },
       "recipes": {
         "assaultcube": {
@@ -1926,6 +1930,9 @@
         },
         "powernukkitx": {
           "help": "Offizieller Linux-Bedrock-Server PowerNukkitX 3.0.8 mit Java 21 (Spiel 1.26.70/Protokoll 2259). Kein Minecraft Java oder klassisches RakNet. Mindestens 1 GiB RAM /1 GiB Speicher sowie Reserven für Welten und Sicherungen. TCP-Signalisierung und UDP-Medien verwenden denselben zugewiesenen Port (Standard 19132). UDP-Peers entstehen bei Bedarf; authentifizierte Clientverbindungen und NAT-Medien müssen im Einsatz geprüft werden. ACCEPT_LICENSE=true erst nach Prüfung der LGPLv3-Softwarelizenz des Herstellers setzen. Der Launcher erhält eigene Welten und Spiel-/Spielereinstellungen in pnx.yml, setzt Zuweisung und Plätze, aktiviert Xbox-Anmeldung und automatisches Speichern und deaktiviert bStats/Query/externe Signalisierung/Standard-STUN. Private keys/identity.pem bleiben erhalten; mit dem Dienst sichern und nicht weitergeben. Die Konsole unterstützt list, save-all und stop. Keine mitgelieferten Mods oder Plugins. Erfordert Panel 1.0.0-rc.40 und Agent 0.5.0-rc.29."
+        },
+        "openra": {
+          "help": "OpenRA playtest-20261026 erfordert passende Testclients, nicht den älteren stabilen Client. Benötigt Panel 1.0.0-rc.43 und Agent 0.5.0-rc.32. Ein Egg: ra = Red Alert, cnc = Tiberian Dawn, d2k = Dune 2000. 1 GiB RAM /1 GiB Speicher sowie Reserven für Daten und Sicherungen zuweisen. Gepinnte Headless-Quellen werden mit .NET 10 und gesperrten Abhängigkeitshashes gebaut; kein Installationsprogramm für Original-Spielinhalte oder Client-Audio. Standard TCP 1234; die Zuweisung wird bei jedem Start erzwungen. Öffentliche/LAN-Ankündigung, UPnP, GeoIP, IP-Freigabe, entfernte Kartenabfragen und Replays sind standardmäßig aus. Nicht aufgelistet bedeutet nicht privat: optionales Beitrittspasswort mit 12–64 ASCII-Buchstaben, Ziffern, Punkt, Unterstrich, Tilde, Plus, Schrägstrich oder Bindestrich. Es bleibt in einer privaten Datei außerhalb der Prozessargumente. Konsole nur zur Ausgabe. SIGINT beendet den Prozess mit Status130 ohne OOM oder erzwungenes Beenden; keine Zusage persistenter Spielsicherungen. Lobbygröße hängt von der Karte ab. Drei Originalbanner sind wählbar. Vollständiger Clientbeitritt, öffentliche Auflistung und Spielerlast sind Bereitstellungstests."
         }
       }
     },
