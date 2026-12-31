@@ -1831,6 +1831,9 @@
         },
         "quake-live": {
           "help": "Nativer Linux-Server für Quake Live. Ein Egg bietet FFA, Duel, Clan Arena und TDM mit geprüften Startkarten. SERVER_TYPE=1 ist LAN; für Internetbetrieb ausdrücklich 2 wählen. Das Panel verwaltet den Spiel-UDP-Port und gleicht verwaltete Werte in baseq3/server.cfg bei jedem Start ab. Gewöhnliche einzeilige set/seta-Einstellungen bleiben erhalten; ausführbare Konfigurationsbefehle werden ohne Dateiänderung abgelehnt. ZMQ-RCON und Statistiken bleiben deaktiviert und unveröffentlicht. Die Anwendungskonsole unterstützt native Befehle; Stop sendet quit. Erfordert Panel 1.0.0-rc.31 und Agent 0.5.0-rc.20."
+        },
+        "garrys-mod": {
+          "help": "Nativer Garrys-Mod-Sandbox-Server unter Linux aus dem stabilen Steam App 4020. gm_construct oder gm_flatgrass auswählen; MAX_PLAYERS erlaubt 1–32. LAN_ONLY=1 ist lokal. Für Internetbetrieb ausdrücklich 0 wählen und gemäß Facepunch einen eigenen Steam Game Server Login Token in garrysmod/cfg/server.cfg konfigurieren. Keine fremden Tokens oder Kontogeheimnisse werden verwendet. Das Panel weist Spiel-UDP zu; TCP-RCON, SourceTV und feste LAN-Erkennung werden nicht veröffentlicht. Keine automatischen Workshop-Sammlungen, fremden Spielinhalte oder Beta-Zweige. Die Anwendungskonsole unterstützt native Befehle; Stop sendet quit. Erfordert Panel 1.0.0-rc.32 und Agent 0.5.0-rc.21."
         }
       }
     },
