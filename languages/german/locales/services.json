@@ -1871,7 +1871,8 @@
         "GAME_MOD": "Spielvariante (ra / cnc / d2k)",
         "ADVERTISE_ONLINE": "In öffentlicher Serverliste anzeigen",
         "ENABLE_SINGLEPLAYER": "Einen menschlichen Spieler mit Bots erlauben",
-        "JOIN_PASSWORD": "Beitrittspasswort (optional)"
+        "JOIN_PASSWORD": "Beitrittspasswort (optional)",
+        "PAUSE_EMPTY": "Park ohne verbundene Spieler pausieren"
       },
       "recipes": {
         "assaultcube": {
@@ -1933,6 +1934,9 @@
         },
         "openra": {
           "help": "OpenRA playtest-20261026 erfordert passende Testclients, nicht den älteren stabilen Client. Benötigt Panel 1.0.0-rc.43 und Agent 0.5.0-rc.32. Ein Egg: ra = Red Alert, cnc = Tiberian Dawn, d2k = Dune 2000. 1 GiB RAM /1 GiB Speicher sowie Reserven für Daten und Sicherungen zuweisen. Gepinnte Headless-Quellen werden mit .NET 10 und gesperrten Abhängigkeitshashes gebaut; kein Installationsprogramm für Original-Spielinhalte oder Client-Audio. Standard TCP 1234; die Zuweisung wird bei jedem Start erzwungen. Öffentliche/LAN-Ankündigung, UPnP, GeoIP, IP-Freigabe, entfernte Kartenabfragen und Replays sind standardmäßig aus. Nicht aufgelistet bedeutet nicht privat: optionales Beitrittspasswort mit 12–64 ASCII-Buchstaben, Ziffern, Punkt, Unterstrich, Tilde, Plus, Schrägstrich oder Bindestrich. Es bleibt in einer privaten Datei außerhalb der Prozessargumente. Konsole nur zur Ausgabe. SIGINT beendet den Prozess mit Status130 ohne OOM oder erzwungenes Beenden; keine Zusage persistenter Spielsicherungen. Lobbygröße hängt von der Karte ab. Drei Originalbanner sind wählbar. Vollständiger Clientbeitritt, öffentliche Auflistung und Spielerlast sind Bereitstellungstests."
+        },
+        "openrct2": {
+          "help": "OpenRCT2 0.5.8 ohne grafische Oberfläche, Linux amd64. Erfordert Panel 1.0.0-rc.44 /Agent 0.5.0-rc.33. 1 GiB RAM /1 GiB Speicher sowie Reserven für Parks und Sicherungen zuweisen. Der erste Image-Bau kompiliert gepinnte offizielle Quellen seriell; keine Original-Spielinhalte, Musik oder Skriptplugins werden heruntergeladen. Ein kleiner Upstream-Testpark ermöglicht den ersten Start. Aktueller Park: userdata/save/managed.park; eigenen kompatiblen Park bei gestopptem Dienst dort hochladen. Ein ungültiger vorhandener Park wird niemals durch den Beispielpark ersetzt. Standard TCP11753 wird vom Panel zugewiesen und erzwungen. Öffentliche Auflistung ist standardmäßig aus; nicht aufgelistet bedeutet nicht privat. Optionales JOIN_PASSWORD: 12–64 ASCII-Buchstaben, Ziffern oder ._~+/-. Es bleibt in privater config.ini außerhalb von Argumenten/Logs. Leere Parks pausieren standardmäßig. Die Konsole nimmt native Befehle an. Stop und quit/exit/close erfordern zuerst eine neue bestätigte Parksicherung und anschließend normales Beenden mit Status0. Bei Speicherfehlern bleibt der Dienst zur Wiederherstellung aktiv. Passende Netzwerkversion: 0.5.8-0. Clientbeitritt und belastete Parks bleiben Bereitstellungstests."
         }
       }
     },

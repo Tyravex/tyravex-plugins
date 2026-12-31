@@ -6,12 +6,12 @@ This repository contains official plugin sources, language packs, build and veri
 
 ## Current source and published packages
 
-German Language Pack **1.2.55** adds native Left 4 Dead 2 game modes, reviewed campaign starts and Steam platform validation guidance. It adds Luanti / Minetest Game allocation, preserved worlds, source provenance and log-only console guidance. The exact English reference is stored in `tests/references/german/1.2.65/en`. Preparing sources or a ZIP does not publish an update.
+German Language Pack **1.2.55** adds native Left 4 Dead 2 game modes, reviewed campaign starts and Steam platform validation guidance. It adds Luanti / Minetest Game allocation, preserved worlds, source provenance and log-only console guidance. The exact English reference is stored in `tests/references/german/1.2.66/en`. Preparing sources or a ZIP does not publish an update.
 
 
 Luanti guidance identifies the headless build provider and the separately pinned official game sources. It explains allocated UDP, persistent world/configuration data and the log-only console; this pack does not enable ncurses input or update a running service.
 
-The public registry serves German **1.2.65**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
+The public registry serves German **1.2.66**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
 
 Reviewed native source packages are listed in native-plugins.json: [Support Center](integrations/support-center/README.md) **0.4.0**, [User Last Seen](integrations/user-last-seen/README.md) **0.2.1**, and [Discord Notifications](integrations/discord-notifications/README.md) **0.1.0**. Published source metadata, a panel's compiled capabilities and installed database state are distinct. Native packages require a compatible reviewed panel build; the language/theme ZIP installer cannot load arbitrary backend code.
 
@@ -315,3 +315,5 @@ German Language Pack **1.2.63** adds Sandstorm allocation, privacy and verified 
 German Language Pack **1.2.64** adds Operation: Harsh Doorstop native Steam transport and lifecycle guidance.
 
 German Language Pack **1.2.65** adds OpenRA variants, matching-playtest guidance and private joining-password help.
+
+German Language Pack **1.2.66** adds OpenRCT2 park files, allocation, native console and save-before-quit guidance.
