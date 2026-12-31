@@ -1847,6 +1847,9 @@
         },
         "impostor": {
           "help": "Impostor 1.10.10 für Among Us mit festgelegter ASP.NET-Core-10-Laufzeit. Benötigt dieselbe zugewiesene TCP-/UDP-Portnummer und eine vom Administrator konfigurierte IPv4-Adresse. Matchmaking veröffentlicht die zugewiesene Adresse und den Port automatisch. Andere gültige config.json-Optionen und Plugins bleiben erhalten. Aktuelle Among-Us-Clients benötigen einen separat eingerichteten HTTPS-Reverse-Proxy und eine Regionsdatei; direktes HTTP dient nur lokaler Diagnose. Client-Verbindungen und Mod-Kompatibilität erfordern separate Tests. Konsoleneingaben werden nicht angeboten."
+        },
+        "nanolimbo": {
+          "help": "NanoLimbo 1.14.0 mit Java 21 ist eine kleine eigenständige Minecraft-Wartelobby, keine Survival-Engine und kein Proxy. Ein zugewiesener TCP-Port ist erforderlich. Das Panel setzt Bind-Adresse, Port, Spielerlimit und Beschreibung erneut; andere gültige YAML-Blockeinstellungen bleiben erhalten. Komplexe oder mehrdeutige Zuordnungsschlüssel werden ohne Überschreiben der Datei abgelehnt. Normales Stoppen verwendet den Befehl stop. Identitätsweiterleitung und Proxy-Schutz separat konfigurieren; Survival-Welt- und Mod-Werkzeuge gelten hier nicht."
         }
       }
     }
