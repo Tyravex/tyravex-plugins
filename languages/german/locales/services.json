@@ -672,7 +672,16 @@
         "BACKUP_ENGINE_OUTPUT_LIMIT": "Die Sicherungsengine lieferte zu viele Diagnosedaten. Prüfe die Knotenprotokolle.",
         "BACKUP_DELETION_PENDING": "Die Löschung dieser Sicherung wurde unterbrochen. Versuche erneut, sie zu löschen, bevor du sie weiter verwendest.",
         "BACKUP_DOWNLOAD_INVALID": "Der Sicherungsdownload ist unvollständig oder die Integritätsprüfung ist fehlgeschlagen. Es wurde kein vollständiger Download bestätigt. Aktualisiere die Ansicht und versuche es erneut.",
-        "SERVICE_TRANSFER_ACTIVE": "Dienst oder Knoten ist beschäftigt, nicht verfügbar oder durch eine aktive Übertragung reserviert."
+        "SERVICE_TRANSFER_ACTIVE": "Dienst oder Knoten ist beschäftigt, nicht verfügbar oder durch eine aktive Übertragung reserviert.",
+        "RUST_WIPE_PROFILE_REQUIRED": "Wähle vor der Installation das Profil Auto Wipe, um Zeitpläne zum Zurücksetzen einzurichten.",
+        "RUST_WIPE_CONFIRMATION_REQUIRED": "Prüfe den Umfang und bestätige das Löschen ausdrücklich.",
+        "RUST_WIPE_SCOPE_INVALID": "Wähle nur die Karte oder die Karte und Baupläne.",
+        "RUST_WIPE_NO_SAVES": "Keine unterstützten Rust-Kartenspeicherstände gefunden; keine Dateien wurden gelöscht.",
+        "RUST_WIPE_AGENT_REQUIRED": "Aktualisiere den Knoten-Agenten auf eine Version mit Rust-Unterstützung.",
+        "RUST_WIPE_OUTCOME_UNKNOWN": "Das Ergebnis des Zurücksetzens ist nicht bestätigt. Prüfe den Vorgang und die Sicherung vor einem erneuten Versuch.",
+        "RUST_WIPE_SAFETY_BACKUP_AVAILABLE": "Das Zurücksetzen wurde nicht abgeschlossen. Eine geprüfte Sicherung ist verfügbar; prüfe die Dateien vor dem Neustart.",
+        "RUST_CONTROLS_UNAVAILABLE": "Die private Rust-Steuerung ist nicht verfügbar. Prüfe den Agent-Helper und die Startkonfiguration.",
+        "RUST_SHUTDOWN_UNCONFIRMED": "Speichern und Beenden von Rust konnten nicht bestätigt werden. Prüfe Protokolle und Dienststatus vor einem weiteren Vorgang."
       },
       "fullVolumeBackup": "Vollständige Sicherung von Software und Daten",
       "backupStorage": {
@@ -725,7 +734,9 @@
       "actions": {
         "RESTART": "Dienst neu starten",
         "STOP": "Dienst herunterfahren",
-        "BACKUP": "Sicherung erstellen"
+        "BACKUP": "Sicherung erstellen",
+        "RUST_WIPE_MAP": "Rust: Karte zurücksetzen (Baupläne behalten)",
+        "RUST_WIPE_ALL": "Rust: Karte und Baupläne zurücksetzen"
       },
       "cadences": {
         "ONCE": "Einmalig",
@@ -773,7 +784,8 @@
       "allResults": "Alle Ergebnisse",
       "showAllRules": "Alle Zeitpläne anzeigen",
       "toggleNote": "Das Deaktivieren verhindert zukünftige Termine. Eine aktive Ausführung wird mit ihren bisherigen Einstellungen abgeschlossen.",
-      "firstPage": "Erste Verlaufsseite"
+      "firstPage": "Erste Verlaufsseite",
+      "rustWipeConsent": "Ich erlaube bei jeder Ausführung das Stoppen des Dienstes, das Erstellen und Prüfen einer vollständigen Projektsicherung und danach das Löschen der ausgewählten Kartenspeicherstände sowie, nur beim zweiten Umfang, der Baupläne. Konfiguration, Administratoren, Sperren und Rust+-Tokens bleiben erhalten. Ohne ausgewählte Fortsetzung bleibt der Dienst gestoppt."
     },
     "envFile": {
       "loaded": "Die Werte aus der .env-Datei wurden in die Felder geladen.",
@@ -1790,7 +1802,9 @@
       "fields": {
         "SERVER_NAME": "Servername",
         "LAN_ONLY": "Lokaler Modus (offline)",
-        "CLUSTER_TOKEN": "Klei-Servertoken"
+        "CLUSTER_TOKEN": "Klei-Servertoken",
+        "WORLD_SEED": "Welt-Seed",
+        "WORLD_SIZE": "Weltgröße"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1798,6 +1812,9 @@
       "recipes": {
         "dont-starve-together": {
           "help": "Standardmäßig wird eine lokale Master-Welt ohne Höhlen eingerichtet. Der Onlinemodus erfordert einen eigenen Servertoken vom Klei-Konto. Das Token bleibt nach dem Speichern verborgen; Änderungen gelten beim nächsten Start. Ports vergibt der Administrator. Spielerbeitritt und Onlinemodus müssen separat geprüft werden. Der Administrator muss einen UDP-Pool für einen freien Hauptport zwischen 10998 und 11018 sowie die nächsten zwei Ports bereitstellen. Dieses Egg behält den Bereich in beiden Modi bei, da lokales DST sonst selbst auf Port 10999 wechselt."
+        },
+        "rust": {
+          "help": "Nativer Rust-Server für Linux (mindestens 12 GiB RAM). Das Panel weist die UDP-Spiel- und Abfrageports zu. WebRCON bleibt privat; Rust+ und externe Mod-Loader sind nicht aktiviert."
         }
       }
     },
@@ -1858,6 +1875,11 @@
           "help": "Luanti 5.18.0 ohne Spielclient: der in der offiziellen Dokumentation genannte Headless-Build von ROllerozxa mit festgelegten offiziellen Minetest-Game-Quellen. Das Panel weist einen UDP-Port zu und erhält die Welt sowie einfache minetest.conf-Einstellungen. LAN_ONLY deaktiviert die öffentliche Serverliste, nicht den Zugriff. Konsolenprotokolle sind verfügbar; interaktive ncurses-Eingaben sind nicht aktiviert. Unterstützung ab Panel 1.0.0-rc.24 und Agent 0.5.0-rc.13."
         }
       }
+    },
+    "rust": {
+      "profileTitle": "Rust-Profil",
+      "profileHelp": "Standard und Auto Wipe verwenden denselben Rust-Installer, dieselben Daten und öffentlichen Ports. Wähle das Profil vor der Installation.",
+      "noImplicitWipe": "Auto Wipe erstellt oder aktiviert keinen Zeitplan. Wähle nach der Installation Umfang und Termin unter Zeitpläne und bestätige das Löschen ausdrücklich."
     }
   }
 }
