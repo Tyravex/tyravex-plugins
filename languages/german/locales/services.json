@@ -1873,6 +1873,9 @@
         },
         "luanti": {
           "help": "Luanti 5.18.0 ohne Spielclient: der in der offiziellen Dokumentation genannte Headless-Build von ROllerozxa mit festgelegten offiziellen Minetest-Game-Quellen. Das Panel weist einen UDP-Port zu und erhält die Welt sowie einfache minetest.conf-Einstellungen. LAN_ONLY deaktiviert die öffentliche Serverliste, nicht den Zugriff. Konsolenprotokolle sind verfügbar; interaktive ncurses-Eingaben sind nicht aktiviert. Unterstützung ab Panel 1.0.0-rc.24 und Agent 0.5.0-rc.13."
+        },
+        "sauerbraten": {
+          "help": "Nativer Linux-Server für Cube 2: Sauerbraten mit festgelegtem Collect-Edition-Paket. Zwei zugewiesene UDP-Ports; LAN-Erkennung wird nicht veröffentlicht. LAN_ONLY deaktiviert den öffentlichen Listeneintrag, nicht den Zugriff. Optionales Admin-Passwort: 16–64 Buchstaben, Ziffern oder . _ ~ + / -. Einfache Einstellungen bleiben erhalten; CubeScript-Blöcke und Ersetzungen müssen ausdrücklich umgewandelt werden. Nur Konsolenausgabe. Unterstützung ab Panel 1.0.0-rc.28 und Agent 0.5.0-rc.17."
         }
       }
     },
