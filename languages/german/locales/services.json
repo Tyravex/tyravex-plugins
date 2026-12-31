@@ -1812,7 +1812,10 @@
         "STARTUP_MAP": "Startkarte",
         "FACTORY": "Spielmodus",
         "SERVER_TYPE": "Netzwerkmodus",
-        "GAME_MODE": "Spielmodus"
+        "GAME_MODE": "Spielmodus",
+        "JOIN_PASSWORD": "Optionales Spielerpasswort",
+        "ADVERTISE_ONLINE": "In öffentlicher Serverliste anzeigen",
+        "MAX_TICK_RATE": "Maximale Server-Tickrate"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1853,6 +1856,9 @@
         },
         "operation-harsh-doorstop": {
           "help": "Offizieller nativer Linux-Server für Operation: Harsh Doorstop, anonyme Steam-App 950900, public-Zweig. Erfordert Panel 1.0.0-rc.42 und Agent 0.5.0-rc.31. 2 GiB RAM /10 GiB Speicher sowie Reserven für Daten und Sicherungen zuweisen. Erstes Standardprofil: AAS Test Map mit 1–8 Plätzen. Das Panel erzwingt UDP-Spiel-/Abfrageports, normalerweise 7777/7778; der Abfrageport ersetzt den Herstellerstandard 27005. Der normale SteamNetDriver verwaltet den Spieltransport; A2S bestätigt weder einen direkten Spiel-UDP-Socket noch einen authentifizierten Clientbeitritt. Ein separater LAN-Test öffnete den direkten UDP-Socket, beantwortete aber A2S nicht mehr und gehört daher nicht zum ersten Profil. Namen erlauben 1–64 ASCII-Buchstaben, Ziffern, Leerzeichen, Punkte, Unterstriche, Klammern und Bindestriche; Beginn mit Buchstabe/Ziffer. Dies verhindert Unreal-Argumentinjektion; keine eigenen Anführungszeichen ergänzen. Eigene INI-Dateien und wiederholte Unreal-Arrays bleiben unverändert. Nur bei gestopptem Server bearbeiten, da das Spiel beim Beenden Konfiguration schreibt. Konsole nur zur Ausgabe. SIGTERM beendet die Engine mit Status143 ohne OOM oder erzwungenes Beenden; keine Zusage einer persistenten Weltsicherung. Kein Aktivieren von RCON, automatischer Workshop, Beitrittspasswort oder Clientinhalte. Öffentliche Auflistung, Firewall/NAT, Steam-Verbindung, Clientbeitritt und Spielerlast sind Bereitstellungstests."
+        },
+        "jc3mp": {
+          "help": "Just Cause 3 Multiplayer, natives Linux amd64, Steam-App 619960. Erfordert Panel 1.0.0-rc.46 und Agent 0.5.0-rc.35. Zunächst 512 MiB RAM und 2 GiB Speicher plus Reserven für Pakete und Sicherungen zuweisen. Das Panel vergibt standardmäßig UDP4200 für das Spiel, UDP4201 für Steam-Abfragen und TCP4203 für Paketdownloads; Ports werden bei jedem Start erzwungen. Öffentliche Auflistung ist standardmäßig aus. Das optionale Spielerpasswort enthält 12–64 ASCII-Buchstaben, Ziffern oder ._~+/- und erscheint weder in Prozessargumenten noch Logs. Private config.json bewahrt weitere Eigentümereinstellungen. MAX_TICK_RATE erlaubt 10–60; ein Grenzwert, keine Leistungsgarantie. Die mitgelieferten Pakete chat, freeroam und spawn-menu laden nur ohne eigene Pakete; alle gewünschten Beispiele kopieren, bevor ein eigenes Paketverzeichnis hinzugefügt wird. Der Upload eines lokalen Logos zum Anbieter ist deaktiviert. Native Konsole: perf, stats, quit und exit. Normales Stoppen sendet quit und schließt Kindprozess-stdin, ohne Shell oder automatisches Kill. Zwei echte Manager-Zyklen endeten mit Status0 ohne OOM. A2S-Antwort, echte Spielerbeitritte, eigene Pakete, öffentliche Liste und Spielerlast bleiben Bereitstellungstests. Standard-Freeroam ist keine persistente Welt."
         }
       }
     },
