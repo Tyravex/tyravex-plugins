@@ -1872,7 +1872,9 @@
         "ADVERTISE_ONLINE": "In öffentlicher Serverliste anzeigen",
         "ENABLE_SINGLEPLAYER": "Einen menschlichen Spieler mit Bots erlauben",
         "JOIN_PASSWORD": "Beitrittspasswort (optional)",
-        "PAUSE_EMPTY": "Park ohne verbundene Spieler pausieren"
+        "PAUSE_EMPTY": "Park ohne verbundene Spieler pausieren",
+        "WORLD_NAME": "Name der Hauptkarte",
+        "USE_WHITELIST": "Zugriff auf Konten der Positivliste beschränken"
       },
       "recipes": {
         "assaultcube": {
@@ -1937,6 +1939,9 @@
         },
         "openrct2": {
           "help": "OpenRCT2 0.5.8 ohne grafische Oberfläche, Linux amd64. Erfordert Panel 1.0.0-rc.44 /Agent 0.5.0-rc.33. 1 GiB RAM /1 GiB Speicher sowie Reserven für Parks und Sicherungen zuweisen. Der erste Image-Bau kompiliert gepinnte offizielle Quellen seriell; keine Original-Spielinhalte, Musik oder Skriptplugins werden heruntergeladen. Ein kleiner Upstream-Testpark ermöglicht den ersten Start. Aktueller Park: userdata/save/managed.park; eigenen kompatiblen Park bei gestopptem Dienst dort hochladen. Ein ungültiger vorhandener Park wird niemals durch den Beispielpark ersetzt. Standard TCP11753 wird vom Panel zugewiesen und erzwungen. Öffentliche Auflistung ist standardmäßig aus; nicht aufgelistet bedeutet nicht privat. Optionales JOIN_PASSWORD: 12–64 ASCII-Buchstaben, Ziffern oder ._~+/-. Es bleibt in privater config.ini außerhalb von Argumenten/Logs. Leere Parks pausieren standardmäßig. Die Konsole nimmt native Befehle an. Stop und quit/exit/close erfordern zuerst eine neue bestätigte Parksicherung und anschließend normales Beenden mit Status0. Bei Speicherfehlern bleibt der Dienst zur Wiederherstellung aktiv. Passende Netzwerkversion: 0.5.8-0. Clientbeitritt und belastete Parks bleiben Bereitstellungstests."
+        },
+        "mcgalaxy": {
+          "help": "ClassiCube / MCGalaxy 1.9.5.5, natives Linux amd64. Erfordert Panel 1.0.0-rc.45 /Agent 0.5.0-rc.34. Gepinnte Quellen werden für .NET 10 ausschließlich mit SQLite gebaut; kein Mono, veraltetes .NET6, MySQL-Treiber oder entfernter Compiler. Zunächst 512 MiB RAM /512 MiB Speicher plus Reserven für Karten und Sicherungen zuweisen. Das Panel vergibt TCP25565 und erzwingt den Port bei jedem Start. Öffentliche Auflistung ist standardmäßig aus; Identitätsprüfung bleibt auch im LAN verpflichtend. Gültiges ClassiCube-Konto und offizielle HTTPS-Anmeldung verwenden; nicht aufgelistet bedeutet nicht privat. Die optionale Positivliste begrenzt bekannte Konten und wird über die native Konsole verwaltet. WORLD_NAME ist ein sicherer Kartenname, kein Pfad. Gültige native .lvl-Karten und SQLite bleiben erhalten; beschädigte Hauptkarten blockieren den Start vor automatischer Neugenerierung. Native Konsole, etwa /save main und /shutdown 1, ohne Shellzugriff. Normales Stoppen speichert und beendet mit Status0. Programm-Selbstaktualisierung, interner Neustart, IP-Weiterleitung, Webclient und IRC sind deaktiviert. Echter authentifizierter Spielerbeitritt, öffentliche Auflistung, eigene Plugins und große Karten bleiben Bereitstellungstests."
         }
       }
     },
