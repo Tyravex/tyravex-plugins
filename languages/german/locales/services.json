@@ -1811,7 +1811,8 @@
         "PAUSE_WHEN_EMPTY": "Ohne Spieler pausieren",
         "STARTUP_MAP": "Startkarte",
         "FACTORY": "Spielmodus",
-        "SERVER_TYPE": "Netzwerkmodus"
+        "SERVER_TYPE": "Netzwerkmodus",
+        "GAME_MODE": "Spielmodus"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1834,6 +1835,9 @@
         },
         "garrys-mod": {
           "help": "Nativer Garrys-Mod-Sandbox-Server unter Linux aus dem stabilen Steam App 4020. gm_construct oder gm_flatgrass auswählen; MAX_PLAYERS erlaubt 1–32. LAN_ONLY=1 ist lokal. Für Internetbetrieb ausdrücklich 0 wählen und gemäß Facepunch einen eigenen Steam Game Server Login Token in garrysmod/cfg/server.cfg konfigurieren. Keine fremden Tokens oder Kontogeheimnisse werden verwendet. Das Panel weist Spiel-UDP zu; TCP-RCON, SourceTV und feste LAN-Erkennung werden nicht veröffentlicht. Keine automatischen Workshop-Sammlungen, fremden Spielinhalte oder Beta-Zweige. Die Anwendungskonsole unterstützt native Befehle; Stop sendet quit. Erfordert Panel 1.0.0-rc.32 und Agent 0.5.0-rc.21."
+        },
+        "left-4-dead-2": {
+          "help": "Nativer Left-4-Dead-2-Server unter Linux, Steam App 222860. Ein Egg bietet Co-op, Realism und Versus mit geprüften Startkarten von Dead Center/Dark Carnival. Das Spiel bestimmt die Standardplätze: 4 in Co-op/Realism, 8 in Versus. Keine Modifikation für zusätzliche Spieler wird installiert. LAN_ONLY=1 ist lokal; für Internetbetrieb bewusst 0 wählen und Routing sowie Steam-Lobbys separat prüfen. Das Panel weist Spiel-/Abfrage-UDP zu; TCP-RCON, SourceTV und feste LAN-/Client-Sockets bleiben unveröffentlicht. Die Anwendungskonsole unterstützt native Befehle; Stop sendet quit. Der offizielle Download endet mit einer Linux-ELF-Prüfung; Windows-Dateien werden nie ausgeführt. Erfordert Panel 1.0.0-rc.33 und Agent 0.5.0-rc.22."
         }
       }
     },
