@@ -1838,6 +1838,9 @@
         },
         "left-4-dead-2": {
           "help": "Nativer Left-4-Dead-2-Server unter Linux, Steam App 222860. Ein Egg bietet Co-op, Realism und Versus mit geprüften Startkarten von Dead Center/Dark Carnival. Das Spiel bestimmt die Standardplätze: 4 in Co-op/Realism, 8 in Versus. Keine Modifikation für zusätzliche Spieler wird installiert. LAN_ONLY=1 ist lokal; für Internetbetrieb bewusst 0 wählen und Routing sowie Steam-Lobbys separat prüfen. Das Panel weist Spiel-/Abfrage-UDP zu; TCP-RCON, SourceTV und feste LAN-/Client-Sockets bleiben unveröffentlicht. Die Anwendungskonsole unterstützt native Befehle; Stop sendet quit. Der offizielle Download endet mit einer Linux-ELF-Prüfung; Windows-Dateien werden nie ausgeführt. Erfordert Panel 1.0.0-rc.33 und Agent 0.5.0-rc.22."
+        },
+        "left-4-dead": {
+          "help": "Nativer Left-4-Dead-Server unter Linux aus dem offiziellen Steam App 222840. Geprüfte Co-op-Startkarten: No Mercy oder Blood Harvest. Das Spiel bestimmt die Standardplätze; keine zusätzlichen Spieler-Mods werden installiert. LAN_ONLY=1 ist lokal; für Internetbetrieb bewusst 0 wählen und Routing sowie Steam-Lobbys separat prüfen. Das Panel weist Spiel-/Abfrage-UDP zu; TCP-RCON, SourceTV und feste LAN-/Client-Sockets bleiben unveröffentlicht. Die Anwendungskonsole unterstützt native Befehle; Stop sendet quit. Eigene Dateien bleiben erhalten; vor Steam-Validierung sichern. Andere Spielmodi benötigen kompatible Karten und eigene Abnahmetests. Erfordert Panel 1.0.0-rc.34 und Agent 0.5.0-rc.23."
         }
       }
     },
