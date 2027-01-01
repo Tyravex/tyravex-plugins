@@ -1823,7 +1823,8 @@
         "SAVE_NAME": "Name des Weltspielstands",
         "WORLD_ID": "Weltkennung (leer: beibehalten)",
         "DIFFICULTY": "Weltschwierigkeit",
-        "SERVER_REGION": "Serverregion"
+        "SERVER_REGION": "Serverregion",
+        "STARTING_LOCATION": "Startgebiet"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1891,6 +1892,9 @@
         },
         "holdfast-naw": {
           "help": "Nativer Linux-Server für Holdfast: Nations At War / Frontlines. Benötigt Panel RC.56 und Agent RC.45. Spiel-UDP und Abfrage-UDP auf Spielport + 1 zuweisen. Standard: 4 GiB RAM, 16 GiB Speicher und 8 Plätze; Leerlauftests sind keine Lastgarantie. Jedes Profil behält eine private Rotationsdatei. Konfigurationsimporte und native automatische Neustarts sind deaktiviert, damit zugewiesene Ports gelten. Ein leeres Administratorpasswort behält einen gültigen privaten Wert oder erzeugt einen neuen; ein leeres Beitrittspasswort öffnet den Server. SIGINT beendet den geprüften Build mit Code 0. Nur Konsolenausgabe. Rundenstatus ist temporär; Konfiguration und Moderationsdateien sichern. Authentifizierte Spieler, öffentliche Verbindungen, eigene Karten/Mods und Last müssen beim Einsatz getestet werden."
+        },
+        "satisfactory": {
+          "help": "Nativer Linux-Server für Satisfactory. Benötigt Panel RC.57 und Agent RC.46. Standard: 8 GiB RAM, 16 GiB Speicher und vier Plätze (1–4). Spiel-UDP/TCP sowie zuverlässiges TCP auf Spielport + 1 zuweisen. Vor dem ersten Start ein separates Administratorpasswort setzen; Beitrittspasswort ist optional. Erstzuordnung und Welterstellung erfolgen über geprüftes Loopback-TLS vor dem öffentlichen Start. Stop speichert die Welt und verwendet die authentifizierte API. Geheimnisse erscheinen weder in Spielargumenten noch in der sichtbaren Konsole. Das gesamte gestoppte Volume sichern, einschließlich verstecktem Home, Einstellungen, privatem API-Status und Zertifikaten. Weltname und Startgebiet gelten nur für die erste Welt und ersetzen keine vorhandenen Spielstände. Unterbrochene Initialisierung erst prüfen, nicht erneut erstellen. Der Server-Manager im Spiel kann um Vertrauen für das Dienstzertifikat bitten. Nur Konsolenausgabe. Spielerbeitritt, öffentliche Verbindungen, andere Startgebiete und Last benötigen Einsatztests."
         }
       }
     },
