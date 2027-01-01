@@ -1815,7 +1815,8 @@
         "GAME_MODE": "Spielmodus",
         "JOIN_PASSWORD": "Optionales Spielerpasswort",
         "ADVERTISE_ONLINE": "In öffentlicher Serverliste anzeigen",
-        "MAX_TICK_RATE": "Maximale Server-Tickrate"
+        "MAX_TICK_RATE": "Maximale Server-Tickrate",
+        "FPS_LIMIT": "Server-Bildratenlimit"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1859,6 +1860,9 @@
         },
         "jc3mp": {
           "help": "Just Cause 3 Multiplayer, natives Linux amd64, Steam-App 619960. Erfordert Panel 1.0.0-rc.46 und Agent 0.5.0-rc.35. Zunächst 512 MiB RAM und 2 GiB Speicher plus Reserven für Pakete und Sicherungen zuweisen. Das Panel vergibt standardmäßig UDP4200 für das Spiel, UDP4201 für Steam-Abfragen und TCP4203 für Paketdownloads; Ports werden bei jedem Start erzwungen. Öffentliche Auflistung ist standardmäßig aus. Das optionale Spielerpasswort enthält 12–64 ASCII-Buchstaben, Ziffern oder ._~+/- und erscheint weder in Prozessargumenten noch Logs. Private config.json bewahrt weitere Eigentümereinstellungen. MAX_TICK_RATE erlaubt 10–60; ein Grenzwert, keine Leistungsgarantie. Die mitgelieferten Pakete chat, freeroam und spawn-menu laden nur ohne eigene Pakete; alle gewünschten Beispiele kopieren, bevor ein eigenes Paketverzeichnis hinzugefügt wird. Der Upload eines lokalen Logos zum Anbieter ist deaktiviert. Native Konsole: perf, stats, quit und exit. Normales Stoppen sendet quit und schließt Kindprozess-stdin, ohne Shell oder automatisches Kill. Zwei echte Manager-Zyklen endeten mit Status0 ohne OOM. A2S-Antwort, echte Spielerbeitritte, eigene Pakete, öffentliche Liste und Spielerlast bleiben Bereitstellungstests. Standard-Freeroam ist keine persistente Welt."
+        },
+        "nuclear-option": {
+          "help": "Nuclear Option 0.35.4, nativer Linux-amd64-Steam-Server. Erfordert Panel 1.0.0-rc.48 und Agent 0.5.0-rc.37. Zunächst 2 GiB RAM und 4 GiB Speicher plus Missions- und Sicherungsreserven zuweisen; Leerlauftests bestimmen keine Spieler- oder KI-Kapazität. MAX_PLAYERS erlaubt 1–16, FPS_LIMIT 10–60, standardmäßig 30. Das Panel vergibt benachbarte UDP-Spiel- und Abfrageports, standardmäßig 7777/7778, und erzwingt sie bei jedem Start in der privaten DedicatedServerConfig.json. Öffentliche Auflistung ist standardmäßig aus. Optionales JOIN_PASSWORD erlaubt 12–64 sichere ASCII-Zeichen und erscheint weder in Prozessargumenten noch ausgegebenen Logs. Missionsrotation, Mitarbeiterlisten, Sperrdateien, Zeitwerte und weitere Eigentümereinstellungen bleiben erhalten. Die Standardrotation enthält Escalation, Terminal Control und Cold Front. Missionen und Telemetrie liegen im Dienstverzeichnis; Telemetrie ist standardmäßig aus. Konsole nur zur Ausgabe; die optionale TCP-Befehlsschnittstelle wird weder aktiviert noch veröffentlicht. Normales Stoppen nutzt SIGINT und muss mit Status 0 ohne OOM enden. Den gesamten gestoppten Dienst sichern. Steam-Anmeldung, Bereitschaft, UDP-Abfragesocket und Datenerhalt wurden geprüft. A2S-Antworten, direkter UDP-Spiel-Listener, authentifizierte Spielerbeitritte, öffentliche Erreichbarkeit und aktive Missionen bleiben Bereitstellungstests."
         }
       }
     },
