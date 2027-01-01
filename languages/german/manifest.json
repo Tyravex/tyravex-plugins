@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "tyravex.language.german",
   "type": "language",
-  "version": "1.2.71",
+  "version": "1.2.72",
   "language": {
     "code": "de",
     "name": "German",

@@ -1818,7 +1818,8 @@
         "MAX_TICK_RATE": "Maximale Server-Tickrate",
         "FPS_LIMIT": "Server-Bildratenlimit",
         "SERVER_MODE": "Servermodus (PvP / PvE / Koop)",
-        "ADMIN_EOS_ID": "EOS-Kennung des Administrators"
+        "ADMIN_EOS_ID": "EOS-Kennung des Administrators",
+        "ADMIN_PASSWORD": "Privates Administratorpasswort"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1868,6 +1869,9 @@
         },
         "longvinter": {
           "help": "Longvinter, nativer Linux-amd64-Steam-Server; geprüfter öffentlicher Build 27764265. Erfordert Panel 1.0.0-rc.49 und Agent 0.5.0-rc.38. Zunächst 4 GiB RAM und 4 GiB Speicher plus Welt- und Sicherungsreserven zuweisen; mit 2 GiB wurde das Speicherlimit des Testcontainers überschritten. Leerlaufmessungen bestimmen keine Spielerkapazität. Ein Egg bietet PvP, PvE und Koop; MAX_PLAYERS erlaubt 1–16. Das Panel vergibt einen UDP-Port, standardmäßig 7777, und erzwingt ihn bei jedem Start. Optionales JOIN_PASSWORD erlaubt 12–64 ASCII-Buchstaben/Ziffern. ADMIN_EOS_ID ist eine vom Eigentümer gewählte EOS-Kennung mit 32 Hexadezimalzeichen, keine numerische Steam64-ID. Standardmäßig erhält niemand Administratorrechte. Beim Beenden entfernt der Server einige INI-Dateien: Der Launcher hält private Engine.ini-Bytes in .tyravex-longvinter vor und stellt Game.ini aus Game.ini.backup wieder her. Integrationsdaten werden weder im Egg eingebettet noch ausgegeben. Weitere Eigentümerregeln, Arrays, Kommentare und Spielstände bleiben erhalten. Nativer täglicher Neustart ist aus; Panel-Zeitpläne verwenden. Konsole nur zur Ausgabe. Stop nutzt SIGINT; die native Engine-Bereinigung endet mit 130 statt 0. Den gesamten gestoppten Dienst einschließlich Konfigurationskopien sichern. Authentifizierte Spielerbeitritte, öffentliche Auflistung, Administratorrechte und das Speichern noch nicht gesicherter Spieleraktionen bleiben Bereitstellungstests. Keine A2S-Antwort oder Umschaltung öffentlicher Auflistung zugesichert."
+        },
+        "mordhau": {
+          "help": "Mordhau, nativer Linux-amd64-Steam-Server; geprüfter öffentlicher Build 16147292. Erfordert Panel 1.0.0-rc.50 und Agent 0.5.0-rc.39. Zunächst 4 GiB RAM und 8 GiB Speicher sowie Reserven für Eigentümerdaten und Sicherungen zuweisen. Ein Egg bietet FFA_ThePit, TDM_Camp und SKM_Grad; vorhandene Kartenrotationen bleiben erhalten. MAX_PLAYERS erlaubt 1–16, MAX_TICK_RATE 20–60. Drei aufeinanderfolgende UDP-Zuweisungen werden reserviert: Spiel, Beacon und Abfrage. Spiel- und Beacon-Listener wurden bestätigt; für diesen Build wurden weder Abfrage-Listener noch A2S-Antwort nachgewiesen. Die Reservierung allein ermöglicht keine verifizierte Spielerabfrage. Optionale JOIN_PASSWORD und ADMIN_PASSWORD erlauben 12–64 ASCII-Buchstaben, Ziffern oder ._~+/-. Ein leeres Administratorfeld behält ein gültiges vorhandenes privates Passwort oder erzeugt einen privaten Zufallswert; kein gemeinsames Standardpasswort. Zugangsdaten bleiben in der privaten Game.ini und gelangen nicht in Prozessargumente. Weitere Kommentare, wiederholte Unreal-Arrays und Moderationseinstellungen bleiben erhalten. Konfiguration im gestoppten Zustand ändern. Konsole nur zur Ausgabe. Stop verwendet SIGINT mit bis zu 120 Sekunden; die geprüfte Engine führt die Bereinigung aus und endet mit 130 ohne OOM. Den gesamten gestoppten Dienst sichern. Authentifizierte Spielerbeitritte, öffentliche Auflistung, Administratorbefehle, Mods und Lastkapazität bleiben Bereitstellungstests."
         }
       }
     },
