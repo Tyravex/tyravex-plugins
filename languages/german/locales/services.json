@@ -1819,7 +1819,8 @@
         "FPS_LIMIT": "Server-Bildratenlimit",
         "SERVER_MODE": "Servermodus (PvP / PvE / Koop)",
         "ADMIN_EOS_ID": "EOS-Kennung des Administrators",
-        "ADMIN_PASSWORD": "Privates Administratorpasswort"
+        "ADMIN_PASSWORD": "Privates Administratorpasswort",
+        "SAVE_NAME": "Name des Weltspielstands"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1872,6 +1873,9 @@
         },
         "mordhau": {
           "help": "Mordhau, nativer Linux-amd64-Steam-Server; geprüfter öffentlicher Build 16147292. Erfordert Panel 1.0.0-rc.50 und Agent 0.5.0-rc.39. Zunächst 4 GiB RAM und 8 GiB Speicher sowie Reserven für Eigentümerdaten und Sicherungen zuweisen. Ein Egg bietet FFA_ThePit, TDM_Camp und SKM_Grad; vorhandene Kartenrotationen bleiben erhalten. MAX_PLAYERS erlaubt 1–16, MAX_TICK_RATE 20–60. Drei aufeinanderfolgende UDP-Zuweisungen werden reserviert: Spiel, Beacon und Abfrage. Spiel- und Beacon-Listener wurden bestätigt; für diesen Build wurden weder Abfrage-Listener noch A2S-Antwort nachgewiesen. Die Reservierung allein ermöglicht keine verifizierte Spielerabfrage. Optionale JOIN_PASSWORD und ADMIN_PASSWORD erlauben 12–64 ASCII-Buchstaben, Ziffern oder ._~+/-. Ein leeres Administratorfeld behält ein gültiges vorhandenes privates Passwort oder erzeugt einen privaten Zufallswert; kein gemeinsames Standardpasswort. Zugangsdaten bleiben in der privaten Game.ini und gelangen nicht in Prozessargumente. Weitere Kommentare, wiederholte Unreal-Arrays und Moderationseinstellungen bleiben erhalten. Konfiguration im gestoppten Zustand ändern. Konsole nur zur Ausgabe. Stop verwendet SIGINT mit bis zu 120 Sekunden; die geprüfte Engine führt die Bereinigung aus und endet mit 130 ohne OOM. Den gesamten gestoppten Dienst sichern. Authentifizierte Spielerbeitritte, öffentliche Auflistung, Administratorbefehle, Mods und Lastkapazität bleiben Bereitstellungstests."
+        },
+        "renown": {
+          "help": "Renown, nativer Linux-amd64-Survival-Server, Steam App 1512690, geprüfter öffentlicher Build 25786307. Erfordert Panel 1.0.0-rc.51 und Agent 0.5.0-rc.40. Zunächst 8 GiB RAM / 16 GiB Speicher sowie Reserven für Daten und Sicherungen zuweisen; für zusätzliche Reserven und größere Welten sind mindestens 12 GiB RAM ratsam. Ein leerer Server benötigte im Test etwa 5,4 GiB; dies belegt keine Spielerkapazität. Zwei aufeinanderfolgende UDP-Ports sind für Spiel und Beacon vorgesehen. Kein Abfrageport, RCON oder öffentlicher TCP-Port. Ein variabler lokaler TCP-Listener gehört zum Hersteller-SDK. MAX_PLAYERS erlaubt 1–16, MAX_TICK_RATE 20–60. Leeres SAVE_NAME behält die vorhandene Welt oder verwendet bei der Erstinstallation Tyravex. Namen nativer Kontometadaten sind reserviert. Die Auswahl eines anderen Spielstands löscht den bisherigen nicht. Optionale JOIN_PASSWORD und ADMIN_PASSWORD erlauben 12–64 ASCII-Buchstaben, Ziffern oder ._~+/-. Ein leeres Administratorfeld behält ein gültiges privates Passwort oder erzeugt einen Zufallswert. Herstellerdaten werden aus begrenzten Steam-Metadaten in eine private Datei übernommen, niemals in Tyravex-Quellcode, Prozessargumente oder Diagnosen. Kommentare, Arrays und die private Sitzungseinstellung bleiben erhalten. Die Tickrate wird am tatsächlichen Redpoint-EOS-Treiber gesetzt. Konfiguration nur im gestoppten Zustand ändern. Konsole nur zur Ausgabe. Stop sendet SIGINT und wartet bis zu 120 Sekunden auf die native Bereinigung ohne OOM oder Absturz. Den gesamten gestoppten Dienst einschließlich Saved und .tyravex-renown sichern. Authentifizierte Beitritte, öffentliche Auflistung, Administratorbefehle, Mods, ausstehende Spieleraktionen und Lastkapazität bleiben Bereitstellungstests."
         }
       }
     },
