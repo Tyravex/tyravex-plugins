@@ -1816,7 +1816,9 @@
         "JOIN_PASSWORD": "Optionales Spielerpasswort",
         "ADVERTISE_ONLINE": "In öffentlicher Serverliste anzeigen",
         "MAX_TICK_RATE": "Maximale Server-Tickrate",
-        "FPS_LIMIT": "Server-Bildratenlimit"
+        "FPS_LIMIT": "Server-Bildratenlimit",
+        "SERVER_MODE": "Servermodus (PvP / PvE / Koop)",
+        "ADMIN_EOS_ID": "EOS-Kennung des Administrators"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1863,6 +1865,9 @@
         },
         "nuclear-option": {
           "help": "Nuclear Option 0.35.4, nativer Linux-amd64-Steam-Server. Erfordert Panel 1.0.0-rc.48 und Agent 0.5.0-rc.37. Zunächst 2 GiB RAM und 4 GiB Speicher plus Missions- und Sicherungsreserven zuweisen; Leerlauftests bestimmen keine Spieler- oder KI-Kapazität. MAX_PLAYERS erlaubt 1–16, FPS_LIMIT 10–60, standardmäßig 30. Das Panel vergibt benachbarte UDP-Spiel- und Abfrageports, standardmäßig 7777/7778, und erzwingt sie bei jedem Start in der privaten DedicatedServerConfig.json. Öffentliche Auflistung ist standardmäßig aus. Optionales JOIN_PASSWORD erlaubt 12–64 sichere ASCII-Zeichen und erscheint weder in Prozessargumenten noch ausgegebenen Logs. Missionsrotation, Mitarbeiterlisten, Sperrdateien, Zeitwerte und weitere Eigentümereinstellungen bleiben erhalten. Die Standardrotation enthält Escalation, Terminal Control und Cold Front. Missionen und Telemetrie liegen im Dienstverzeichnis; Telemetrie ist standardmäßig aus. Konsole nur zur Ausgabe; die optionale TCP-Befehlsschnittstelle wird weder aktiviert noch veröffentlicht. Normales Stoppen nutzt SIGINT und muss mit Status 0 ohne OOM enden. Den gesamten gestoppten Dienst sichern. Steam-Anmeldung, Bereitschaft, UDP-Abfragesocket und Datenerhalt wurden geprüft. A2S-Antworten, direkter UDP-Spiel-Listener, authentifizierte Spielerbeitritte, öffentliche Erreichbarkeit und aktive Missionen bleiben Bereitstellungstests."
+        },
+        "longvinter": {
+          "help": "Longvinter, nativer Linux-amd64-Steam-Server; geprüfter öffentlicher Build 27764265. Erfordert Panel 1.0.0-rc.49 und Agent 0.5.0-rc.38. Zunächst 4 GiB RAM und 4 GiB Speicher plus Welt- und Sicherungsreserven zuweisen; mit 2 GiB wurde das Speicherlimit des Testcontainers überschritten. Leerlaufmessungen bestimmen keine Spielerkapazität. Ein Egg bietet PvP, PvE und Koop; MAX_PLAYERS erlaubt 1–16. Das Panel vergibt einen UDP-Port, standardmäßig 7777, und erzwingt ihn bei jedem Start. Optionales JOIN_PASSWORD erlaubt 12–64 ASCII-Buchstaben/Ziffern. ADMIN_EOS_ID ist eine vom Eigentümer gewählte EOS-Kennung mit 32 Hexadezimalzeichen, keine numerische Steam64-ID. Standardmäßig erhält niemand Administratorrechte. Beim Beenden entfernt der Server einige INI-Dateien: Der Launcher hält private Engine.ini-Bytes in .tyravex-longvinter vor und stellt Game.ini aus Game.ini.backup wieder her. Integrationsdaten werden weder im Egg eingebettet noch ausgegeben. Weitere Eigentümerregeln, Arrays, Kommentare und Spielstände bleiben erhalten. Nativer täglicher Neustart ist aus; Panel-Zeitpläne verwenden. Konsole nur zur Ausgabe. Stop nutzt SIGINT; die native Engine-Bereinigung endet mit 130 statt 0. Den gesamten gestoppten Dienst einschließlich Konfigurationskopien sichern. Authentifizierte Spielerbeitritte, öffentliche Auflistung, Administratorrechte und das Speichern noch nicht gesicherter Spieleraktionen bleiben Bereitstellungstests. Keine A2S-Antwort oder Umschaltung öffentlicher Auflistung zugesichert."
         }
       }
     },
