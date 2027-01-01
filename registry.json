@@ -23,9 +23,9 @@
         }
       },
       "type": "language",
-      "version": "1.2.76",
-      "downloadUrl": "https://github.com/Tyravex/tyravex-plugins/releases/download/tyravex.language.german-v1.2.76/tyravex.language.german-1.2.76.zip",
-      "sha256": "4888e06118e47af94669cc08d80d38720c5d281d99f818190bd331ed48296035",
+      "version": "1.2.77",
+      "downloadUrl": "https://github.com/Tyravex/tyravex-plugins/releases/download/tyravex.language.german-v1.2.77/tyravex.language.german-1.2.77.zip",
+      "sha256": "4726d6570a838a24d8418f49f42503721b974e991492fe869daabf20573bbfbe",
       "category": "languages",
       "source": "official",
       "compatibility": {

@@ -1822,7 +1822,8 @@
         "ADMIN_PASSWORD": "Privates Administratorpasswort",
         "SAVE_NAME": "Name des Weltspielstands",
         "WORLD_ID": "Weltkennung (leer: beibehalten)",
-        "DIFFICULTY": "Weltschwierigkeit"
+        "DIFFICULTY": "Weltschwierigkeit",
+        "SERVER_REGION": "Serverregion"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1887,6 +1888,9 @@
         },
         "rising-world-unity": {
           "help": "Rising World Unity: nativer Linux-amd64-Server, Steam App 339010, öffentliche Version 0.9.4.5. Erfordert Panel 1.0.0-rc.54 und Agent 0.5.0-rc.43. Standard: 4 GiB RAM / 4 GiB Speicher sowie Reserven für Welten und Sicherungen. Ein Egg bietet PvE und PvP. Zuweisung: UDP/TCP-Spielport und der um eins niedrigere TCP-Port für HTTP-Abfragen; primäre Ports beginnen bei 1025. Private server.properties mit Modus 0600 behält bei leerem WORLD_NAME die vorhandene Welt. WORLD_SEED ist optional und betrifft die Welterstellung. Weltnamen erlauben bis zu 32 ASCII-Buchstaben, Ziffern, Leerzeichen, Unterstriche oder Bindestriche und beginnen alphanumerisch. JOIN_PASSWORD erlaubt 12–64 ASCII-Buchstaben, Ziffern oder ._~+/-. Zugewiesene Ports werden vor jedem Start wiederhergestellt. Der Server bleibt ungelistet; RCON und eigenständige Neustarts sind deaktiviert. Plugins sind bei Erstinstallation aus; vorhandene Eigentümereinstellungen bleiben erhalten, Plugins sind jedoch ungetestet. Geprüfter Stop: SIGTERM, Exit 0 und SQLite-Integrität. Konsole nur zur Ausgabe. Der native Server normalisiert Kommentare und Formatierung; erkannte Einstellungen und Weltdateien bleiben erhalten. Den gesamten gestoppten Dienst sichern. Clientbeitritte, öffentliche Verbindungen, ausstehende Spieleraktionen, Spiel-TCP mit Clients, Plugins und Lastkapazität benötigen weitere Tests."
+        },
+        "holdfast-naw": {
+          "help": "Nativer Linux-Server für Holdfast: Nations At War / Frontlines. Benötigt Panel RC.56 und Agent RC.45. Spiel-UDP und Abfrage-UDP auf Spielport + 1 zuweisen. Standard: 4 GiB RAM, 16 GiB Speicher und 8 Plätze; Leerlauftests sind keine Lastgarantie. Jedes Profil behält eine private Rotationsdatei. Konfigurationsimporte und native automatische Neustarts sind deaktiviert, damit zugewiesene Ports gelten. Ein leeres Administratorpasswort behält einen gültigen privaten Wert oder erzeugt einen neuen; ein leeres Beitrittspasswort öffnet den Server. SIGINT beendet den geprüften Build mit Code 0. Nur Konsolenausgabe. Rundenstatus ist temporär; Konfiguration und Moderationsdateien sichern. Authentifizierte Spieler, öffentliche Verbindungen, eigene Karten/Mods und Last müssen beim Einsatz getestet werden."
         }
       }
     },
@@ -1990,6 +1994,11 @@
       "profileTitle": "Rust-Profil",
       "profileHelp": "Standard und Auto Wipe verwenden denselben Rust-Installer, dieselben Daten und öffentlichen Ports. Wähle das Profil vor der Installation.",
       "noImplicitWipe": "Auto Wipe erstellt oder aktiviert keinen Zeitplan. Wähle nach der Installation Umfang und Termin unter Zeitpläne und bestätige das Löschen ausdrücklich."
+    },
+    "compiledGames": {
+      "profileTitle": "Spielprofil",
+      "profileHelp": "Wähle vor der ersten Installation ein geprüftes Profil. Profile verwenden ein gemeinsames Egg und behalten ihre eigene Konfiguration.",
+      "profileNotice": "Das Speichern eines Profils startet keinen Dienst, löscht keine Daten und aktiviert keine Zeitpläne."
     }
   }
 }
