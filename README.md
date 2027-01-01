@@ -6,12 +6,12 @@ This repository contains official plugin sources, language packs, build and veri
 
 ## Current source and published packages
 
-German Language Pack **1.2.55** adds native Left 4 Dead 2 game modes, reviewed campaign starts and Steam platform validation guidance. It adds Luanti / Minetest Game allocation, preserved worlds, source provenance and log-only console guidance. The exact English reference is stored in `tests/references/german/1.2.75/en`. Preparing sources or a ZIP does not publish an update.
+German Language Pack **1.2.55** adds native Left 4 Dead 2 game modes, reviewed campaign starts and Steam platform validation guidance. It adds Luanti / Minetest Game allocation, preserved worlds, source provenance and log-only console guidance. The exact English reference is stored in `tests/references/german/1.2.76/en`. Preparing sources or a ZIP does not publish an update.
 
 
 Luanti guidance identifies the headless build provider and the separately pinned official game sources. It explains allocated UDP, persistent world/configuration data and the log-only console; this pack does not enable ncurses input or update a running service.
 
-The public registry serves German **1.2.75**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
+The public registry serves German **1.2.76**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
 
 Reviewed native source packages are listed in native-plugins.json: [Support Center](integrations/support-center/README.md) **0.4.0**, [User Last Seen](integrations/user-last-seen/README.md) **0.2.1**, and [Discord Notifications](integrations/discord-notifications/README.md) **0.1.0**. Published source metadata, a panel's compiled capabilities and installed database state are distinct. Native packages require a compatible reviewed panel build; the language/theme ZIP installer cannot load arbitrary backend code.
 
@@ -335,3 +335,5 @@ German Language Pack **1.2.73** adds Renown Survival world saves, private integr
 German Language Pack **1.2.74** adds HumanitZ PvE/PvP world saves, private configuration, reviewed Linux branch and native SIGINT cleanup guidance.
 
 German Language Pack **1.2.75** adds Plains of Pain world selection, private JSON, assigned UDP and verified native SIGINT exit-zero guidance.
+
+German Language Pack **1.2.76** adds Rising World Unity private PvE/PvP world settings, lower HTTP query ports and verified SIGTERM exit-zero guidance.
