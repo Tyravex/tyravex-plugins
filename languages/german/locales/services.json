@@ -1877,10 +1877,14 @@
         "GAME_MOD": "Spielvariante (ra / cnc / d2k)",
         "ADVERTISE_ONLINE": "In öffentlicher Serverliste anzeigen",
         "ENABLE_SINGLEPLAYER": "Einen menschlichen Spieler mit Bots erlauben",
-        "JOIN_PASSWORD": "Beitrittspasswort (optional)",
+        "JOIN_PASSWORD": "Optionales Spielerpasswort",
         "PAUSE_EMPTY": "Park ohne verbundene Spieler pausieren",
         "WORLD_NAME": "Name der Hauptkarte",
-        "USE_WHITELIST": "Zugriff auf Konten der Positivliste beschränken"
+        "USE_WHITELIST": "Zugriff auf Konten der Positivliste beschränken",
+        "STARTUP_MAP": "Startkarte",
+        "ADMIN_CODE": "Privater Administratorcode",
+        "RP_USERNAME": "Rollenspiel-Hostbenutzername",
+        "RP_PASSWORD": "Privates Rollenspiel-Hostpasswort"
       },
       "recipes": {
         "assaultcube": {
@@ -1948,6 +1952,9 @@
         },
         "mcgalaxy": {
           "help": "ClassiCube / MCGalaxy 1.9.5.5, natives Linux amd64. Erfordert Panel 1.0.0-rc.45 /Agent 0.5.0-rc.34. Gepinnte Quellen werden für .NET 10 ausschließlich mit SQLite gebaut; kein Mono, veraltetes .NET6, MySQL-Treiber oder entfernter Compiler. Zunächst 512 MiB RAM /512 MiB Speicher plus Reserven für Karten und Sicherungen zuweisen. Das Panel vergibt TCP25565 und erzwingt den Port bei jedem Start. Öffentliche Auflistung ist standardmäßig aus; Identitätsprüfung bleibt auch im LAN verpflichtend. Gültiges ClassiCube-Konto und offizielle HTTPS-Anmeldung verwenden; nicht aufgelistet bedeutet nicht privat. Die optionale Positivliste begrenzt bekannte Konten und wird über die native Konsole verwaltet. WORLD_NAME ist ein sicherer Kartenname, kein Pfad. Gültige native .lvl-Karten und SQLite bleiben erhalten; beschädigte Hauptkarten blockieren den Start vor automatischer Neugenerierung. Native Konsole, etwa /save main und /shutdown 1, ohne Shellzugriff. Normales Stoppen speichert und beendet mit Status0. Programm-Selbstaktualisierung, interner Neustart, IP-Weiterleitung, Webclient und IRC sind deaktiviert. Echter authentifizierter Spielerbeitritt, öffentliche Auflistung, eigene Plugins und große Karten bleiben Bereitstellungstests."
+        },
+        "lac-online": {
+          "help": "Los Angeles Crimes Online 2.0.1, natives Linux amd64. Erfordert Panel 1.0.0-rc.47 und Agent 0.5.0-rc.36. Zunächst 1 GiB RAM und 1 GiB Speicher plus Reserven für Daten und Sicherungen zuweisen; Leerlauftests garantieren keine Spielerkapazität. Acht mitgelieferte Karten, MAX_PLAYERS 1–16. Das Panel vergibt einen UDP-Port, standardmäßig 7777, und erzwingt ihn bei jedem Start. Öffentliche Auflistung ist standardmäßig aus. Optionaler ADMIN_CODE: 12–16 Dezimalziffern; RP_PASSWORD: 16–64 sichere ASCII-Zeichen. Leere Werte erzeugen und erhalten private Zugangsdaten. Optionales JOIN_PASSWORD: 12–64 sichere ASCII-Zeichen. Konfiguration, Unity-Einstellungen und Kontodateien liegen unter project/.config/unity3d/MA/LAC; Geheimnisse erscheinen weder in Prozessargumenten noch ausgegebenen Logs. Kommentare und weitere Eigentümereinstellungen bleiben erhalten. Admin-Sperre und Anti-Cheat bleiben aktiv, zeitgesteuerter nativer Neustart bleibt aus; Neustarts steuert das Panel. Konsole nur zur Ausgabe. Normales Stoppen nutzt SIGINT; zwei echte Manager-Zyklen müssen mit Status0 ohne OOM enden. Acht Szenen und der zugewiesene IPv4-UDP-Listener wurden geprüft. Echte authentifizierte Spielerbeitritte, öffentliche Liste, eigene Karten, persistente Rollenspielkonten und Last bleiben Bereitstellungstests. Den gesamten gestoppten Dienst sichern. Kein globaler IPv6-Eingriff, Root-Dienst auf dem Host oder Wine erforderlich."
         }
       }
     },
