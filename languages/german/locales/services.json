@@ -1825,7 +1825,10 @@
         "DIFFICULTY": "Weltschwierigkeit",
         "SERVER_REGION": "Serverregion",
         "STARTING_LOCATION": "Startgebiet",
-        "SLG_TOKEN": "Eco-SLG-Token zur Serverauthentifizierung"
+        "SLG_TOKEN": "Eco-SLG-Token zur Serverauthentifizierung",
+        "MODULE_NAME": "NWN-Moduldateiname ohne .mod (bis zu 16 ASCII-Zeichen)",
+        "AUTOSAVE_MINUTES": "Intervall automatischer NWN-Speicherungen (Minuten)",
+        "DM_PASSWORD": "Optionales NWN-Spielleiterpasswort"
       },
       "secretStored": "Wert gespeichert — zum Ersetzen einen neuen Wert eingeben",
       "secretOptional": "Kein Wert gespeichert",
@@ -1899,6 +1902,9 @@
         },
         "eco": {
           "help": "Nativer Linux-Server Eco, Panel RC.60 / Agent RC.49. Standard: 8 GiB RAM / 8 GiB Speicher sowie Reserven für Welt, Updates und Sicherungen. 1–32 einstellbare Plätze sind keine bestätigte Spielerkapazität. Das Panel vergibt Spiel-UDP und Web-TCP auf Spielport + 1. RCON, UPnP und der nicht bestätigte alte Steam-Abfrageport werden nicht veröffentlicht. Onlinebetrieb benötigt einen eigenen SLG-Servertoken von play.eco/account als SLG_TOKEN. LAN_ONLY=true wählt ausdrücklich den Offline-Modus des Herstellers und deaktiviert die öffentliche Liste; Online-Clients können keinem Offline-Server beitreten. Authentifizierungsfehler aktivieren niemals den Offline-Modus. ADVERTISE_ONLINE steuert die öffentliche Serverliste. WORLD_NAME wählt einen begrenzten Spielstandnamen und löscht keine anderen Welten. Das gesamte gestoppte Volume sichern: Configs, Storage, verstecktes Home und .NET-Entpackdaten. Eigene Welterzeugungseinstellungen bleiben erhalten; zunächst die eingebaute kleine Welt verwenden. Stop sendet SIGTERM mit Speicherung; Kill kann Änderungen verlieren. Nur Konsolenausgabe. Tokenargumente entstehen innerhalb des Dienstcontainers; Docker erhält eine private Umgebungsdatei und sichtbare Ausgabe maskiert angegebene Geheimnisse. Drei direkte Offline-Starts mit normalen Stopps wurden geprüft; Veröffentlichung benötigt zusätzlich zwei echte Managerzyklen und SQLite-Prüfungen. SLG-Anmeldung des Eigentümers, Spielerbeitritt, öffentliche Verbindungen, Mods und Dauerlast benötigen Einsatztests."
+        },
+        "neverwinter-nights-ee": {
+          "help": "Nativer Linux-Server NWN: Enhanced Edition 8193.37-17. Benötigt Panel RC.61 / Agent RC.50. Zuerst die Umgebung installieren, danach ein eigenes Modul als user/modules/NAME.mod sowie benötigte HAK/TLK-Dateien über Dateien hochladen. Kampagnen, Module und Clientinhalte werden nicht mitgeliefert. MODULE_NAME ist der Dateiname ohne Erweiterung; ohne Modul bleibt der Start gesperrt. Das Panel vergibt einen UDP-Spielport (Standard 5121). Vorgabe: 2 GiB RAM / 2 GiB Speicher plus Reserve für Module, Spielstände und Sicherungen. 1–64 Plätze sind keine bestätigte Spielerkapazität. Die öffentliche Liste ist standardmäßig aus. Optionale JOIN_PASSWORD und DM_PASSWORD benötigen 12–64 sichere ASCII-Zeichen. Die native Konsole nimmt Befehle an. Stop fordert einen neuen verwalteten Spielstand in Slot 2 an, wartet auf die Bestätigung und beendet erst dann das Programm. Ohne Speicherbestätigung bleibt normales Beenden ausgesetzt. Slot 0/1 bleiben native Schnell-/Autospeicherungen. Ein Neustart lädt den verwalteten Spielstand; MODULE_NAME darf nicht unbemerkt auf ein anderes Modul wechseln. Das gesamte gestoppte Volume sichern: user/saves, modules, hak, tlk, Identität, servervault und Einstellungen. Kill kann Änderungen verlieren. Tests mit eigenem Modul bestätigen UDP, Status, zwei Speicher-/Ladezyklen und unveränderte Eigentümerdateien. Spielerbeitritt, öffentliche Verbindungen, fremde Module und NWNX sind nicht zertifiziert."
         }
       }
     },
