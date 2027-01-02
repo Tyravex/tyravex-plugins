@@ -215,6 +215,7 @@
     "deleteVersion": "Egg-Version löschen",
     "deleteUsed": "Eine Diensten zugewiesene Egg-Version kann nicht gelöscht werden.",
     "deleteHelp": "{{name}} in Version {{version}} aus der Bibliothek löschen? Die Repository-Dateien bleiben unverändert.",
-    "operationFailed": "Vorgang fehlgeschlagen. Aktualisiere die Liste und versuche es erneut."
+    "operationFailed": "Vorgang fehlgeschlagen. Aktualisiere die Liste und versuche es erneut.",
+    "importBatchLimit": "Sie können bis zu {{limit}} Eggs pro Durchgang importieren. Fügen Sie die übrigen Definitionen in einem weiteren Durchgang hinzu."
   }
 }
