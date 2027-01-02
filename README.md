@@ -6,12 +6,12 @@ This repository contains official plugin sources, language packs, build and veri
 
 ## Current source and published packages
 
-German Language Pack **1.2.55** adds native Left 4 Dead 2 game modes, reviewed campaign starts and Steam platform validation guidance. It adds Luanti / Minetest Game allocation, preserved worlds, source provenance and log-only console guidance. The exact English reference is stored in `tests/references/german/1.2.90/en`. Preparing sources or a ZIP does not publish an update.
+German Language Pack **1.2.55** adds native Left 4 Dead 2 game modes, reviewed campaign starts and Steam platform validation guidance. It adds Luanti / Minetest Game allocation, preserved worlds, source provenance and log-only console guidance. The exact English reference is stored in `tests/references/german/1.2.91/en`. Preparing sources or a ZIP does not publish an update.
 
 
 Luanti guidance identifies the headless build provider and the separately pinned official game sources. It explains allocated UDP, persistent world/configuration data and the log-only console; this pack does not enable ncurses input or update a running service.
 
-The public registry serves German **1.2.90**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
+The public registry serves German **1.2.91**. Earlier immutable archives and reference inventories are retained. Every published update retains its matching release asset and checksum.
 
 Reviewed native source packages are listed in native-plugins.json: [Support Center](integrations/support-center/README.md) **0.4.0**, [User Last Seen](integrations/user-last-seen/README.md) **0.2.1**, and [Discord Notifications](integrations/discord-notifications/README.md) **0.1.0**. Published source metadata, a panel's compiled capabilities and installed database state are distinct. Native packages require a compatible reviewed panel build; the language/theme ZIP installer cannot load arbitrary backend code.
 
@@ -365,3 +365,5 @@ German Language Pack **1.2.88** adds native SRB2 dedicated-server guidance with 
 German Language Pack **1.2.89** adds Sven Co-op guidance for the pinned native runtime, managed UDP, Steam/VAC, private console, retained owner files and deployment limits.
 
 German Language Pack **1.2.90** explains the bounded 50-definition Egg import batches used with larger Marketplace catalogs.
+
+German Language Pack **1.2.91** adds SuperTuxKart requirements and localized race-mode/difficulty choices, keeping language-pack and host versions independent.

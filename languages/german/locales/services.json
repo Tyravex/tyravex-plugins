@@ -1933,7 +1933,9 @@
         "STARTUP_MAP": "Startkarte",
         "ADMIN_CODE": "Privater Administratorcode",
         "RP_USERNAME": "Rollenspiel-Hostbenutzername",
-        "RP_PASSWORD": "Privates Rollenspiel-Hostpasswort"
+        "RP_PASSWORD": "Privates Rollenspiel-Hostpasswort",
+        "GAME_MODE": "Rennmodus",
+        "DIFFICULTY": "Schwierigkeitsgrad"
       },
       "recipes": {
         "assaultcube": {
@@ -2025,6 +2027,24 @@
         },
         "srb2": {
           "help": "Nativer Linux-amd64-Dedicated-Server SRB2 2.2.15 aus geprüftem Quellcode. Benötigt Panel RC.69 / Agent RC.59. Standardlimits: 512 MiB RAM, 1 GiB Speicher und vier Slots; 2-32 konfigurierbare Slots sind keine Kapazitätszertifizierung. Der zugewiesene UDP-Spielport (standardmäßig 5029) wird beim Start erzwungen. SERVER_NAME erlaubt ASCII-Buchstaben, Ziffern, Leerzeichen und ._()-; MAP_NAME besteht aus map und zwei kleinen Buchstaben/Ziffern (standardmäßig map01). Nur festgelegte Daten ohne Musik werden geladen; GPL-Quellcode und Originalhinweise bleiben erhalten. music.pk3 und das vollständige Clientarchiv werden nicht geladen. Vorhandene Projekte werden nicht überschrieben. Konsole und reguläres quit sind verfügbar; Stop speichert die Konfiguration, Kill kann Daten verlieren. Eigene Einstellungen und Daten bleiben im Volume; das gesamte gestoppte Volume sichern. Öffentliche Serverlisten sind standardmäßig aus, Direktzugriff benötigt korrektes Host-Routing. Nativer Start, UDP-Bindung, Konsole, gespeicherte Konfiguration und reguläre Neustarts wurden geprüft. Passende rechtmäßige Clients, eigene Addons, Spielerbeitritte und Dauerlast benötigen separate Tests. Metadaten eingebetteter Quellen dokumentieren Herkunft statt einer allgemeinen Download-URL."
+        },
+        "supertuxkart": {
+          "help": "SuperTuxKart 1.5 als nativer Linux-amd64-Server ohne grafische Oberfläche. Benötigt Panel RC.74 und Agent RC.63. 1024 MiB RAM und 2048 MiB Speicher sowie separaten Hostspeicher für das Engine-Image vorsehen. Der erste Image-Bau kompiliert festgelegte Originalquellen; weitere Dienste verwenden das fertige Image. Das Panel weist zwei aufeinanderfolgende UDP-Ports zu: Spiel P und Erkennung P+1 (standardmäßig 2759/2760). Rennoptionen bei gestopptem Server in server_config.xml bearbeiten; Name, Spielerlimit, Passwort und Ports werden beim Start wiederhergestellt. Optionales JOIN_PASSWORD: 12-64 ASCII-Buchstaben, Ziffern oder ._~+/-. Direkte IP-Verbindung; öffentliche Serverregistrierung und Ranglistenspiele sind deaktiviert. Die ursprüngliche Validierung bleibt aktiv. help zeigt Anwendungsbefehle, quit beendet den Server regulär. Erkannte Neuinstallationen behalten eigene Dateien; das gesamte gestoppte Volume sichern. Die Laufzeit behält Quellen und Lizenzhinweise und enthält keine Audiodateien. Lebenszyklustests bestätigen weder Spielerbeitritte noch öffentliches Routing oder Mehrspielerkapazität.",
+          "choices": {
+            "GAME_MODE": {
+              "3": "Normales Rennen",
+              "4": "Zeitfahren",
+              "6": "Fußball",
+              "7": "Jeder gegen jeden",
+              "8": "Flaggeneroberung"
+            },
+            "DIFFICULTY": {
+              "0": "Anfänger",
+              "1": "Fortgeschritten",
+              "2": "Experte",
+              "3": "SuperTux"
+            }
+          }
         }
       }
     },
