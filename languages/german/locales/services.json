@@ -2045,6 +2045,23 @@
               "3": "SuperTux"
             }
           }
+        },
+        "teeworlds": {
+          "help": "Teeworlds 0.7.5 als nativer Linux-amd64-Server; Panel RC.75 und Agent RC.64. Ein zugewiesener UDP-Port (Vorschlag 8303), 256 MiB RAM und 512 MiB Dienstspeicher sowie separater Hostspeicher für das Engine-Image. Spielmodi verwenden dasselbe Egg. auto wählt ctf1 für CTF und sonst dm1; CTF benötigt ctf1. Optionales JOIN_PASSWORD: 12-31 sichere ASCII-Buchstaben, Ziffern oder ._~+/-. Begrenzte Spieloptionen bei gestopptem Server in server.cfg bearbeiten; Panel-Einstellungen werden beim Start wiederhergestellt. Nur geprüfte unveränderliche Karten dm1/ctf1 werden geladen: bekannte Upstream-Probleme mit Karten und Clients bleiben bestehen. Kein Client wird mitgeliefert; eigene Karten und exec-Skripte werden nicht geladen. Öffentliche Registrierung ist deaktiviert. Die Konsole verwendet privates ECON auf Loopback; shutdown beendet regulär. Das gesamte gestoppte Volume sichern. Erkannte Neuinstallationen behalten eigene Daten. Lebenszyklustests bestätigen weder Spielerbeitritte noch öffentliches Routing oder Mehrspielerkapazität.",
+          "choices": {
+            "GAME_MODE": {
+              "dm": "Deathmatch",
+              "tdm": "Team-Deathmatch",
+              "ctf": "Flaggeneroberung",
+              "lms": "Letzter Überlebender",
+              "lts": "Letztes Team"
+            },
+            "MAP_NAME": {
+              "auto": "Automatisch für den gewählten Modus",
+              "dm1": "dm1 — Deathmatch-Karte",
+              "ctf1": "ctf1 — Flaggeneroberungskarte"
+            }
+          }
         }
       }
     },
