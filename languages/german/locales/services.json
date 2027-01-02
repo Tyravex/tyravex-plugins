@@ -2062,6 +2062,16 @@
               "ctf1": "ctf1 — Flaggeneroberungskarte"
             }
           }
+        },
+        "ragecoop": {
+          "help": "RAGECOOP als nativer Linux-amd64-Quellcodebuild mit gepflegtem .NET 10; Panel RC.76 und Agent RC.65. Ein zugewiesener UDP-Port (Vorschlag 4499), 512 MiB RAM und 1024 MiB Dienstspeicher sowie separater Image-Speicher. Quellen des Tags 1.5.4.7 melden Assembly 1.5.4.5 / Protokoll 1.5.4. Einen passenden GTA-V/RAGECOOP-Client verwenden. Nur unveröffentlichtes Standard-FreeRoam, ohne eigene Ressourcen-DLLs oder Clientdownloads. Öffentliche Registrierung, automatische Updates, Sprache, P2P und ZeroTier bleiben aus. Begrenzte Spieleinstellungen bei gestopptem Server in Settings.xml bearbeiten; verwaltete Werte werden beim Start wiederhergestellt. SERVER_LANGUAGE vermeidet Konflikte mit der Systemsprache. Die Konsole sendet Spielchat und Spielbefehle; shutdown beendet regulär. Das gesamte gestoppte Volume sichern. Erkannte Neuinstallationen behalten eigene Daten. Tests bestätigen weder Clientbeitritte noch Routing oder Mehrspielerkapazität.",
+          "choices": {
+            "SERVER_LANGUAGE": {
+              "English": "Englisch",
+              "Polski": "Polnisch",
+              "Deutsch": "Deutsch"
+            }
+          }
         }
       }
     },
